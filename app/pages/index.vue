@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { currentYear } from '~/config/years'
+import { currentYear } from "~/config/years";
 
 useSeoMeta({
-  description: 'došašće++ je online božićno optimizacijsko natjecanje inspirirano natjecanjem Advent of Code.'
-})
+  description:
+    "došašće++ je online božićno optimizacijsko natjecanje inspirirano natjecanjem Advent of Code.",
+});
 </script>
 
 <template>

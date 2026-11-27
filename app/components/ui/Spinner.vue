@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { LoaderCircle } from '@lucide/vue'
+import { LoaderCircle } from "@lucide/vue";
 
-defineProps<{ label?: string }>()
+defineProps<{ label?: string }>();
 </script>
 
 <template>
@@ -25,6 +25,8 @@ defineProps<{ label?: string }>()
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 </style>

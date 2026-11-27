@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { FileText, Trophy } from '@lucide/vue'
-import years from '~/config/years'
+import { FileText, Trophy } from "@lucide/vue";
+import years from "~/config/years";
 
-const archived = years.filter(y => y.archived)
+const archived = years.filter((y) => y.archived);
 
-usePageSeo({ title: 'Arhiva', description: 'Zadaci i rang liste prethodnih godina došašća++.' })
+usePageSeo({
+  title: "Arhiva",
+  description: "Zadaci i rang liste prethodnih godina došašća++.",
+});
 </script>
 
 <template>
@@ -16,8 +19,12 @@ usePageSeo({ title: 'Arhiva', description: 'Zadaci i rang liste prethodnih godin
         <li v-for="t in y.tasks" :key="t.num" class="task">
           <span class="name">{{ t.num }}. {{ t.title }}</span>
           <span v-if="isPublished(y.year, t.num)" class="links">
-            <NuxtLink :to="taskPath(y.year, t.num)"><FileText aria-hidden="true" /> Zadatak</NuxtLink>
-            <NuxtLink :to="rankPath(y.year, t.num)"><Trophy aria-hidden="true" /> Rang lista</NuxtLink>
+            <NuxtLink :to="taskPath(y.year, t.num)"
+              ><FileText aria-hidden="true" /> Zadatak</NuxtLink
+            >
+            <NuxtLink :to="rankPath(y.year, t.num)"
+              ><Trophy aria-hidden="true" /> Rang lista</NuxtLink
+            >
           </span>
         </li>
       </ul>

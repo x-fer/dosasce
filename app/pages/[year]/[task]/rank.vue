@@ -1,44 +1,80 @@
 <script setup lang="ts">
-import { ArrowLeft } from '@lucide/vue'
-import years, { categoryLabels, type Category } from '~/config/years'
+import { ArrowLeft } from "@lucide/vue";
+import years, {
+  categoryLabels,
+  legacyCategoryLabels,
+  type Category,
+} from "~/config/years";
 
-interface Row { name: string, category: string, score: number, time?: string }
+interface Row {
+  name: string;
+  category: string;
+  score: number;
+  time?: string;
+}
 
-const route = useRoute()
-const year = Number(route.params.year)
-const num = Number(route.params.task)
-const config = years.find(y => y.year === year)
-const task = config?.tasks.find(t => t.num === num)
+const route = useRoute();
+const year = Number(route.params.year);
+const num = Number(route.params.task);
+const config = years.find((y) => y.year === year);
+const task = config?.tasks.find((t) => t.num === num);
 
 if (!config || !task || !isPublished(year, num)) {
-  throw createError({ statusCode: 404, statusMessage: 'Rang lista ne postoji', fatal: true })
+  throw createError({
+    statusCode: 404,
+    statusMessage: "Rang lista ne postoji",
+    fatal: true,
+  });
 }
 
 const { data: rows } = await useAsyncData(`rank-${year}-${num}`, () =>
   config.archived
     ? $fetch<Row[]>(`/archive/${year}/${num}.json`).catch(() => null)
-    : Promise.resolve(null))
+    : Promise.resolve(null),
+);
 
-const category = ref('all')
+const { category: myCategory } = useAuth();
+
+const category = ref("all");
 const tabs = computed(() => [
-  { value: 'all', label: 'Ukupno' },
-  ...[...new Set((rows.value ?? []).map(r => r.category))]
-    .map(c => ({ value: c, label: categoryLabels[c as Category] ?? c }))
-])
-const visible = computed(() => (rows.value ?? []).filter(r => category.value === 'all' || r.category === category.value))
-const hasTime = computed(() => visible.value.some(r => r.time))
+  { value: "all", label: "Ukupno" },
+  ...[
+    ...new Set((rows.value ?? []).map((r) => r.category).filter(Boolean)),
+  ].map((c) => ({
+    value: c,
+    label: categoryLabels[c as Category] ?? legacyCategoryLabels[c] ?? c,
+  })),
+]);
+const visible = computed(() =>
+  (rows.value ?? []).filter(
+    (r) => category.value === "all" || r.category === category.value,
+  ),
+);
+const hasTime = computed(() => visible.value.some((r) => r.time));
 
 function displayName(name?: string) {
-  return !name?.trim() || name.includes('@') ? 'Anonimni' : name
+  return !name?.trim() || name.includes("@") ? "Anonimni" : name;
 }
 
-usePageSeo({ title: `Rang lista · Zadatak ${num} (${year}.)`, description: `Rang lista za zadatak ${num}: ${task.title}.` })
+usePageSeo({
+  title: `Rang lista · Zadatak ${num} (${year}.)`,
+  description: `Rang lista za zadatak ${num}: ${task.title}.`,
+});
 </script>
 
 <template>
   <AppPage>
-    <NuxtLink :to="taskPath(year, num)" class="back"><ArrowLeft aria-hidden="true" /> {{ task?.title }}</NuxtLink>
+    <NuxtLink :to="taskPath(year, num)" class="back"
+      ><ArrowLeft aria-hidden="true" /> {{ task?.title }}</NuxtLink
+    >
     <h1 class="title">Rang lista</h1>
+
+    <ClientOnly>
+      <p v-if="!config?.archived && myCategory === null" class="banner">
+        Nisi odabrao/la kategoriju pa se ne prikazuješ na rang listi.
+        <NuxtLink to="/category">Odaberi kategoriju</NuxtLink>
+      </p>
+    </ClientOnly>
 
     <template v-if="rows?.length">
       <UiTabs v-model="category" :tabs="tabs" />
@@ -56,7 +92,9 @@ usePageSeo({ title: `Rang lista · Zadatak ${num} (${year}.)`, description: `Ran
             <tr v-for="(r, i) in visible" :key="i">
               <td class="num">{{ i + 1 }}.</td>
               <td>{{ displayName(r.name) }}</td>
-              <td class="num score">{{ r.score.toFixed(2) }}</td>
+              <td class="num score">
+                {{ Number.isInteger(r.score) ? r.score : r.score.toFixed(2) }}
+              </td>
               <td v-if="hasTime">{{ r.time }}</td>
             </tr>
           </tbody>
@@ -101,6 +139,19 @@ usePageSeo({ title: `Rang lista · Zadatak ${num} (${year}.)`, description: `Ran
   margin-block: var(--space-2) var(--space-6);
   color: var(--color-red);
   font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
+}
+
+.banner {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-light-yellow);
+  font-size: var(--text-sm);
+
+  a {
+    color: var(--color-red);
+    font-weight: 600;
+  }
 }
 
 .table-wrap {

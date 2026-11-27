@@ -1,10 +1,10 @@
 <script setup lang="ts">
 defineProps<{
-  name: string
-  image?: string
-  left?: boolean
-  awards?: boolean
-}>()
+  name: string;
+  image?: string;
+  left?: boolean;
+  awards?: boolean;
+}>();
 </script>
 
 <template>
@@ -112,7 +112,11 @@ defineProps<{
   width: 1.5rem;
   height: 1.5rem;
   border-radius: var(--radius-full);
-  background: radial-gradient(circle, var(--color-white) 0 25%, var(--color-red) 26%);
+  background: radial-gradient(
+    circle,
+    var(--color-white) 0 25%,
+    var(--color-red) 26%
+  );
   box-shadow: var(--shadow-lg);
   translate: -50% -50%;
 

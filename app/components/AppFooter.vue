@@ -1,8 +1,6 @@
 <template>
   <UiSeparator variant="christmas-tree" />
-  <footer class="footer">
-    Running since 2023 • Made with &lt;3 by X.FER
-  </footer>
+  <footer class="footer">Running since 2023 • Made with &lt;3 by X.FER</footer>
 </template>
 
 <style scoped>

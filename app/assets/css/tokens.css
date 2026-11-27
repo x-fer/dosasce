@@ -24,14 +24,21 @@
   --color-text: var(--color-black);
   --color-text-muted: var(--color-gray-600);
   --color-accent: var(--color-red);
-  --color-accent-hover: color-mix(in oklab, var(--color-red) 80%, var(--color-black));
+  --color-accent-hover: color-mix(
+    in oklab,
+    var(--color-red) 80%,
+    var(--color-black)
+  );
   --color-border: var(--color-gray-200);
   --color-border-strong: var(--color-gray-300);
   --color-focus: var(--color-red);
 
   --font-display: "Monomaniac One HR", Georgia, "Times New Roman", serif;
-  --font-sans: "Albert Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans:
+    "Albert Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+    sans-serif;
+  --font-mono:
+    "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -61,7 +68,8 @@
   --radius-full: 9999px;
 
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
 
   --duration: 200ms;

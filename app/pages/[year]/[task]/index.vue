@@ -1,24 +1,35 @@
 <script setup lang="ts">
-import { ExternalLink, Trophy } from '@lucide/vue'
-import years from '~/config/years'
+import { ExternalLink, Trophy } from "@lucide/vue";
+import years from "~/config/years";
 
-const route = useRoute()
-const year = Number(route.params.year)
-const num = Number(route.params.task)
-const task = years.find(y => y.year === year)?.tasks.find(t => t.num === num)
+const route = useRoute();
+const year = Number(route.params.year);
+const num = Number(route.params.task);
+const task = years
+  .find((y) => y.year === year)
+  ?.tasks.find((t) => t.num === num);
 
 if (!task || !isPublished(year, num)) {
-  throw createError({ statusCode: 404, statusMessage: 'Zadatak ne postoji', fatal: true })
+  throw createError({
+    statusCode: 404,
+    statusMessage: "Zadatak ne postoji",
+    fatal: true,
+  });
 }
 
 const { data: page } = await useAsyncData(`task-${year}-${num}`, () =>
-  queryCollection('tasks').path(taskPath(year, num)).first())
+  queryCollection("tasks").path(taskPath(year, num)).first(),
+);
 
 if (!page.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Zadatak ne postoji', fatal: true })
+  throw createError({
+    statusCode: 404,
+    statusMessage: "Zadatak ne postoji",
+    fatal: true,
+  });
 }
 
-usePageSeo({ title: page.value.title, description: page.value.description })
+usePageSeo({ title: page.value.title, description: page.value.description });
 </script>
 
 <template>
@@ -27,7 +38,10 @@ usePageSeo({ title: page.value.title, description: page.value.description })
     <p class="eyebrow">{{ year }}. · Zadatak {{ num }}</p>
     <h1 class="title">{{ page.title }}</h1>
     <ContentRenderer :value="page" class="prose" />
-    <TaskFiles :base="`/problem-assets/${year}/${num}`" />
+    <TaskFiles
+      :base="`/problem-assets/${year}/${num}`"
+      :tester="task?.tester !== false"
+    />
     <div class="actions">
       <UiButton
         v-if="task?.kontestisContestId"

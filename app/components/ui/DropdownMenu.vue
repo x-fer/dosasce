@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { DropdownMenuContent, DropdownMenuPortal, DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui'
+import {
+  DropdownMenuContent,
+  DropdownMenuPortal,
+  DropdownMenuRoot,
+  DropdownMenuTrigger,
+} from "reka-ui";
 </script>
 
 <template>
@@ -8,7 +13,12 @@ import { DropdownMenuContent, DropdownMenuPortal, DropdownMenuRoot, DropdownMenu
       <slot name="trigger" />
     </DropdownMenuTrigger>
     <DropdownMenuPortal>
-      <DropdownMenuContent class="ui-dropdown" align="end" :side-offset="8" :collision-padding="8">
+      <DropdownMenuContent
+        class="ui-dropdown"
+        align="end"
+        :side-offset="8"
+        :collision-padding="8"
+      >
         <slot />
       </DropdownMenuContent>
     </DropdownMenuPortal>
@@ -26,18 +36,29 @@ import { DropdownMenuContent, DropdownMenuPortal, DropdownMenuRoot, DropdownMenu
   border: 1px solid var(--color-light-red);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  box-shadow: 0 12px 32px -12px color-mix(in oklab, var(--color-red) 35%, transparent);
+  box-shadow: 0 12px 32px -12px
+    color-mix(in oklab, var(--color-red) 35%, transparent);
   transform-origin: var(--reka-dropdown-menu-content-transform-origin);
 
-  &[data-state="open"] { animation: ui-dropdown-in var(--duration) ease-out; }
-  &[data-state="closed"] { animation: ui-dropdown-out 150ms ease-in forwards; }
+  &[data-state="open"] {
+    animation: ui-dropdown-in var(--duration) ease-out;
+  }
+  &[data-state="closed"] {
+    animation: ui-dropdown-out 150ms ease-in forwards;
+  }
 }
 
 @keyframes ui-dropdown-in {
-  from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
 }
 
 @keyframes ui-dropdown-out {
-  to { opacity: 0; transform: scale(0.96); }
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
 }
 </style>

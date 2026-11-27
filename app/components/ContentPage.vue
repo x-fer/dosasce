@@ -1,14 +1,19 @@
 <script setup lang="ts">
-const props = defineProps<{ path: string, files?: string }>()
+const props = defineProps<{ path: string; files?: string }>();
 
 const { data: page } = await useAsyncData(`page-${props.path}`, () =>
-  queryCollection('pages').path(props.path).first())
+  queryCollection("pages").path(props.path).first(),
+);
 
 if (!page.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Stranica ne postoji', fatal: true })
+  throw createError({
+    statusCode: 404,
+    statusMessage: "Stranica ne postoji",
+    fatal: true,
+  });
 }
 
-usePageSeo({ title: page.value.title, description: page.value.description })
+usePageSeo({ title: page.value.title, description: page.value.description });
 </script>
 
 <template>

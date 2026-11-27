@@ -3,25 +3,51 @@
     <div class="entry">
       <h3>X.FER</h3>
       <p>
-        Studentska je udruga na Fakultetu elektrotehnike i računarstva nastala s ciljem provođenja vještine
-        Natjecateljsko programiranje. Polaznici vještine se upoznaju s primjenom algoritama u rješavanju
-        složenih problema te uče optimizirati svoja programska rješenja. Osim vještine, organiziramo i
-        programerska natjecanja kroz godinu na kojima studenti imaju priliku pokazati usvojena znanja, najveće
-        od kojih je AlgoTrade hackathon. Članovi kluba su bivši natjecalji i olimpijci, a udruga trenutno broji
-        20-ak aktivnih te preko 50 počasnih članova. Naša misija je omogućiti polaznicima vještine
-        strukturirano obrazovanje iz algoritama te ih pripremiti za poslovne intervjue karakteristične za ovaj
-        dio IT sektora. Cilj X.FER-a je okupiti najbolje studente te im omogućiti proširivanje znanja i
-        napredak u ovom području. Želimo stvoriti otvorenu zajednicu u kojoj će članovi izmjenjivati
+        Studentska je udruga na Fakultetu elektrotehnike i računarstva nastala s
+        ciljem provođenja vještine Natjecateljsko programiranje. Polaznici
+        vještine se upoznaju s primjenom algoritama u rješavanju složenih
+        problema te uče optimizirati svoja programska rješenja. Osim vještine,
+        organiziramo i programerska natjecanja kroz godinu na kojima studenti
+        imaju priliku pokazati usvojena znanja, najveće od kojih je AlgoTrade
+        hackathon. Članovi kluba su bivši natjecalji i olimpijci, a udruga
+        trenutno broji 20-ak aktivnih te preko 50 počasnih članova. Naša misija
+        je omogućiti polaznicima vještine strukturirano obrazovanje iz
+        algoritama te ih pripremiti za poslovne intervjue karakteristične za
+        ovaj dio IT sektora. Cilj X.FER-a je okupiti najbolje studente te im
+        omogućiti proširivanje znanja i napredak u ovom području. Želimo
+        stvoriti otvorenu zajednicu u kojoj će članovi izmjenjivati
         natjecateljska i poslovna iskustva te učiti jedni od drugih.
       </p>
     </div>
 
     <div class="logos">
       <UiAnchor href="https://xfer.hr/" :styled="false" class="logo-link">
-        <NuxtImg src="/logos/xfer.png" alt="X.FER" width="80" height="80" densities="x1 x2" format="webp" loading="lazy" class="logo xfer" />
+        <NuxtImg
+          src="/logos/xfer.png"
+          alt="X.FER"
+          width="80"
+          height="80"
+          densities="x1 x2"
+          format="webp"
+          loading="lazy"
+          class="logo xfer"
+        />
       </UiAnchor>
-      <UiAnchor href="https://www.fer.unizg.hr/" :styled="false" class="logo-link">
-        <NuxtImg src="/logos/fer.png" alt="FER" width="192" height="120" densities="x1 x2" format="webp" loading="lazy" class="logo fer" />
+      <UiAnchor
+        href="https://www.fer.unizg.hr/"
+        :styled="false"
+        class="logo-link"
+      >
+        <NuxtImg
+          src="/logos/fer.png"
+          alt="FER"
+          width="192"
+          height="120"
+          densities="x1 x2"
+          format="webp"
+          loading="lazy"
+          class="logo fer"
+        />
       </UiAnchor>
     </div>
   </SectionsBlock>

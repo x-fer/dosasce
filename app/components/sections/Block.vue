@@ -1,9 +1,13 @@
 <script setup lang="ts">
-defineProps<{ id: string, title?: string }>()
+defineProps<{ id: string; title?: string }>();
 </script>
 
 <template>
-  <section :id="id" class="block" :aria-labelledby="title ? `${id}-title` : undefined">
+  <section
+    :id="id"
+    class="block"
+    :aria-labelledby="title ? `${id}-title` : undefined"
+  >
     <div class="inner">
       <h2 v-if="title" :id="`${id}-title`" class="title">{{ title }}</h2>
       <slot />

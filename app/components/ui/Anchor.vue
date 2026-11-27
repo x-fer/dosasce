@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import { ArrowUpRight } from '@lucide/vue'
+import { ArrowUpRight } from "@lucide/vue";
 
-const props = withDefaults(defineProps<{
-  href: string
-  styled?: boolean
-}>(), {
-  styled: true
-})
+const props = withDefaults(
+  defineProps<{
+    href: string;
+    styled?: boolean;
+  }>(),
+  {
+    styled: true,
+  },
+);
 
-const external = computed(() => /^https?:\/\//.test(props.href))
+const external = computed(() => /^https?:\/\//.test(props.href));
 </script>
 
 <template>
@@ -19,8 +22,14 @@ const external = computed(() => /^https?:\/\//.test(props.href))
     :rel="external ? 'noopener noreferrer' : undefined"
     :class="{ anchor: styled }"
   >
-    <slot /><ArrowUpRight v-if="external && styled" class="marker" aria-hidden="true" />
-    <span v-if="external" class="visually-hidden">(otvara se u novoj kartici)</span>
+    <slot /><ArrowUpRight
+      v-if="external && styled"
+      class="marker"
+      aria-hidden="true"
+    />
+    <span v-if="external" class="visually-hidden"
+      >(otvara se u novoj kartici)</span
+    >
   </NuxtLink>
 </template>
 

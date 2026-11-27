@@ -1,8 +1,13 @@
 <script setup lang="ts">
-import { ChevronDown } from '@lucide/vue'
-import { AccordionContent, AccordionHeader, AccordionItem, AccordionTrigger } from 'reka-ui'
+import { ChevronDown } from "@lucide/vue";
+import {
+  AccordionContent,
+  AccordionHeader,
+  AccordionItem,
+  AccordionTrigger,
+} from "reka-ui";
 
-defineProps<{ value: string, title: string }>()
+defineProps<{ value: string; title: string }>();
 </script>
 
 <template>
@@ -75,8 +80,12 @@ defineProps<{ value: string, title: string }>()
 .content {
   overflow: hidden;
 
-  &[data-state="open"] { animation: open var(--duration) ease-out; }
-  &[data-state="closed"] { animation: close var(--duration) ease-out; }
+  &[data-state="open"] {
+    animation: open var(--duration) ease-out;
+  }
+  &[data-state="closed"] {
+    animation: close var(--duration) ease-out;
+  }
 }
 
 .body {
@@ -86,12 +95,20 @@ defineProps<{ value: string, title: string }>()
 }
 
 @keyframes open {
-  from { height: 0; }
-  to { height: var(--reka-accordion-content-height); }
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--reka-accordion-content-height);
+  }
 }
 
 @keyframes close {
-  from { height: var(--reka-accordion-content-height); }
-  to { height: 0; }
+  from {
+    height: var(--reka-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
 }
 </style>

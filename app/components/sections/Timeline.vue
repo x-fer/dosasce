@@ -1,7 +1,12 @@
 <script setup lang="ts">
-import { currentYear } from '~/config/years'
+import { currentYear } from "~/config/years";
 
-const images = ['/images/mistletoe.png', '/images/snowman.png', '/images/trees.png', '/images/presents.png']
+const images = [
+  "/images/mistletoe.png",
+  "/images/snowman.png",
+  "/images/trees.png",
+  "/images/presents.png",
+];
 </script>
 
 <template>
@@ -13,7 +18,11 @@ const images = ['/images/mistletoe.png', '/images/snowman.png', '/images/trees.p
       :image="images[i]"
       :left="i % 2 === 0"
     >
-      <UiAnchor v-if="isPublished(currentYear.year, task.num)" :href="taskPath(currentYear.year, task.num)" class="open">
+      <UiAnchor
+        v-if="isPublished(currentYear.year, task.num)"
+        :href="taskPath(currentYear.year, task.num)"
+        class="open"
+      >
         Otvori zadatak
       </UiAnchor>
       <template v-else>

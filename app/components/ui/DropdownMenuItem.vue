@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { DropdownMenuItem } from 'reka-ui'
+import { DropdownMenuItem } from "reka-ui";
 
-defineEmits<{ select: [event: Event] }>()
+defineEmits<{ select: [event: Event] }>();
 </script>
 
 <template>
@@ -23,7 +23,9 @@ defineEmits<{ select: [event: Event] }>()
   cursor: pointer;
   outline: none;
   user-select: none;
-  transition: background-color var(--duration), color var(--duration);
+  transition:
+    background-color var(--duration),
+    color var(--duration);
 
   & :slotted(svg) {
     flex-shrink: 0;

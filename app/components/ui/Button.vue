@@ -1,20 +1,23 @@
 <script setup lang="ts">
-import type { RouteLocationRaw } from 'vue-router'
+import type { RouteLocationRaw } from "vue-router";
 
-const props = withDefaults(defineProps<{
-  variant?: 'default' | 'primary' | 'secondary' | 'outline' | 'ghost'
-  size?: 'sm' | 'md' | 'lg'
-  loading?: boolean
-  disabled?: boolean
-  to?: RouteLocationRaw
-  type?: 'button' | 'submit' | 'reset'
-}>(), {
-  variant: 'default',
-  size: 'md',
-  type: 'button'
-})
+const props = withDefaults(
+  defineProps<{
+    variant?: "default" | "primary" | "secondary" | "outline" | "ghost";
+    size?: "sm" | "md" | "lg";
+    loading?: boolean;
+    disabled?: boolean;
+    to?: RouteLocationRaw;
+    type?: "button" | "submit" | "reset";
+  }>(),
+  {
+    variant: "default",
+    size: "md",
+    type: "button",
+  },
+);
 
-const isDisabled = computed(() => props.disabled || props.loading)
+const isDisabled = computed(() => props.disabled || props.loading);
 </script>
 
 <template>
@@ -52,7 +55,10 @@ const isDisabled = computed(() => props.disabled || props.loading)
   font-family: var(--font-sans);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color var(--duration), color var(--duration), border-color var(--duration);
+  transition:
+    background-color var(--duration),
+    color var(--duration),
+    border-color var(--duration);
 
   &:disabled {
     opacity: 0.5;
@@ -60,39 +66,62 @@ const isDisabled = computed(() => props.disabled || props.loading)
   }
 }
 
-[data-size="sm"] { padding: var(--space-1) var(--space-3); font-size: var(--text-sm); border-radius: var(--radius-sm); }
-[data-size="md"] { padding: var(--space-2) var(--space-4); font-size: var(--text-base); border-radius: var(--radius-md); }
-[data-size="lg"] { padding: var(--space-3) var(--space-6); font-size: var(--text-lg); border-radius: var(--radius-md); }
+[data-size="sm"] {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-sm);
+}
+[data-size="md"] {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-base);
+  border-radius: var(--radius-md);
+}
+[data-size="lg"] {
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--text-lg);
+  border-radius: var(--radius-md);
+}
 
 [data-variant="default"] {
   background: var(--color-red);
   color: var(--color-white);
-  &:hover:not(:disabled) { background: color-mix(in oklab, var(--color-red) 90%, transparent); }
+  &:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--color-red) 90%, transparent);
+  }
 }
 
 [data-variant="primary"] {
   background: var(--color-green);
   color: var(--color-white);
-  &:hover:not(:disabled) { background: color-mix(in oklab, var(--color-green) 90%, transparent); }
+  &:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--color-green) 90%, transparent);
+  }
 }
 
 [data-variant="secondary"] {
   background: var(--color-light-red);
   color: var(--color-black);
-  &:hover:not(:disabled) { background: color-mix(in oklab, var(--color-light-red) 80%, transparent); }
+  &:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--color-light-red) 80%, transparent);
+  }
 }
 
 [data-variant="outline"] {
   background: transparent;
   border-color: var(--color-red);
   color: var(--color-red);
-  &:hover:not(:disabled) { background: var(--color-red); color: var(--color-white); }
+  &:hover:not(:disabled) {
+    background: var(--color-red);
+    color: var(--color-white);
+  }
 }
 
 [data-variant="ghost"] {
   background: transparent;
   color: var(--color-red);
-  &:hover:not(:disabled) { background: var(--color-light-red); }
+  &:hover:not(:disabled) {
+    background: var(--color-light-red);
+  }
 }
 
 .hidden {

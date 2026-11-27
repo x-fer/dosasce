@@ -1,25 +1,46 @@
 <script setup lang="ts">
-import { CircleCheck, Info, LoaderCircle, OctagonX, TriangleAlert, X } from '@lucide/vue'
-import { ToastClose, ToastDescription, ToastRoot, ToastTitle, ToastViewport, useToastManager } from 'reka-ui'
+import {
+  CircleCheck,
+  Info,
+  LoaderCircle,
+  OctagonX,
+  TriangleAlert,
+  X,
+} from "@lucide/vue";
+import {
+  ToastClose,
+  ToastDescription,
+  ToastRoot,
+  ToastTitle,
+  ToastViewport,
+  useToastManager,
+} from "reka-ui";
 
-const { toasts } = useToastManager()
+const { toasts } = useToastManager();
 
 const icons = {
   success: CircleCheck,
   error: OctagonX,
   warning: TriangleAlert,
   info: Info,
-  loading: LoaderCircle
-}
+  loading: LoaderCircle,
+};
 
 function iconFor(status?: string) {
-  return status && status in icons ? icons[status as keyof typeof icons] : undefined
+  return status && status in icons
+    ? icons[status as keyof typeof icons]
+    : undefined;
 }
 </script>
 
 <template>
   <ToastRoot v-for="t in toasts" :key="t.id" :toast="t" class="ui-toast">
-    <component :is="iconFor(t.status)" v-if="iconFor(t.status)" class="ui-toast-icon" aria-hidden="true" />
+    <component
+      :is="iconFor(t.status)"
+      v-if="iconFor(t.status)"
+      class="ui-toast-icon"
+      aria-hidden="true"
+    />
     <div class="ui-toast-text">
       <ToastTitle class="ui-toast-title" />
       <ToastDescription v-if="t.description" class="ui-toast-description" />
@@ -63,18 +84,47 @@ function iconFor(status?: string) {
   font-size: var(--text-sm);
   box-shadow: var(--shadow-lg);
 
-  &[data-status="success"] { --toast-bg: var(--color-light-green); --toast-fg: var(--color-green); --toast-border: var(--color-green); }
-  &[data-status="error"] { --toast-bg: var(--color-light-red); --toast-fg: var(--color-red); --toast-border: var(--color-red); }
-  &[data-status="warning"] { --toast-bg: var(--color-light-yellow); --toast-fg: var(--color-yellow); --toast-border: var(--color-yellow); }
-  &[data-status="info"] { --toast-bg: var(--color-gray-100); --toast-fg: var(--color-gray-900); --toast-border: var(--color-gray-300); }
+  &[data-status="success"] {
+    --toast-bg: var(--color-light-green);
+    --toast-fg: var(--color-green);
+    --toast-border: var(--color-green);
+  }
+  &[data-status="error"] {
+    --toast-bg: var(--color-light-red);
+    --toast-fg: var(--color-red);
+    --toast-border: var(--color-red);
+  }
+  &[data-status="warning"] {
+    --toast-bg: var(--color-light-yellow);
+    --toast-fg: var(--color-yellow);
+    --toast-border: var(--color-yellow);
+  }
+  &[data-status="info"] {
+    --toast-bg: var(--color-gray-100);
+    --toast-fg: var(--color-gray-900);
+    --toast-border: var(--color-gray-300);
+  }
 
-  &[data-state="open"] { animation: ui-toast-in var(--duration) ease-out; }
-  &[data-state="closed"] { animation: ui-toast-out var(--duration) ease-in forwards; }
-  &[data-swipe="move"] { transform: translateX(var(--reka-toast-swipe-move-x)); }
-  &[data-swipe="cancel"] { transform: translateX(0); transition: transform var(--duration); }
-  &[data-swipe="end"] { animation: ui-toast-swipe var(--duration) ease-out forwards; }
+  &[data-state="open"] {
+    animation: ui-toast-in var(--duration) ease-out;
+  }
+  &[data-state="closed"] {
+    animation: ui-toast-out var(--duration) ease-in forwards;
+  }
+  &[data-swipe="move"] {
+    transform: translateX(var(--reka-toast-swipe-move-x));
+  }
+  &[data-swipe="cancel"] {
+    transform: translateX(0);
+    transition: transform var(--duration);
+  }
+  &[data-swipe="end"] {
+    animation: ui-toast-swipe var(--duration) ease-out forwards;
+  }
 
-  &[data-status="loading"] .ui-toast-icon { animation: ui-toast-spin 1s linear infinite; }
+  &[data-status="loading"] .ui-toast-icon {
+    animation: ui-toast-spin 1s linear infinite;
+  }
 }
 
 .ui-toast-icon {
@@ -104,25 +154,40 @@ function iconFor(status?: string) {
   color: inherit;
   opacity: 0.7;
 
-  &:hover { opacity: 1; }
+  &:hover {
+    opacity: 1;
+  }
 
-  svg { width: 1rem; height: 1rem; }
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
 }
 
 @keyframes ui-toast-in {
-  from { transform: translateX(calc(100% + var(--space-4))); }
+  from {
+    transform: translateX(calc(100% + var(--space-4)));
+  }
 }
 
 @keyframes ui-toast-out {
-  to { opacity: 0; }
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes ui-toast-swipe {
-  from { transform: translateX(var(--reka-toast-swipe-end-x)); }
-  to { transform: translateX(calc(100% + var(--space-4))); }
+  from {
+    transform: translateX(var(--reka-toast-swipe-end-x));
+  }
+  to {
+    transform: translateX(calc(100% + var(--space-4)));
+  }
 }
 
 @keyframes ui-toast-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 </style>

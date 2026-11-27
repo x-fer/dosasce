@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ToastProvider } from 'reka-ui'
+import { ToastProvider } from "reka-ui";
 
-useHead({ titleTemplate: t => t ? `${t} · došašće++` : 'došašće++' })
+useHead({ titleTemplate: (t) => (t ? `${t} · došašće++` : "došašće++") });
 </script>
 
 <template>

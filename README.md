@@ -1,75 +1,38 @@
-# Nuxt Minimal Starter
+# došašće++
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Static Nuxt 4 site. Login via Kontestis (Supabase custom OAuth), submissions on Kontestis. Plans: `docs/` on master.
 
-## Setup
-
-Make sure to install dependencies:
+## Run
 
 ```bash
-# npm
-npm install
-
-# pnpm
+mise install          # Node + pnpm from mise.toml
+cp .env.example .env  # fill NUXT_PUBLIC_SUPABASE_URL / NUXT_PUBLIC_SUPABASE_KEY (publishable key)
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+pnpm dev              # http://localhost:3000
+pnpm typecheck
+pnpm generate         # static build → .output/public
 ```
 
-## Development Server
+Env vars are baked in at `pnpm generate`, so set them in Workers Builds variables too.
 
-Start the development server on `http://localhost:3000`:
+## Try the auth flow
 
-```bash
-# npm
-npm run dev
+Needs the Supabase setup from [`supabase/README.md`](./supabase/README.md) done first.
 
-# pnpm
-pnpm dev
+1. `pnpm dev` → open menu → **Prijava**.
+2. Kontestis login + consent → back on `/auth/callback` → redirected to `/category` (first time).
+3. Pick a category → **Spremi kategoriju** → **Potvrdi**. Page now shows it locked.
+4. Reload: still logged in, menu shows your name, **Kategorija**, **Odjava**.
+5. Check in Supabase SQL editor:
+   ```sql
+   select provider, provider_id, identity_data from auth.identities order by created_at desc limit 5;
+   select * from public.profiles;
+   ```
+   `profiles.kontestis_id` must equal the identity's `provider_id`.
+6. Reset your test user: `delete from public.profiles where kontestis_id = '<id>';`
 
-# yarn
-yarn dev
+Errors on the callback page show the Supabase message. `provider_email_needs_verification` → "Confirm email" is still ON.
 
-# bun
-bun run dev
-```
+## Rank lists
 
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Public data is only name + surname + score. Names that are empty or look like an email show as `Anonimni`.

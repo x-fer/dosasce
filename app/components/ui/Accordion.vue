@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AccordionRoot } from 'reka-ui'
+import { AccordionRoot } from "reka-ui";
 </script>
 
 <template>

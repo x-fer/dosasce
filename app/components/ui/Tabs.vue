@@ -1,15 +1,20 @@
 <script setup lang="ts">
-import { TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
+import { TabsList, TabsRoot, TabsTrigger } from "reka-ui";
 
-defineProps<{ tabs: { value: string, label: string }[] }>()
+defineProps<{ tabs: { value: string; label: string }[] }>();
 
-const model = defineModel<string>()
+const model = defineModel<string>();
 </script>
 
 <template>
   <TabsRoot v-model="model" class="tabs">
     <TabsList class="list">
-      <TabsTrigger v-for="tab in tabs" :key="tab.value" :value="tab.value" class="trigger">
+      <TabsTrigger
+        v-for="tab in tabs"
+        :key="tab.value"
+        :value="tab.value"
+        class="trigger"
+      >
         {{ tab.label }}
       </TabsTrigger>
     </TabsList>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { currentYear } from '~/config/years'
+import { currentYear } from "~/config/years";
 </script>
 
 <template>
@@ -10,8 +10,22 @@ import { currentYear } from '~/config/years'
     </div>
 
     <div class="logos">
-      <UiAnchor v-for="s in currentYear.sponsors" :key="s.name" :href="s.url" :styled="false" class="logo-link">
-        <NuxtImg :src="s.logo" :alt="s.name" height="80" densities="x1 x2" format="webp" loading="lazy" class="logo" />
+      <UiAnchor
+        v-for="s in currentYear.sponsors"
+        :key="s.name"
+        :href="s.url"
+        :styled="false"
+        class="logo-link"
+      >
+        <NuxtImg
+          :src="s.logo"
+          :alt="s.name"
+          height="80"
+          densities="x1 x2"
+          format="webp"
+          loading="lazy"
+          class="logo"
+        />
       </UiAnchor>
     </div>
   </SectionsBlock>

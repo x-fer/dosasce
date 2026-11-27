@@ -8,13 +8,15 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "format": "prettier --write ."
   },
   "dependencies": {
     "@lucide/vue": "1.80.0",
     "@nuxt/content": "3.17.0",
     "@nuxt/fonts": "1.2.1",
     "@nuxt/image": "2.2.1",
+    "@supabase/supabase-js": "2.119.2",
     "nuxt": "^4.7.0",
     "reka-ui": "2.11.0",
     "vue": "^3.5.45",
@@ -22,6 +24,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.11",
+    "prettier": "3.10.1",
     "typescript": "6.0.3",
     "vue-tsc": "3.3.14"
   }

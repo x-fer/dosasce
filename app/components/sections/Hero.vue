@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ChevronDown } from '@lucide/vue'
-import { currentYear } from '~/config/years'
+import { ChevronDown } from "@lucide/vue";
+import { currentYear } from "~/config/years";
 </script>
 
 <template>
@@ -29,7 +29,11 @@ import { currentYear } from '~/config/years'
       </div>
     </div>
 
-    <a href="#timeline" class="scroll" aria-label="Pomakni se na vremensku crtu">
+    <a
+      href="#timeline"
+      class="scroll"
+      aria-label="Pomakni se na vremensku crtu"
+    >
       <ChevronDown :size="48" :stroke-width="3" aria-hidden="true" />
     </a>
   </section>
@@ -122,7 +126,8 @@ import { currentYear } from '~/config/years'
 }
 
 @keyframes bounce {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(-25%);
     animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
   }

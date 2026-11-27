@@ -38,6 +38,8 @@
 }
 
 @keyframes drift {
-  to { transform: translateX(-600px); }
+  to {
+    transform: translateX(-600px);
+  }
 }
 </style>

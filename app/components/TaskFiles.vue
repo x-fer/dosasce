@@ -1,13 +1,24 @@
 <script setup lang="ts">
-import { Download, FileCode } from '@lucide/vue'
+import { Download, FileCode } from "@lucide/vue";
 
-defineProps<{ base: string }>()
+withDefaults(defineProps<{ base: string; tester?: boolean }>(), {
+  tester: true,
+});
 </script>
 
 <template>
   <div class="files">
-    <UiButton :to="`${base}/input.txt`" external download><Download aria-hidden="true" /> Ulazni podaci</UiButton>
-    <UiButton :to="`${base}/tester.py`" external download variant="primary"><FileCode aria-hidden="true" /> Program za provjeru</UiButton>
+    <UiButton :to="`${base}/input.txt`" external download
+      ><Download aria-hidden="true" /> Ulazni podaci</UiButton
+    >
+    <UiButton
+      v-if="tester"
+      :to="`${base}/tester.py`"
+      external
+      download
+      variant="primary"
+      ><FileCode aria-hidden="true" /> Program za provjeru</UiButton
+    >
   </div>
 </template>
 

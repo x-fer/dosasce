@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import type { NuxtError } from '#app'
+import type { NuxtError } from "#app";
 
-const props = defineProps<{ error: NuxtError }>()
-const notFound = computed(() => props.error.statusCode === 404)
+const props = defineProps<{ error: NuxtError }>();
+const notFound = computed(() => props.error.statusCode === 404);
 
-useSeoMeta({ title: notFound.value ? 'Stranica ne postoji' : 'Greška', robots: 'noindex' })
+useSeoMeta({
+  title: notFound.value ? "Stranica ne postoji" : "Greška",
+  robots: "noindex",
+});
 </script>
 
 <template>
@@ -12,11 +15,23 @@ useSeoMeta({ title: notFound.value ? 'Stranica ne postoji' : 'Greška', robots: 
     <AppPage>
       <div class="error">
         <p class="code">{{ error.statusCode }}</p>
-        <h1>{{ notFound ? 'Patuljci nisu izgradili ovu stranicu' : 'Nešto je pošlo po zlu' }}</h1>
+        <h1>
+          {{
+            notFound
+              ? "Patuljci nisu izgradili ovu stranicu"
+              : "Nešto je pošlo po zlu"
+          }}
+        </h1>
         <p class="text">
-          {{ notFound ? 'Ova stranica ne postoji, vjerojatno ju Djedovi pomoćnici nisu izgradili.' : 'Djedovi pomoćnici već rade na popravku. Pokušaj ponovno kasnije.' }}
+          {{
+            notFound
+              ? "Ova stranica ne postoji, vjerojatno ju Djedovi pomoćnici nisu izgradili."
+              : "Djedovi pomoćnici već rade na popravku. Pokušaj ponovno kasnije."
+          }}
         </p>
-        <UiButton to="/" external variant="ghost">← Vrati se na početnu stranicu</UiButton>
+        <UiButton to="/" external variant="ghost"
+          >← Vrati se na početnu stranicu</UiButton
+        >
       </div>
     </AppPage>
   </NuxtLayout>

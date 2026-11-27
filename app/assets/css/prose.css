@@ -15,9 +15,15 @@
       line-height: 1.2;
     }
 
-    h2 { font-size: var(--text-3xl); }
-    h3 { font-size: var(--text-2xl); }
-    h4 { font-size: var(--text-xl); }
+    h2 {
+      font-size: var(--text-3xl);
+    }
+    h3 {
+      font-size: var(--text-2xl);
+    }
+    h4 {
+      font-size: var(--text-xl);
+    }
 
     :is(h2, h3, h4) + * {
       margin-top: 0.75em;
@@ -43,8 +49,12 @@
       padding-inline-start: 1.5em;
     }
 
-    ul { list-style: disc; }
-    ol { list-style: decimal; }
+    ul {
+      list-style: disc;
+    }
+    ol {
+      list-style: decimal;
+    }
 
     li + li {
       margin-top: 0.375em;

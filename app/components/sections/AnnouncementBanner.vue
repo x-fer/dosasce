@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ title: string, description: string }>()
+defineProps<{ title: string; description: string }>();
 </script>
 
 <template>
@@ -69,6 +69,8 @@ defineProps<{ title: string, description: string }>()
 }
 
 @keyframes pulse {
-  50% { opacity: 0.5; }
+  50% {
+    opacity: 0.5;
+  }
 }
 </style>

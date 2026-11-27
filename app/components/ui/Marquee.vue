@@ -1,17 +1,24 @@
 <script setup lang="ts">
-withDefaults(defineProps<{
-  direction?: 'left' | 'right'
-  duration?: string
-  gap?: string
-}>(), {
-  direction: 'left',
-  duration: '40s',
-  gap: 'var(--space-8)'
-})
+withDefaults(
+  defineProps<{
+    direction?: "left" | "right";
+    duration?: string;
+    gap?: string;
+  }>(),
+  {
+    direction: "left",
+    duration: "40s",
+    gap: "var(--space-8)",
+  },
+);
 </script>
 
 <template>
-  <div class="marquee" :data-direction="direction" :style="{ '--marquee-duration': duration, '--marquee-gap': gap }">
+  <div
+    class="marquee"
+    :data-direction="direction"
+    :style="{ '--marquee-duration': duration, '--marquee-gap': gap }"
+  >
     <div class="track">
       <div class="group">
         <slot />
@@ -68,6 +75,8 @@ withDefaults(defineProps<{
 }
 
 @keyframes scroll {
-  to { transform: translateX(-50%); }
+  to {
+    transform: translateX(-50%);
+  }
 }
 </style>
