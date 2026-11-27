@@ -5,11 +5,12 @@ import {
   CollapsibleRoot,
   CollapsibleTrigger,
 } from "reka-ui";
+
 import { currentYear } from "~/config/years";
 
-const open = ref(false);
-const { ready, user, displayName, category, signIn, signOut } = useAuth();
-const header = useTemplateRef("header");
+const isOpen = ref(false);
+const { isReady, user, displayName, category, signIn, signOut } = useAuth();
+const header = useTemplateRef<HTMLElement>("header");
 const route = useRoute();
 
 const tasks = computed(() =>
@@ -22,19 +23,19 @@ const firstOpening = computed(
 watch(
   () => route.fullPath,
   () => {
-    open.value = false;
+    isOpen.value = false;
   },
 );
 
 function onPointerDown(event: PointerEvent) {
-  if (!header.value?.contains(event.target as Node)) open.value = false;
+  if (!header.value?.contains(event.target as Node)) isOpen.value = false;
 }
 
 function onKeyDown(event: KeyboardEvent) {
-  if (event.key === "Escape") open.value = false;
+  if (event.key === "Escape") isOpen.value = false;
 }
 
-watch(open, (value) => {
+watch(isOpen, (value) => {
   if (value) {
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -45,7 +46,7 @@ watch(open, (value) => {
 });
 
 onBeforeUnmount(() => {
-  open.value = false;
+  isOpen.value = false;
 });
 
 async function onAuthAction(action: () => Promise<void>) {
@@ -63,14 +64,14 @@ async function onAuthAction(action: () => Promise<void>) {
 
 <template>
   <header ref="header" class="header">
-    <CollapsibleRoot v-model:open="open">
+    <CollapsibleRoot v-model:open="isOpen">
       <div class="bar">
         <NuxtLink to="/" class="logo">došašće++</NuxtLink>
         <CollapsibleTrigger
           class="toggle"
-          :aria-label="open ? 'Zatvori izbornik' : 'Otvori izbornik'"
+          :aria-label="isOpen ? 'Zatvori izbornik' : 'Otvori izbornik'"
         >
-          <X v-if="open" aria-hidden="true" />
+          <X v-if="isOpen" aria-hidden="true" />
           <Menu v-else aria-hidden="true" />
         </CollapsibleTrigger>
       </div>
@@ -116,7 +117,7 @@ async function onAuthAction(action: () => Promise<void>) {
           </div>
 
           <ClientOnly>
-            <div v-if="ready" class="group">
+            <div v-if="isReady" class="group">
               <h2 class="group-title">
                 <CircleUser aria-hidden="true" />
                 {{ user ? (displayName ?? "Moj račun") : "Račun" }}

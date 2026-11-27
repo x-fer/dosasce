@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Lock, TriangleAlert } from "@lucide/vue";
-import { categoryLabels, currentYear, type Category } from "~/config/years";
+
+import { type Category, CATEGORY_LABELS, currentYear } from "~/config/years";
 
 usePageSeo({
   title: "Kategorija",
@@ -17,7 +18,7 @@ const descriptions: Record<Category, string> = {
 };
 
 const {
-  ready,
+  isReady,
   user,
   displayName,
   category,
@@ -29,23 +30,24 @@ const route = useRoute();
 const next = computed(() => safeNext(route.query.next));
 
 const selected = ref<Category>();
-const confirming = ref(false);
-const saving = ref(false);
-const loadError = ref(false);
+const isConfirming = ref(false);
+const isSaving = ref(false);
+const hasLoadError = ref(false);
 
 async function load() {
-  loadError.value = false;
+  hasLoadError.value = false;
+
   try {
     await refreshCategory();
   } catch {
-    loadError.value = true;
+    hasLoadError.value = true;
   }
 }
 
 watch(
   user,
   (u) => {
-    if (u) load();
+    if (u) void load();
   },
   { immediate: true },
 );
@@ -64,14 +66,17 @@ async function login() {
 
 async function submit() {
   if (!selected.value) return;
-  saving.value = true;
+
+  isSaving.value = true;
+
   try {
-    const created = await setCategory(selected.value);
+    const isCreated = await setCategory(selected.value);
+
     toast.add(
-      created
+      isCreated
         ? {
             title: "Kategorija spremljena",
-            description: categoryLabels[selected.value],
+            description: CATEGORY_LABELS[selected.value],
             status: "success",
           }
         : {
@@ -80,6 +85,7 @@ async function submit() {
             status: "warning",
           },
     );
+
     if (next.value) await navigateTo(next.value);
   } catch {
     toast.add({
@@ -88,8 +94,8 @@ async function submit() {
       status: "error",
     });
   } finally {
-    saving.value = false;
-    confirming.value = false;
+    isSaving.value = false;
+    isConfirming.value = false;
   }
 }
 </script>
@@ -100,7 +106,7 @@ async function submit() {
 
     <ClientOnly>
       <div
-        v-if="!ready || (user && category === undefined && !loadError)"
+        v-if="!isReady || (user && category === undefined && !hasLoadError)"
         class="state"
       >
         <UiSpinner label="Učitavanje" class="spinner" />
@@ -112,7 +118,7 @@ async function submit() {
         <UiButton @click="login">Prijava</UiButton>
       </div>
 
-      <div v-else-if="loadError" class="state" role="alert">
+      <div v-else-if="hasLoadError" class="state" role="alert">
         <h2>Kategorija se nije učitala</h2>
         <p>Došlo je do greške. Pokušaj ponovno.</p>
         <UiButton variant="outline" @click="load">Pokušaj ponovno</UiButton>
@@ -125,7 +131,7 @@ async function submit() {
           <Lock aria-hidden="true" />
           <div>
             <p class="locked-label">
-              {{ categoryLabels[category] ?? category }}
+              {{ CATEGORY_LABELS[category] ?? category }}
             </p>
             <p>
               Kategorija je konačna za ovu godinu. Za promjenu se javi na
@@ -137,7 +143,7 @@ async function submit() {
 
         <form
           v-else
-          @submit.prevent="confirming ? submit() : (confirming = true)"
+          @submit.prevent="isConfirming ? submit() : (isConfirming = true)"
         >
           <div class="warning">
             <TriangleAlert aria-hidden="true" />
@@ -148,7 +154,7 @@ async function submit() {
             </p>
           </div>
 
-          <fieldset class="options" :disabled="confirming || saving">
+          <fieldset class="options" :disabled="isConfirming || isSaving">
             <legend class="visually-hidden">Natjecateljska kategorija</legend>
             <label v-for="c in currentYear.categories" :key="c" class="option">
               <input
@@ -159,32 +165,32 @@ async function submit() {
                 required
               />
               <span>
-                <span class="option-label">{{ categoryLabels[c] }}</span>
+                <span class="option-label">{{ CATEGORY_LABELS[c] }}</span>
                 <span class="option-description">{{ descriptions[c] }}</span>
               </span>
             </label>
           </fieldset>
 
-          <p v-if="confirming && selected" class="confirm" role="alert">
+          <p v-if="isConfirming && selected" class="confirm" role="alert">
             Potvrdi odabir kategorije
-            <strong>{{ categoryLabels[selected] }}</strong>. Ovo se ne može
+            <strong>{{ CATEGORY_LABELS[selected] }}</strong>. Ovo se ne može
             poništiti.
           </p>
           <div class="actions">
             <UiButton
-              v-if="confirming"
+              v-if="isConfirming"
               variant="ghost"
-              :disabled="saving"
-              @click="confirming = false"
+              :disabled="isSaving"
+              @click="isConfirming = false"
               >Odustani</UiButton
             >
             <UiButton
               type="submit"
-              :variant="confirming ? 'primary' : 'default'"
+              :variant="isConfirming ? 'primary' : 'default'"
               :disabled="!selected"
-              :loading="saving"
+              :loading="isSaving"
             >
-              {{ confirming ? "Potvrdi" : "Spremi kategoriju" }}
+              {{ isConfirming ? "Potvrdi" : "Spremi kategoriju" }}
             </UiButton>
           </div>
         </form>

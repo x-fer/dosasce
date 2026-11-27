@@ -13,6 +13,7 @@ const props = withDefaults(
   {
     variant: "default",
     size: "md",
+    to: undefined,
     type: "button",
   },
 );

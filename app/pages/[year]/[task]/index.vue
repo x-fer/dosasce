@@ -1,18 +1,19 @@
 <script setup lang="ts">
 import { ExternalLink, Trophy } from "@lucide/vue";
-import years from "~/config/years";
+
+import { YEARS } from "~/config/years";
 
 const route = useRoute();
 const year = Number(route.params.year);
 const num = Number(route.params.task);
-const task = years
-  .find((y) => y.year === year)
-  ?.tasks.find((t) => t.num === num);
+const task = YEARS.find((y) => y.year === year)?.tasks.find(
+  (t) => t.num === num,
+);
 
 if (!task || !isPublished(year, num)) {
   throw createError({
-    statusCode: 404,
-    statusMessage: "Zadatak ne postoji",
+    status: 404,
+    statusText: "Zadatak ne postoji",
     fatal: true,
   });
 }
@@ -23,8 +24,8 @@ const { data: page } = await useAsyncData(`task-${year}-${num}`, () =>
 
 if (!page.value) {
   throw createError({
-    statusCode: 404,
-    statusMessage: "Zadatak ne postoji",
+    status: 404,
+    statusText: "Zadatak ne postoji",
     fatal: true,
   });
 }

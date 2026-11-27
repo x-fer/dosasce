@@ -1,11 +1,12 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import years from "./app/config/years.ts";
+
+import { YEARS } from "./app/config/years.ts";
 
 const siteUrl = "https://dosasce.xfer.hr";
 
-const publishedTasks = years.flatMap((y) =>
+const publishedTasks = YEARS.flatMap((y) =>
   y.tasks
     .filter((t) =>
       existsSync(new URL(`./content/${y.year}/${t.num}.md`, import.meta.url)),
@@ -25,7 +26,7 @@ export default defineNuxtConfig({
   compatibilityDate: "2026-11-27",
   future: { compatibilityVersion: 5 },
   devtools: { enabled: true },
-  modules: ["@nuxt/content", "@nuxt/fonts", "@nuxt/image"],
+  modules: ["@nuxt/content", "@nuxt/eslint", "@nuxt/fonts", "@nuxt/image"],
   css: ["~/assets/css/main.css"],
   runtimeConfig: {
     public: {
@@ -61,30 +62,39 @@ export default defineNuxtConfig({
   experimental: {
     prerenderErrorPages: true,
   },
+  prerender: {
+    routes: [
+      "/arhiva",
+      "/category",
+      "/auth/callback",
+      ...publishedTasks.flatMap((p) => [`/${p}`, `/${p}/rank`]),
+    ],
+  },
   nitro: {
-    prerender: {
-      failOnError: true,
-      routes: [
-        "/arhiva",
-        "/category",
-        "/auth/callback",
-        ...publishedTasks.flatMap((p) => [`/${p}`, `/${p}/rank`]),
-      ],
-    },
+    prerender: { failOnError: true },
   },
   hooks: {
     "nitro:build:public-assets"(nitro) {
       const urls = sitemapPaths
         .map((p) => `  <url><loc>${siteUrl}${p}</loc></url>`)
         .join("\n");
+
       writeFileSync(
         join(nitro.options.output.publicDir, "sitemap.xml"),
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
       );
     },
   },
+  typescript: {
+    nodeTsConfig: { include: ["../content.config.ts"] },
+  },
   content: {
     experimental: { sqliteConnector: "native" },
+  },
+  eslint: {
+    config: {
+      typescript: { strict: false, tsconfigPath: "./tsconfig.json" },
+    },
   },
   image: {
     format: ["avif", "webp"],

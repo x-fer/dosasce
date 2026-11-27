@@ -12,17 +12,22 @@ export default defineNuxtPlugin((nuxtApp) => {
   });
 
   const session = useState<Session | null>("auth-session", () => null);
-  const ready = useState("auth-ready", () => false);
+  const isReady = useState("auth-ready", () => false);
 
   supabase.auth.onAuthStateChange((_event, next) => {
-    const userChanged = next?.user.id !== session.value?.user.id;
+    const hasUserChanged = next?.user.id !== session.value?.user.id;
+
     session.value = next;
-    ready.value = true;
-    if (!userChanged) return;
+    isReady.value = true;
+
+    if (!hasUserChanged) return;
+
     nuxtApp
       .runWithContext(() => {
         const auth = useAuth();
+
         auth.category.value = undefined;
+
         return auth.refreshCategory();
       })
       .catch(() => {});

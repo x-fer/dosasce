@@ -2,10 +2,10 @@
 import type { NuxtError } from "#app";
 
 const props = defineProps<{ error: NuxtError }>();
-const notFound = computed(() => props.error.statusCode === 404);
+const isNotFound = computed(() => props.error.status === 404);
 
 useSeoMeta({
-  title: notFound.value ? "Stranica ne postoji" : "Greška",
+  title: isNotFound.value ? "Stranica ne postoji" : "Greška",
   robots: "noindex",
 });
 </script>
@@ -14,17 +14,17 @@ useSeoMeta({
   <NuxtLayout>
     <AppPage>
       <div class="error">
-        <p class="code">{{ error.statusCode }}</p>
+        <p class="code">{{ error.status }}</p>
         <h1>
           {{
-            notFound
+            isNotFound
               ? "Patuljci nisu izgradili ovu stranicu"
               : "Nešto je pošlo po zlu"
           }}
         </h1>
         <p class="text">
           {{
-            notFound
+            isNotFound
               ? "Ova stranica ne postoji, vjerojatno ju Djedovi pomoćnici nisu izgradili."
               : "Djedovi pomoćnici već rade na popravku. Pokušaj ponovno kasnije."
           }}

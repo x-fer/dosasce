@@ -9,7 +9,10 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
-    "format": "prettier --write ."
+    "lint": "eslint . --cache --cache-location node_modules/.cache/eslint/ --cache-strategy content",
+    "lint:fix": "eslint . --cache --cache-location node_modules/.cache/eslint/ --cache-strategy content --fix",
+    "format": "prettier . --cache --cache-strategy content --check",
+    "format:fix": "prettier . --cache --cache-strategy content --write"
   },
   "dependencies": {
     "@lucide/vue": "1.80.0",
@@ -23,7 +26,13 @@
     "vue-router": "^5.4.0"
   },
   "devDependencies": {
+    "@nuxt/eslint": "1.17.0",
     "@types/node": "26.6.11",
+    "eslint": "10.14.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-import-x": "4.18.1",
+    "eslint-plugin-perfectionist": "5.13.0",
+    "eslint-plugin-unicorn": "79.0.0",
     "prettier": "3.10.1",
     "typescript": "6.0.3",
     "vue-tsc": "3.3.14"

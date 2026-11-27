@@ -11,23 +11,23 @@ const props = withDefaults(
   },
 );
 
-const external = computed(() => /^https?:\/\//.test(props.href));
+const isExternal = computed(() => /^https?:\/\//.test(props.href));
 </script>
 
 <template>
   <NuxtLink
     :to="href"
-    :external="external"
-    :target="external ? '_blank' : undefined"
-    :rel="external ? 'noopener noreferrer' : undefined"
+    :external="isExternal"
+    :target="isExternal ? '_blank' : undefined"
+    :rel="isExternal ? 'noopener noreferrer' : undefined"
     :class="{ anchor: styled }"
   >
     <slot /><ArrowUpRight
-      v-if="external && styled"
+      v-if="isExternal && styled"
       class="marker"
       aria-hidden="true"
     />
-    <span v-if="external" class="visually-hidden"
+    <span v-if="isExternal" class="visually-hidden"
       >(otvara se u novoj kartici)</span
     >
   </NuxtLink>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ChevronDown } from "@lucide/vue";
+
 import { currentYear } from "~/config/years";
 </script>
 

@@ -10,10 +10,23 @@ cp .env.example .env  # fill NUXT_PUBLIC_SUPABASE_URL / NUXT_PUBLIC_SUPABASE_KEY
 pnpm install
 pnpm dev              # http://localhost:3000
 pnpm typecheck
+pnpm lint             # eslint; pnpm lint:fix to autofix
+pnpm format           # prettier --check; pnpm format:fix to write
 pnpm generate         # static build → .output/public
 ```
 
 Env vars are baked in at `pnpm generate`, so set them in Workers Builds variables too.
+
+## Conventions
+
+Enforced by `pnpm lint` unless noted. Formatting is Prettier only (defaults).
+
+- `type`, never `interface`; no `enum`, no `as unknown as X`.
+- `as const` objects and exported lookup maps are `UPPER_SNAKE_CASE` (`CATEGORY_LABELS = {…} as const satisfies Record<…>`).
+- Files kebab-case (`app-header.vue` is still `<AppHeader>`; `[year]` route names fine). Named exports only in `utils/`, `composables/`, `config/`, `types/`.
+- Booleans prefixed `is/has/can/should/show`. Lint only sees plain `boolean`, not `Ref<boolean>`/`ComputedRef<boolean>`: prefix those by hand (`isOpen = ref(false)`).
+- `import { type X }`; imports sorted, no duplicates or cycles. No `any`, no deprecated APIs; unused only with `_` prefix; exhaustive switches; promises awaited or `void`ed.
+- Not linted: ids from outside systems are branded (`KontestisId`, `SupabaseUserId` in `app/utils/brand.ts`); cast with `toKontestisId` / `toSupabaseUserId` only where the id enters the app.
 
 ## Try the auth flow
 

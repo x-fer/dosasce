@@ -7,8 +7,8 @@ const { data: page } = await useAsyncData(`page-${props.path}`, () =>
 
 if (!page.value) {
   throw createError({
-    statusCode: 404,
-    statusMessage: "Stranica ne postoji",
+    status: 404,
+    statusText: "Stranica ne postoji",
     fatal: true,
   });
 }

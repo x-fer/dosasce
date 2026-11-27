@@ -1,28 +1,25 @@
 <script setup lang="ts">
 import { ArrowLeft } from "@lucide/vue";
-import years, {
-  categoryLabels,
-  legacyCategoryLabels,
-  type Category,
-} from "~/config/years";
 
-interface Row {
+import { categoryLabel, YEARS } from "~/config/years";
+
+type Row = {
   name: string;
   category: string;
   score: number;
   time?: string;
-}
+};
 
 const route = useRoute();
 const year = Number(route.params.year);
 const num = Number(route.params.task);
-const config = years.find((y) => y.year === year);
+const config = YEARS.find((y) => y.year === year);
 const task = config?.tasks.find((t) => t.num === num);
 
 if (!config || !task || !isPublished(year, num)) {
   throw createError({
-    statusCode: 404,
-    statusMessage: "Rang lista ne postoji",
+    status: 404,
+    statusText: "Rang lista ne postoji",
     fatal: true,
   });
 }
@@ -42,7 +39,7 @@ const tabs = computed(() => [
     ...new Set((rows.value ?? []).map((r) => r.category).filter(Boolean)),
   ].map((c) => ({
     value: c,
-    label: categoryLabels[c as Category] ?? legacyCategoryLabels[c] ?? c,
+    label: categoryLabel(c),
   })),
 ]);
 const visible = computed(() =>

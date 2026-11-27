@@ -1,5 +1,6 @@
 import type { Session } from "@supabase/supabase-js";
-import { currentYear, type Category } from "~/config/years";
+
+import { type Category, currentYear, isCategory } from "~/config/years";
 
 export function safeNext(value: unknown): string | undefined {
   return typeof value === "string" &&
@@ -13,7 +14,7 @@ export function safeNext(value: unknown): string | undefined {
 export function useAuth() {
   const { $supabase: supabase } = useNuxtApp();
   const session = useState<Session | null>("auth-session", () => null);
-  const ready = useState("auth-ready", () => false);
+  const isReady = useState("auth-ready", () => false);
   /** `undefined` while unknown or logged out, `null` when not chosen for the current year. */
   const category = useState<Category | null | undefined>(
     "auth-category",
@@ -21,24 +22,33 @@ export function useAuth() {
   );
 
   const user = computed(() => session.value?.user ?? null);
+  const userId = computed(() =>
+    user.value ? toSupabaseUserId(user.value.id) : null,
+  );
   const displayName = computed(() => {
-    const meta = user.value?.user_metadata;
-    const name = [meta?.full_name, meta?.name].find(
-      (n) => typeof n === "string" && n.trim() && !n.includes("@"),
+    const meta: Record<string, unknown> = user.value?.user_metadata ?? {};
+    const name = [meta.full_name, meta.name].find(
+      (n): n is string =>
+        typeof n === "string" && n.trim() !== "" && !n.includes("@"),
     );
-    return (name as string | undefined)?.trim() ?? null;
+
+    return name?.trim() ?? null;
   });
 
   async function refreshCategory() {
     const {
       data: { session: current },
     } = await supabase.auth.getSession();
+
     if (!current) return (category.value = undefined);
-    const { data, error } = await supabase.rpc("my_category", {
+
+    const res = await supabase.rpc("my_category", {
       p_year: currentYear.year,
     });
-    if (error) throw error;
-    return (category.value = (data as Category | null) ?? null);
+
+    if (res.error) throw res.error;
+
+    return (category.value = isCategory(res.data) ? res.data : null);
   }
 
   async function signIn(next = location.pathname + location.search) {
@@ -47,11 +57,13 @@ export function useAuth() {
       provider: "custom:kontestis",
       options: { redirectTo },
     });
+
     if (error) throw error;
   }
 
   async function signOut() {
     const { error } = await supabase.auth.signOut();
+
     if (error) throw error;
   }
 
@@ -60,15 +72,19 @@ export function useAuth() {
     const { error } = await supabase
       .from("profiles")
       .insert({ year: currentYear.year, category: value });
+
     if (error && error.code !== "23505") throw error;
+
     await refreshCategory();
+
     return !error;
   }
 
   return {
     session,
-    ready,
+    isReady,
     user,
+    userId,
     displayName,
     category,
     refreshCategory,

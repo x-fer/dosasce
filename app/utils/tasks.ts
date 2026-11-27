@@ -21,5 +21,6 @@ export function formatDate(iso: string): string {
   const parts = Object.fromEntries(
     dateFormat.formatToParts(new Date(iso)).map((p) => [p.type, p.value]),
   );
+
   return `${Number(parts.day)}. ${Number(parts.month)}. ${parts.year}.`;
 }

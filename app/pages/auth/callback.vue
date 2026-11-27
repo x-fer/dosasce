@@ -11,13 +11,21 @@ const error = ref<string>();
 onMounted(async () => {
   try {
     const queryError = route.query.error_description ?? route.query.error;
+
     if (queryError) throw new Error(String(queryError));
+
     const { error: initError } = await supabase.auth.initialize();
+
     if (initError) throw initError;
+
     const { data, error: sessionError } = await supabase.auth.getSession();
+
     if (sessionError) throw sessionError;
+
     if (!data.session) throw new Error("Sesija nije pronađena.");
+
     const category = await refreshCategory();
+
     await navigateTo(category ? next : { path: "/category", query: { next } }, {
       replace: true,
     });

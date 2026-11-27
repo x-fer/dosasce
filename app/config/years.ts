@@ -1,50 +1,64 @@
+import type { KontestisId } from "../utils/brand.ts";
+
 export type Category =
   "osnovna" | "srednja" | "preddiplomski" | "diplomski" | "open";
 
-export interface Task {
+export type Task = {
   num: number;
   title: string;
   /** ISO 8601 with Croatian offset. */
   opensAt: string;
   closesAt: string;
-  kontestisContestId?: string;
-  kontestisProblemId?: string;
+  kontestisContestId?: KontestisId;
+  kontestisProblemId?: KontestisId;
   /** Set to false when the task has no tester.py. */
   tester?: false;
-}
+};
 
-export interface Sponsor {
+export type Sponsor = {
   name: string;
   logo: string;
   url: string;
   text: string;
-}
+};
 
-export interface Year {
+export type Year = {
   year: number;
   archived?: boolean;
   announcement?: { title: string; description: string };
   awards?: { date: string; location: string };
   sponsors: Sponsor[];
   categories: Category[];
-  hiddenKontestisIds: string[];
+  hiddenKontestisIds: KontestisId[];
   tasks: Task[];
-}
+};
 
-export const categoryLabels: Record<Category, string> = {
+export const CATEGORY_LABELS = {
   osnovna: "Osnovna škola",
   srednja: "Srednja škola",
   preddiplomski: "Preddiplomski studij",
   diplomski: "Diplomski studij",
   open: "Open",
-};
+} as const satisfies Record<Category, string>;
 
 /** Categories used before 2026, only in archive JSON. */
-export const legacyCategoryLabels: Record<string, string> = {
+export const LEGACY_CATEGORY_LABELS = {
   skolarci: "Školarci",
-};
+} as const satisfies Record<string, string>;
 
-const years: Year[] = [
+export function isCategory(value: unknown): value is Category {
+  return typeof value === "string" && Object.hasOwn(CATEGORY_LABELS, value);
+}
+
+export function categoryLabel(value: string): string {
+  if (isCategory(value)) return CATEGORY_LABELS[value];
+
+  const legacy: Partial<Record<string, string>> = LEGACY_CATEGORY_LABELS;
+
+  return legacy[value] ?? value;
+}
+
+export const YEARS: Year[] = [
   {
     year: 2026,
     // TODO: awards date/location, sponsors, Kontestis ids.
@@ -162,6 +176,4 @@ const years: Year[] = [
   },
 ];
 
-export default years;
-
-export const currentYear = years.find((y) => !y.archived)!;
+export const currentYear = YEARS.find((y) => !y.archived)!;

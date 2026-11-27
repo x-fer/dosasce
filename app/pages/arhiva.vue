@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { FileText, Trophy } from "@lucide/vue";
-import years from "~/config/years";
 
-const archived = years.filter((y) => y.archived);
+import { YEARS } from "~/config/years";
+
+const archived = YEARS.filter((y) => y.archived);
 
 usePageSeo({
   title: "Arhiva",
