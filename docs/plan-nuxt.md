@@ -16,7 +16,7 @@ Submissions and judging happen on Kontestis; Došašće shows tasks, rank lists,
 | Task text | Official `@nuxt/content`, Markdown with Vue components (MDC) |
 | UI | Nuxt UI (official, free): table, modal, select, buttons. No separate component-library decision. |
 | Auth | Plain supabase-js in a small client plugin. Skip `@nuxtjs/supabase`. |
-| Hosting | Static on Cloudflare Pages, €0, no adapter (output dir: see Hosting) |
+| Hosting | Static on Cloudflare Workers (static assets only, no Worker script), €0, no adapter (see Hosting) |
 
 Rule: Nuxt + Nuxt UI + Nuxt Content + supabase-js. Nothing else.
 Allowed exceptions: `@iconify-json/lucide` (icons bundled at build; otherwise Nuxt UI fetches them from the Iconify API at runtime). Dev: `eslint`, `@nuxt/eslint`, `typescript`, `vue-tsc`, `prettier`.
@@ -60,7 +60,7 @@ Task text: `content/<year>/<n>.md`, assets in `public/problem-assets/<year>/<n>/
 - **Task** `/[year]/[task]`: cover image, statement, download buttons for `input.txt` + `tester.py` (`TaskFiles` component), "Predaj na Kontestisu" button (contest link), link to rank list.
 - **Rank list** `/[year]/[task]/rank`:
   - Category tabs (Ukupno + categories). Default tab = the user's category.
-  - Columns: rank, full name, score (`toFixed(2)`). Full names are shown.
+  - Columns: rank, full name, score (`toFixed(2)`). **Public data is only name + surname + score.** Never show emails, usernames, avatars or ids. If a name is missing or looks like an email, show `Anonimni`, never the raw value.
   - Highlight your own row. Back-to-task link.
   - Ties while the task is live: equal scores share a rank (Kontestis has no time data live, see Ties). The final JSON has exact time-ordered ranks.
   - **Users without a category are not shown.** Someone who only submits on Kontestis without picking a category on Došašće doesn't appear. If you're logged in without a category, show a banner telling you to pick one. Logged in but not in the Kontestis contest: say "join the contest on Kontestis".
@@ -85,19 +85,21 @@ Task text: `content/<year>/<n>.md`, assets in `public/problem-assets/<year>/<n>/
 
 - **Unopened tasks:** the organizing team pushes each task to the repo exactly when it should open (existing process for 3 years). An unpushed task isn't in the repo, so it can't leak. Never commit a task early: anything in the build is public through the HTML, `_payload.json` and the Nuxt Content SQL dump.
 - Prerender routes generated from `years.ts` in `nitro.prerender.routes` (the crawler won't find unlinked pages), for `/[year]/[task]` and `/[year]/[task]/rank`. Set `failOnError: true`.
-- 404: keep the generated `404.html` (correct 404 status on Pages). Enable `experimental.prerenderErrorPages` so it contains `error.vue`.
-- Trailing slash: Pages redirects `/2026/1` → `/2026/1/`. Either set `nitro.prerender.autoSubfolderIndex: false` (unverified that it removes the redirect) or use trailing slashes consistently in links.
+- 404: keep the generated `404.html`, served with a 404 status via `not_found_handling: "404-page"`. Enable `experimental.prerenderErrorPages` so it contains `error.vue`.
+- **No trailing slashes** (Nuxt's default). Set `html_handling: "drop-trailing-slash"` in `wrangler.jsonc`: `/2026/1/index.html` is served at `/2026/1`, and `/2026/1/` redirects to `/2026/1`. Keep Nuxt's default `<route>/index.html` output and NuxtLink's default (no slash). Link task files with absolute paths (`/2026/1/input.txt`), never relative ones.
 - Nuxt Content:
   - `useAsyncData` with fixed keys (e.g. `task-2026-1`) so navigation reads `_payload.json` and never downloads the SQLite WASM + SQL dump. Check the Network tab after the build.
   - `content.experimental.sqliteConnector: 'native'` (Node ≥ 22.5; avoids better-sqlite3).
   - Fallback if the WASM still shows up: `@nuxtjs/mdc` + `<MDCRenderer>`.
-- Cloudflare Pages:
-  - Build command `pnpm generate`. **Output dir `dist`** (on Pages CI Nitro auto-selects `cloudflare-pages-static`, which writes `dist/`, not `.output/public`).
-  - Pin `NODE_VERSION` (≥ 22.5) and `PNPM_VERSION`.
+- Cloudflare Workers (static assets, deployed by Workers Builds from Git, `wrangler deploy`, never `wrangler pages deploy`):
+  - Assets-only `wrangler.jsonc`: `name`, `compatibility_date`, `assets: { directory: "./.output/public", not_found_handling: "404-page", html_handling: "drop-trailing-slash" }`. No `main`, so no Worker script runs and every request is a free static-asset request.
+  - Build command `pnpm generate`, deploy command `npx wrangler deploy`.
+  - Unverified: Nitro may auto-detect a Cloudflare preset in Workers Builds and write somewhere other than `.output/public`. Check the first build log. If it does, force `nitro.preset: 'static'` or point `assets.directory` at the real output.
+  - Node and pnpm are pinned in `mise.toml` (see Ops). Also set `NODE_VERSION` and `PNPM_VERSION` in the Workers Builds env until the build is confirmed to read mise.
+  - Custom domain `dosasce.xfer.hr`: the `xfer.hr` zone is on Cloudflare, so a Workers custom domain works.
   - Turn off Rocket Loader and Email Obfuscation.
-  - Optional `_headers`: `/_nuxt/*` immutable.
-- `public/_redirects` for old URLs: `/2025/:n/problem` → `/2025/:n`, `/2025/:n/leaderboard` → `/2025/:n/rank`, `/settings` → `/category`.
-- Later option: Workers static assets (assets-only `wrangler.jsonc`, `not_found_handling: "404-page"`), which is Cloudflare's long-term direction. Pages is fine for now.
+  - Optional `_headers`: `/_nuxt/*` immutable (applies to static assets, which is everything here).
+- Why not Pages: it's not deprecated, but Cloudflare tells new projects to use Workers and puts all new feature work there.
 
 ## SEO
 
@@ -128,7 +130,7 @@ create table profiles (
 - Verify end to end that the Kontestis `sub` lands in `auth.identities` (`provider_id` / `identity_data.sub`) **before** writing the trigger. The whole join depends on it.
 - Auth settings:
   - disable email signup and Google;
-  - Site URL plus redirect allow list: prod `/auth/callback`, `http://localhost:3000/**`, `https://*.<project>.pages.dev/**` (previews; the pattern is unverified);
+  - Site URL plus redirect allow list: prod `/auth/callback`, `http://localhost:3000/**`, `https://*-dosasce.<account>.workers.dev/**` (Workers preview URLs; the pattern is unverified);
   - run Security Advisor.
 - Admin runbook (SQL): change category, delete a user (GDPR erasure). Contact: dosasce@xfer.hr.
 - Backup `profiles` + `auth.users (id, email)` before the awards (free tier has no PITR).
@@ -153,11 +155,12 @@ create table profiles (
   - fetch the leaderboard, `by-problem-all` submissions and profiles;
   - drop users without a category;
   - rank by score desc, then earliest best-score submission id;
-  - keep full names, strip emails/domains;
+  - keep only full name, category and score per row (rank comes from the row order); no emails, ids, usernames or avatars;
   - commit `public/archive/<year>/<n>.json`.
-- **2025 archive now:** export the Supabase `leaderboard` view (db/leaderboard.sql) to JSON (sorted by score desc, then submitted_at asc; drop `user_id`, `avatar_url`) before the old tables go away.
+- **2025 archive now:** export the Supabase `leaderboard` view (db/leaderboard.sql) to JSON (sorted by score desc, then submitted_at asc; keep only `full_name`, `user_category`, score and the Vrijeme time) before the old tables go away.
 - Convert the 2025 covers (7 MB PNGs) to webp/jpg.
 - Pin the major version: `"nuxt": "^4.7"`, so `pnpm up` stays on 4.x. Nuxt 5 is expected around Q4 2026, and Nuxt 4 is supported until 6 months after that. Set `future.compatibilityVersion: 5` now so the jump is mostly done.
+- Versions: `mise.toml` pins Node 26.13.1 (Active LTS since 2026-10-28, EOL 2029-04-30) and pnpm 12.23.0 (pnpm 12 supports Node 18–26). Bump both once a year in the rollover.
 
 ## Decisions (2026-11-27)
 
