@@ -1,0 +1,75 @@
+<script setup lang="ts">
+import { ExternalLink, Trophy } from '@lucide/vue'
+import years from '~/config/years'
+
+const route = useRoute()
+const year = Number(route.params.year)
+const num = Number(route.params.task)
+const task = years.find(y => y.year === year)?.tasks.find(t => t.num === num)
+
+if (!task || !isPublished(year, num)) {
+  throw createError({ statusCode: 404, statusMessage: 'Zadatak ne postoji', fatal: true })
+}
+
+const { data: page } = await useAsyncData(`task-${year}-${num}`, () =>
+  queryCollection('tasks').path(taskPath(year, num)).first())
+
+if (!page.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Zadatak ne postoji', fatal: true })
+}
+
+usePageSeo({ title: page.value.title, description: page.value.description })
+</script>
+
+<template>
+  <AppPage v-if="page">
+    <ContentCover v-if="page.cover" :src="page.cover" :alt="page.coverAlt" />
+    <p class="eyebrow">{{ year }}. · Zadatak {{ num }}</p>
+    <h1 class="title">{{ page.title }}</h1>
+    <ContentRenderer :value="page" class="prose" />
+    <TaskFiles :base="`/problem-assets/${year}/${num}`" />
+    <div class="actions">
+      <UiButton
+        v-if="task?.kontestisContestId"
+        :to="`https://kontestis.ac/contest/${task.kontestisContestId}`"
+        external
+        target="_blank"
+        rel="noopener"
+        size="lg"
+      >
+        Predaj na Kontestisu <ExternalLink aria-hidden="true" />
+      </UiButton>
+      <UiButton :to="rankPath(year, num)" variant="outline" size="lg">
+        <Trophy aria-hidden="true" /> Rang lista
+      </UiButton>
+    </div>
+  </AppPage>
+</template>
+
+<style scoped>
+.eyebrow {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-block: var(--space-2) var(--space-8);
+  color: var(--color-red);
+  font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
+  line-height: 1.1;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+
+  svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
+</style>

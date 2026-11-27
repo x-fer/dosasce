@@ -1,0 +1,9 @@
+{
+  "name": "dosasce",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./.output/public",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  }
+}
