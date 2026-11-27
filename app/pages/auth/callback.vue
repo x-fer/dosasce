@@ -1,11 +1,19 @@
 <script setup lang="ts">
+definePageMeta({ i18n: false });
+
 usePageSeo({ title: "Prijava", description: "Prijava preko Kontestisa." });
 useSeoMeta({ robots: "noindex" });
 
 const { $supabase: supabase } = useNuxtApp();
 const { refreshCategory } = useAuth();
 const route = useRoute();
-const next = safeNext(route.query.next) ?? "/";
+const { locales, defaultLocale } = useI18n();
+const next = safeNext(route.query.next) ?? `/${defaultLocale}`;
+const localePath = useLocalePath();
+const nextLocale = locales.value.find(
+  (l) => next === `/${l.code}` || next.startsWith(`/${l.code}/`),
+)?.code;
+const categoryPath = localePath("/category", nextLocale);
 const error = ref<string>();
 
 onMounted(async () => {
@@ -35,9 +43,12 @@ onMounted(async () => {
 
     const category = await refreshCategory();
 
-    await navigateTo(category ? next : { path: "/category", query: { next } }, {
-      replace: true,
-    });
+    await navigateTo(
+      category ? next : { path: categoryPath, query: { next } },
+      {
+        replace: true,
+      },
+    );
   } catch (e) {
     console.error(e);
     error.value = "Nešto je pošlo po zlu. Pokušaj ponovno.";
@@ -50,7 +61,10 @@ onMounted(async () => {
     <div v-if="error" class="state" role="alert">
       <h2>Prijava nije uspjela</h2>
       <p>{{ error }}</p>
-      <UiButton :to="{ path: '/category', query: { next } }" variant="outline"
+      <UiButton
+        :to="{ path: '/category', query: { next } }"
+        :locale="nextLocale"
+        variant="outline"
         >Pokušaj ponovno</UiButton
       >
     </div>

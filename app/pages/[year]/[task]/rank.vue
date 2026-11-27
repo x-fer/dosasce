@@ -75,15 +75,15 @@ usePageSeo({
 
 <template>
   <AppPage>
-    <NuxtLink :to="taskPath(year, num)" class="back"
-      ><ArrowLeft aria-hidden="true" /> {{ task?.title }}</NuxtLink
+    <NuxtLinkLocale :to="taskPath(year, num)" class="back"
+      ><ArrowLeft aria-hidden="true" /> {{ task?.title }}</NuxtLinkLocale
     >
     <h1 class="title">Ljestvica</h1>
 
     <ClientOnly>
       <p v-if="!config?.archived && myCategory === null" class="banner">
         Kategorija nije odabrana pa se ne prikazuješ na ljestvici.
-        <NuxtLink to="/category">Odaberi kategoriju</NuxtLink>
+        <NuxtLinkLocale to="/category">Odaberi kategoriju</NuxtLinkLocale>
       </p>
     </ClientOnly>
 

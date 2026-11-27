@@ -37,6 +37,7 @@ const {
   setCategory,
 } = useAuth();
 const route = useRoute();
+const localePath = useLocalePath();
 const next = computed(() => safeNext(route.query.next));
 
 const selected = ref<Category>();
@@ -64,7 +65,7 @@ watch(
 
 async function login() {
   try {
-    await signIn(next.value ?? "/");
+    await signIn(next.value ?? localePath("/"));
   } catch {
     toast.add({
       title: "Prijava nije uspjela",

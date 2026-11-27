@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { RouteLocationRaw } from "vue-router";
+import type { RouteLocationNamedI18n } from "vue-router";
 
 const props = withDefaults(
   defineProps<{
@@ -7,7 +7,7 @@ const props = withDefaults(
     size?: "sm" | "md" | "lg";
     loading?: boolean;
     disabled?: boolean;
-    to?: RouteLocationRaw;
+    to?: RouteLocationNamedI18n;
     type?: "button" | "submit" | "reset";
   }>(),
   {
@@ -22,7 +22,7 @@ const isDisabled = computed(() => props.disabled || props.loading);
 </script>
 
 <template>
-  <NuxtLink
+  <NuxtLinkLocale
     v-if="to"
     :to="to"
     class="button"
@@ -30,7 +30,7 @@ const isDisabled = computed(() => props.disabled || props.loading);
     :data-size="size"
   >
     <slot />
-  </NuxtLink>
+  </NuxtLinkLocale>
   <button
     v-else
     :type="type"

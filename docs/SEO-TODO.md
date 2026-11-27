@@ -2,7 +2,6 @@
 
 - Home page uses `useSeoMeta` instead of `usePageSeo`: no `og:title`, `og:url`, canonical. Switch to `usePageSeo`.
 - No `og:image` / `twitter:card` anywhere. Task pages: task cover as absolute URL; elsewhere a site default image. Add `twitter:card` (`summary_large_image`).
-- `/example-problem` duplicates `/2024/1`: give it a distinct title, or a canonical pointing to `/2024/1`.
 - Sitemap has no `lastmod` (optional).
 
 ## Task publishing (later)

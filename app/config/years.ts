@@ -5,7 +5,7 @@ export type Category = "skola" | "preddiplomski" | "diplomski" | "open";
 export type Task = {
   num: number;
   title: string;
-  /** ISO 8601 with Croatian offset. */
+  /** ISO 8601 UTC (Z), e.g. 2026-11-29T23:01:00Z. Shown in Europe/Zagreb. */
   opensAt: string;
   closesAt: string;
   author?: string;
@@ -59,20 +59,20 @@ export const YEARS: Year[] = [
       {
         num: 1,
         title: "Zadatak 1",
-        opensAt: "2026-11-30T00:01:00+01:00",
-        closesAt: "2026-12-20T23:59:00+01:00",
+        opensAt: "2026-11-29T23:01:00Z",
+        closesAt: "2026-12-20T22:59:00Z",
       },
       {
         num: 2,
         title: "Zadatak 2",
-        opensAt: "2026-12-06T00:01:00+01:00",
-        closesAt: "2026-12-20T23:59:00+01:00",
+        opensAt: "2026-12-05T23:01:00Z",
+        closesAt: "2026-12-20T22:59:00Z",
       },
       {
         num: 3,
         title: "Zadatak 3",
-        opensAt: "2026-12-12T00:01:00+01:00",
-        closesAt: "2026-12-20T23:59:00+01:00",
+        opensAt: "2026-12-11T23:01:00Z",
+        closesAt: "2026-12-20T22:59:00Z",
       },
     ],
   },
@@ -80,7 +80,7 @@ export const YEARS: Year[] = [
     year: 2025,
     archived: true,
     awards: {
-      date: "2025-12-20T18:00:00+01:00",
+      date: "2025-12-20T17:00:00Z",
       location: "FER, Unska 3, A201",
     },
     sponsors: [],
@@ -90,22 +90,22 @@ export const YEARS: Year[] = [
       {
         num: 1,
         title: "Velika Božićna Patuljasta Fotografija",
-        opensAt: "2025-12-01T00:01:00+01:00",
-        closesAt: "2025-12-19T23:59:00+01:00",
+        opensAt: "2025-11-30T23:01:00Z",
+        closesAt: "2025-12-19T22:59:00Z",
         author: "Dominik Kanjuh",
       },
       {
         num: 2,
         title: "Djedove Saonice",
-        opensAt: "2025-12-06T00:01:00+01:00",
-        closesAt: "2025-12-19T23:59:00+01:00",
+        opensAt: "2025-12-05T23:01:00Z",
+        closesAt: "2025-12-19T22:59:00Z",
         author: "Toma Petrušić",
       },
       {
         num: 3,
         title: "Dostava poklona Djeda Mraza",
-        opensAt: "2025-12-13T00:01:00+01:00",
-        closesAt: "2025-12-19T23:59:00+01:00",
+        opensAt: "2025-12-12T23:01:00Z",
+        closesAt: "2025-12-19T22:59:00Z",
         author: "Dario Vuksan",
       },
     ],
@@ -114,7 +114,7 @@ export const YEARS: Year[] = [
     year: 2024,
     archived: true,
     awards: {
-      date: "2024-12-21T19:00:00+01:00",
+      date: "2024-12-21T18:00:00Z",
       location: "FER, Unska 3, A202",
     },
     sponsors: [],
@@ -124,16 +124,16 @@ export const YEARS: Year[] = [
       {
         num: 1,
         title: "Prioritetne Liste Želja",
-        opensAt: "2024-12-07T00:01:00+01:00",
-        closesAt: "2024-12-13T23:59:00+01:00",
+        opensAt: "2024-12-06T23:01:00Z",
+        closesAt: "2024-12-13T22:59:00Z",
         author: "Toma Petrušić",
         tester: false,
       },
       {
         num: 2,
         title: "Advent u Zagrebu",
-        opensAt: "2024-12-14T00:01:00+01:00",
-        closesAt: "2024-12-20T23:59:00+01:00",
+        opensAt: "2024-12-13T23:01:00Z",
+        closesAt: "2024-12-20T22:59:00Z",
         author: "Ivan Milinović",
         tester: false,
       },
@@ -143,7 +143,7 @@ export const YEARS: Year[] = [
     year: 2023,
     archived: true,
     awards: {
-      date: "2023-12-21T19:00:00+01:00",
+      date: "2023-12-21T18:00:00Z",
       location: "FER, Unska 3, A202",
     },
     sponsors: [],
@@ -153,24 +153,24 @@ export const YEARS: Year[] = [
       {
         num: 1,
         title: "Sarme",
-        opensAt: "2023-11-30T00:01:00+01:00",
-        closesAt: "2023-12-20T23:59:00+01:00",
+        opensAt: "2023-11-29T23:01:00Z",
+        closesAt: "2023-12-20T22:59:00Z",
         author: "Ivan Milinović",
         tester: false,
       },
       {
         num: 2,
         title: "Božićna pisma",
-        opensAt: "2023-12-07T00:01:00+01:00",
-        closesAt: "2023-12-20T23:59:00+01:00",
+        opensAt: "2023-12-06T23:01:00Z",
+        closesAt: "2023-12-20T22:59:00Z",
         author: "Milan Vrankić, Zvonimir Haramustek",
         tester: false,
       },
       {
         num: 3,
         title: "Vilenjaci",
-        opensAt: "2023-12-14T00:01:00+01:00",
-        closesAt: "2023-12-20T23:59:00+01:00",
+        opensAt: "2023-12-13T23:01:00Z",
+        closesAt: "2023-12-20T22:59:00Z",
         author: "Nikola Kušen",
         tester: false,
       },
@@ -178,15 +178,14 @@ export const YEARS: Year[] = [
   },
 ];
 
-const ISO_DATE_RE =
-  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/;
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?Z$/;
 
 function parseDate(value: string, where: string): number {
   const time = Date.parse(value);
 
   if (!ISO_DATE_RE.test(value) || Number.isNaN(time)) {
     throw new Error(
-      `years.ts: ${where} "${value}" is not a valid ISO 8601 date with offset (e.g. 2026-11-30T00:01:00+01:00).`,
+      `years.ts: ${where} "${value}" is not a valid ISO 8601 UTC date (e.g. 2026-11-29T23:01:00Z).`,
     );
   }
 

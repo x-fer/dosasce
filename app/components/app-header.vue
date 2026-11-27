@@ -3,6 +3,7 @@ import {
   Archive,
   ChevronDown,
   CircleUser,
+  Languages,
   LogIn,
   LogOut,
   Menu,
@@ -33,6 +34,14 @@ const firstOpening = computed(
   () => currentYear.tasks[0] && formatDate(currentYear.tasks[0].opensAt),
 );
 const accountName = computed(() => displayName.value ?? "Moj račun");
+
+const { locale, locales } = useI18n();
+const switchLocalePath = useSwitchLocalePath();
+const localeLinks = computed(() =>
+  locales.value
+    .map((l) => ({ ...l, to: switchLocalePath(l.code) }))
+    .filter((l) => l.to),
+);
 
 watch(
   () => route.fullPath,
@@ -95,7 +104,7 @@ async function onAuthAction(action: () => Promise<void>) {
   <header class="header">
     <CollapsibleRoot v-model:open="isOpen">
       <div class="bar">
-        <NuxtLink to="/" class="logo">došašće++</NuxtLink>
+        <NuxtLinkLocale to="/" class="logo">došašće++</NuxtLinkLocale>
 
         <nav class="desktop-nav" aria-label="Glavni izbornik">
           <PopoverRoot v-if="tasks.length" v-model:open="isTasksOpen">
@@ -113,10 +122,32 @@ async function onAuthAction(action: () => Promise<void>) {
             </PopoverPortal>
           </PopoverRoot>
           <span v-else class="nav-note"> Prvi zadatak {{ firstOpening }} </span>
-          <NuxtLink to="/arhiva" class="nav-link">Arhiva</NuxtLink>
+          <NuxtLinkLocale to="/archive" class="nav-link">Arhiva</NuxtLinkLocale>
         </nav>
 
         <div class="end">
+          <UiDropdownMenu v-if="localeLinks.length > 1">
+            <template #trigger>
+              <button type="button" class="language desktop-only">
+                <Languages aria-hidden="true" />
+                <span class="visually-hidden">Jezik:</span>
+                {{ locale.toUpperCase() }}
+                <ChevronDown aria-hidden="true" />
+              </button>
+            </template>
+            <UiDropdownMenuItem
+              v-for="l in localeLinks"
+              :key="l.code"
+              :to="l.to"
+              localized
+              :lang="l.language"
+              :hreflang="l.language"
+              :aria-current="l.code === locale ? 'true' : undefined"
+            >
+              {{ l.name }}
+            </UiDropdownMenuItem>
+          </UiDropdownMenu>
+
           <ClientOnly>
             <template v-if="isReady">
               <UiDropdownMenu v-if="user">
@@ -170,18 +201,33 @@ async function onAuthAction(action: () => Promise<void>) {
             Prvi zadatak otvara se {{ firstOpening }}
           </p>
 
-          <NuxtLink to="/arhiva" class="row">
+          <NuxtLinkLocale to="/archive" class="row">
             <Archive aria-hidden="true" /> Arhiva
-          </NuxtLink>
+          </NuxtLinkLocale>
+
+          <template v-if="localeLinks.length > 1">
+            <p class="sheet-title">Jezik</p>
+            <NuxtLink
+              v-for="l in localeLinks"
+              :key="l.code"
+              :to="l.to"
+              :lang="l.language"
+              :hreflang="l.language"
+              :aria-current="l.code === locale ? 'true' : undefined"
+              class="row"
+            >
+              {{ l.name }}
+            </NuxtLink>
+          </template>
 
           <ClientOnly>
             <div v-if="isReady" class="sheet-account">
               <template v-if="user">
                 <p class="sheet-title">{{ accountName }}</p>
-                <NuxtLink to="/category" class="row">
+                <NuxtLinkLocale to="/category" class="row">
                   <Tag aria-hidden="true" /> Kategorija
                   <span v-if="category === null" class="badge">Odaberi</span>
-                </NuxtLink>
+                </NuxtLinkLocale>
                 <button
                   type="button"
                   class="row"
@@ -255,6 +301,7 @@ async function onAuthAction(action: () => Promise<void>) {
 /* Red-bar controls share one look: white text, translucent white on hover. */
 .nav-link,
 .account,
+.language,
 .login,
 .toggle {
   display: inline-flex;
@@ -426,6 +473,10 @@ async function onAuthAction(action: () => Promise<void>) {
   &.router-link-exact-active {
     background: var(--color-light-red);
     color: var(--color-black);
+  }
+
+  &[aria-current="true"] {
+    font-weight: 700;
   }
 
   svg {

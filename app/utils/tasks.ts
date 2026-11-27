@@ -10,27 +10,52 @@ export function rankPath(year: number, num: number) {
   return `/${year}/${num}/rank`;
 }
 
-const dateFormat = new Intl.DateTimeFormat("hr-HR", {
-  day: "numeric",
-  month: "numeric",
-  year: "numeric",
-  timeZone: "Europe/Zagreb",
-});
+const ZONE = "Europe/Zagreb";
+const formatters = new Map<string, Intl.DateTimeFormat>();
+
+function formatter(
+  language: string,
+  kind: "date" | "time",
+): Intl.DateTimeFormat {
+  const key = `${language}|${kind}`;
+  let f = formatters.get(key);
+
+  if (!f) {
+    f = new Intl.DateTimeFormat(
+      language,
+      kind === "date"
+        ? { day: "numeric", month: "numeric", year: "numeric", timeZone: ZONE }
+        : { hour: "2-digit", minute: "2-digit", timeZone: ZONE },
+    );
+    formatters.set(key, f);
+  }
+
+  return f;
+}
+
+function currentLanguage(): string {
+  const { $i18n } = useNuxtApp();
+
+  return $i18n.localeProperties.value.language ?? $i18n.locale.value;
+}
 
 export function formatDate(iso: string): string {
+  const language = currentLanguage();
+  const date = new Date(iso);
+
+  if (!language.startsWith("hr"))
+    return formatter(language, "date").format(date);
+
+  // hr-HR pads with zeros ("01. 12. 2025."); keep the unpadded "1. 12. 2025.".
   const parts = Object.fromEntries(
-    dateFormat.formatToParts(new Date(iso)).map((p) => [p.type, p.value]),
+    formatter(language, "date")
+      .formatToParts(date)
+      .map((p) => [p.type, p.value]),
   );
 
   return `${Number(parts.day)}. ${Number(parts.month)}. ${parts.year}.`;
 }
 
-const timeFormat = new Intl.DateTimeFormat("hr-HR", {
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: "Europe/Zagreb",
-});
-
 export function formatDateTime(iso: string): string {
-  return `${formatDate(iso)} ${timeFormat.format(new Date(iso))}`;
+  return `${formatDate(iso)} ${formatter(currentLanguage(), "time").format(new Date(iso))}`;
 }

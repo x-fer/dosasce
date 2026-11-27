@@ -16,13 +16,13 @@ defineProps<{ year: number; tasks: Task[]; dates?: boolean }>();
         ></span
       >
       <span v-if="isPublished(year, t.num)" class="links">
-        <NuxtLink :to="taskPath(year, t.num)"
+        <NuxtLinkLocale :to="taskPath(year, t.num)"
           ><FileText aria-hidden="true" /> Zadatak
-          <span class="visually-hidden">– {{ t.title }}</span></NuxtLink
+          <span class="visually-hidden">– {{ t.title }}</span></NuxtLinkLocale
         >
-        <NuxtLink :to="rankPath(year, t.num)"
+        <NuxtLinkLocale :to="rankPath(year, t.num)"
           ><Trophy aria-hidden="true" /> Ljestvica
-          <span class="visually-hidden">– {{ t.title }}</span></NuxtLink
+          <span class="visually-hidden">– {{ t.title }}</span></NuxtLinkLocale
         >
       </span>
     </li>

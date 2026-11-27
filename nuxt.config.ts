@@ -19,19 +19,44 @@ const REQUIRED_BUILD_ENV = [
   "NUXT_PUBLIC_SUPABASE_KEY",
 ] as const;
 
-const sitemapPaths = [
-  "",
-  "/arhiva",
-  "/example-problem",
-  "/how-to-create-a-problem",
-  ...publishedTasks.flatMap((p) => [`/${p}`, `/${p}/rank`]),
+const DEFAULT_LOCALE = "hr";
+
+const LOCALES = [
+  { code: "hr", language: "hr-HR", file: "hr.json", name: "Hrvatski" },
+  { code: "en", language: "en-GB", file: "en.json", name: "English" },
+  { code: "de", language: "de-AT", file: "de.json", name: "Deutsch" },
 ];
+
+const localized = (paths: string[]) =>
+  LOCALES.flatMap(({ code }) => paths.map((p) => `/${code}${p}`));
+
+const taskRoutes = publishedTasks.flatMap((p) => [`/${p}`, `/${p}/rank`]);
+
+const pagePaths = [
+  "/archive",
+  "/category",
+  "/how-to-create-a-problem",
+  ...taskRoutes,
+];
+
+const sitemapPaths = localized([
+  "",
+  "/archive",
+  "/how-to-create-a-problem",
+  ...taskRoutes,
+]);
 
 export default defineNuxtConfig({
   compatibilityDate: "2026-11-27",
   future: { compatibilityVersion: 5 },
   devtools: { enabled: true },
-  modules: ["@nuxt/content", "@nuxt/eslint", "@nuxt/fonts", "@nuxt/image"],
+  modules: [
+    "@nuxt/content",
+    "@nuxtjs/i18n",
+    "@nuxt/eslint",
+    "@nuxt/fonts",
+    "@nuxt/image",
+  ],
   css: ["~/assets/css/main.css"],
   runtimeConfig: {
     public: {
@@ -43,7 +68,6 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      htmlAttrs: { lang: "hr" },
       link: process.env.NUXT_PUBLIC_SUPABASE_URL
         ? [
             {
@@ -79,12 +103,7 @@ export default defineNuxtConfig({
     prerenderErrorPages: true,
   },
   prerender: {
-    routes: [
-      "/arhiva",
-      "/category",
-      "/auth/callback",
-      ...publishedTasks.flatMap((p) => [`/${p}`, `/${p}/rank`]),
-    ],
+    routes: [...localized(["", ...pagePaths, "/404.html"]), "/auth/callback"],
   },
   nitro: {
     prerender: { failOnError: true },
@@ -102,6 +121,16 @@ export default defineNuxtConfig({
         );
       }
     },
+    // Nuxt only treats root `/404.html` as an error page; keep the per-locale ones too.
+    "nitro:init"(nitro) {
+      const localized404 = new Set(localized(["/404.html"]));
+
+      nitro.hooks.hook("prerender:generate", (route) => {
+        if (localized404.has(route.route) && route.error?.statusCode === 404) {
+          delete route.error;
+        }
+      });
+    },
     "nitro:build:public-assets"(nitro) {
       const urls = sitemapPaths
         .map((p) => `  <url><loc>${siteUrl}${p}</loc></url>`)
@@ -111,7 +140,22 @@ export default defineNuxtConfig({
         join(nitro.options.output.publicDir, "sitemap.xml"),
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
       );
+
+      writeFileSync(
+        join(nitro.options.output.publicDir, "_redirects"),
+        ["", ...pagePaths]
+          .map((p) => `${p || "/"} /${DEFAULT_LOCALE}${p} 302\n`)
+          .join(""),
+      );
     },
+  },
+  i18n: {
+    defaultLocale: DEFAULT_LOCALE,
+    strategy: "prefix",
+    locales: LOCALES,
+    baseUrl: siteUrl,
+    detectBrowserLanguage: false,
+    experimental: { typedPages: false },
   },
   typescript: {
     nodeTsConfig: { include: ["../content.config.ts"] },

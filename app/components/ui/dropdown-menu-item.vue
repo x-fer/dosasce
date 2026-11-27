@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { DropdownMenuItem } from "reka-ui";
 
-defineProps<{ to?: string }>();
+/** `localized`: `to` already carries a locale prefix (e.g. from useSwitchLocalePath). */
+defineProps<{ to?: string; localized?: boolean }>();
 defineEmits<{ select: [event: Event] }>();
 </script>
 
 <template>
   <DropdownMenuItem v-if="to" class="item" as-child>
-    <NuxtLink :to="to"><slot /></NuxtLink>
+    <NuxtLink v-if="localized" :to="to"><slot /></NuxtLink>
+    <NuxtLinkLocale v-else :to="to"><slot /></NuxtLinkLocale>
   </DropdownMenuItem>
   <DropdownMenuItem v-else class="item" @select="$emit('select', $event)">
     <slot />
@@ -42,6 +44,10 @@ defineEmits<{ select: [event: Event] }>();
   &[data-highlighted] {
     background: var(--color-light-red);
     color: var(--color-black);
+  }
+
+  &[aria-current="true"] {
+    font-weight: 700;
   }
 
   &[data-disabled] {

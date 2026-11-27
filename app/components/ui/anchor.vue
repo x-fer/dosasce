@@ -15,7 +15,7 @@ const isExternal = computed(() => /^https?:\/\//.test(props.href));
 </script>
 
 <template>
-  <NuxtLink
+  <NuxtLinkLocale
     :to="href"
     :external="isExternal"
     :target="isExternal ? '_blank' : undefined"
@@ -30,7 +30,7 @@ const isExternal = computed(() => /^https?:\/\//.test(props.href));
     <span v-if="isExternal" class="visually-hidden"
       >(otvara se u novoj kartici)</span
     >
-  </NuxtLink>
+  </NuxtLinkLocale>
 </template>
 
 <style scoped>

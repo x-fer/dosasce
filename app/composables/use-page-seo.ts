@@ -12,7 +12,5 @@ export function usePageSeo(meta: { title?: string; description?: string }) {
     ogUrl: url,
     ogType: "website",
     ogSiteName: "došašće++",
-    ogLocale: "hr_HR",
   });
-  useHead({ link: [{ rel: "canonical", href: url }] });
 }

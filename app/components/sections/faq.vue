@@ -7,6 +7,14 @@
         Kontestisu.
       </UiAccordionItem>
 
+      <UiAccordionItem
+        value="vrijeme"
+        title="U kojoj su vremenskoj zoni navedena vremena?"
+      >
+        Sva vremena na stranici navedena su po zagrebačkom, odnosno bečkom
+        vremenu (CET, UTC+1).
+      </UiAccordionItem>
+
       <UiAccordionItem value="tko" title="Tko se može natjecati?">
         Svatko, bez obzira na dob i iskustvo. Natjecanje je pojedinačno, timovi
         nisu dozvoljeni.
@@ -64,8 +72,8 @@
         se prihvaća, a bolja rješenja donose više bodova. Mogućih rješenja ima
         previše da bi se sva isprobala. Najbolje rješenje ne zna nitko, pa ni
         mi. Cilj je osmisliti algoritam koji pronalazi što bolje rješenje.
-        Primjer zadatka možete pronaći
-        <UiAnchor href="/example-problem">ovdje</UiAnchor>.
+        Zadatke iz prošlih godina možete pogledati u našoj
+        <UiAnchor href="/archive">arhivi</UiAnchor>.
       </UiAccordionItem>
 
       <UiAccordionItem value="ml" title="Trebam li znati strojno učenje?">

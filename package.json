@@ -21,6 +21,7 @@
     "@nuxt/content": "3.17.0",
     "@nuxt/fonts": "1.2.1",
     "@nuxt/image": "2.2.1",
+    "@nuxtjs/i18n": "10.6.0",
     "@supabase/supabase-js": "2.119.2",
     "nuxt": "^4.7.0",
     "reka-ui": "2.11.0",

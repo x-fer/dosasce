@@ -10,11 +10,11 @@
   margin: var(--space-12) auto var(--space-16);
   padding: var(--space-6) var(--space-4);
   border-radius: var(--radius-lg);
+  border: 2px solid var(--color-light-red);
   background: var(--color-bg);
 
   @media (width >= 48rem) {
     padding: var(--space-12) var(--space-8);
-    border: 2px solid var(--color-light-red);
   }
 }
 </style>

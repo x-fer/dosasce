@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{ path: string; files?: string }>();
+const props = defineProps<{ path: string }>();
 
 const { data: page } = await useAsyncData(`page-${props.path}`, () =>
   queryCollection("pages").path(props.path).first(),
@@ -21,7 +21,6 @@ usePageSeo({ title: page.value.title, description: page.value.description });
     <ContentCover v-if="page.cover" :src="page.cover" :alt="page.coverAlt" />
     <h1 class="title">{{ page.title }}</h1>
     <ContentRenderer :value="page" class="prose" />
-    <TaskFiles v-if="files" :base="files" />
   </AppPage>
 </template>
 
