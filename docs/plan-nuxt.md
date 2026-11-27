@@ -56,7 +56,7 @@ Task text: `content/<year>/<n>.md`, assets in `public/problem-assets/<year>/<n>/
 
 ## Pages
 
-- **Landing:** Hero (logo, announcement banner from config), Timeline (one card per task: "Otvori zadatak" while open, otherwise dates; final awards card), About, Organizers (X.FER, EESTEC LC Zagreb, FER), Sponsors (per year from config), Contact (dosasce@xfer.hr, Instagram), FAQ (accordion).
+- **Landing:** Hero (logo, announcement banner from config), Timeline (one card per task: "Otvori zadatak" while open, otherwise dates; final awards card), About, Organizers (X.FER, FER), Sponsors (per year from config), Contact (dosasce@xfer.hr, Instagram), FAQ (accordion).
 - **Task** `/[year]/[task]`: cover image, statement, download buttons for `input.txt` + `tester.py` (`TaskFiles` component), "Predaj na Kontestisu" button (contest link), link to rank list.
 - **Rank list** `/[year]/[task]/rank`:
   - Category tabs (Ukupno + categories). Default tab = the user's category.
