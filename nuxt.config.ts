@@ -14,6 +14,11 @@ const publishedTasks = YEARS.flatMap((y) =>
     .map((t) => `${y.year}/${t.num}`),
 );
 
+const REQUIRED_BUILD_ENV = [
+  "NUXT_PUBLIC_SUPABASE_URL",
+  "NUXT_PUBLIC_SUPABASE_KEY",
+] as const;
+
 const sitemapPaths = [
   "",
   "/arhiva",
@@ -37,7 +42,18 @@ export default defineNuxtConfig({
     },
   },
   app: {
-    head: { htmlAttrs: { lang: "hr" } },
+    head: {
+      htmlAttrs: { lang: "hr" },
+      link: process.env.NUXT_PUBLIC_SUPABASE_URL
+        ? [
+            {
+              rel: "preconnect",
+              href: new URL(process.env.NUXT_PUBLIC_SUPABASE_URL).origin,
+              crossorigin: "",
+            },
+          ]
+        : [],
+    },
   },
   fonts: {
     defaults: {
@@ -72,8 +88,20 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: { failOnError: true },
+    ignore: ["**/.DS_Store"],
   },
   hooks: {
+    ready(nuxt) {
+      if (nuxt.options.dev || nuxt.options._prepare) return;
+
+      const missing = REQUIRED_BUILD_ENV.filter((name) => !process.env[name]);
+
+      if (missing.length > 0) {
+        throw new Error(
+          `Missing ${missing.join(", ")}. These are baked in at build time: set them in .env locally, or as build variables in Cloudflare Workers Builds (Settings → Builds → Variables).`,
+        );
+      }
+    },
     "nitro:build:public-assets"(nitro) {
       const urls = sitemapPaths
         .map((p) => `  <url><loc>${siteUrl}${p}</loc></url>`)

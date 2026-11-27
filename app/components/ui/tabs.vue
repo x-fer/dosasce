@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { TabsList, TabsRoot, TabsTrigger } from "reka-ui";
+import { TabsContent, TabsList, TabsRoot, TabsTrigger } from "reka-ui";
 
 defineProps<{ tabs: { value: string; label: string }[] }>();
+
+defineSlots<{ default(props: { value: string }): unknown }>();
 
 const model = defineModel<string>();
 </script>
@@ -18,7 +20,14 @@ const model = defineModel<string>();
         {{ tab.label }}
       </TabsTrigger>
     </TabsList>
-    <slot />
+    <TabsContent
+      v-for="tab in tabs"
+      :key="tab.value"
+      :value="tab.value"
+      class="panel"
+    >
+      <slot :value="tab.value" />
+    </TabsContent>
   </TabsRoot>
 </template>
 
@@ -30,12 +39,13 @@ const model = defineModel<string>();
 }
 
 .trigger {
-  padding: var(--space-2) var(--space-3);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
   border: 0;
   border-radius: var(--radius-md);
   background: var(--color-gray-100);
   color: var(--color-gray-700);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 600;
 
   &:hover {
@@ -45,6 +55,11 @@ const model = defineModel<string>();
   &[data-state="active"] {
     background: var(--color-red);
     color: var(--color-white);
+  }
+
+  &[data-state="active"]:focus-visible {
+    outline-color: var(--color-gray-900);
+    box-shadow: inset 0 0 0 2px var(--color-white);
   }
 }
 </style>

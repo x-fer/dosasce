@@ -38,6 +38,12 @@ usePageSeo({ title: page.value.title, description: page.value.description });
     <ContentCover v-if="page.cover" :src="page.cover" :alt="page.coverAlt" />
     <p class="eyebrow">{{ year }}. · Zadatak {{ num }}</p>
     <h1 class="title">{{ page.title }}</h1>
+    <div v-if="task" class="meta">
+      <p v-if="task.author">Autor: {{ task.author }}</p>
+      <p>
+        {{ formatDateTime(task.opensAt) }} – {{ formatDateTime(task.closesAt) }}
+      </p>
+    </div>
     <ContentRenderer :value="page" class="prose" />
     <TaskFiles
       :base="`/problem-assets/${year}/${num}`"
@@ -55,7 +61,7 @@ usePageSeo({ title: page.value.title, description: page.value.description });
         Predaj na Kontestisu <ExternalLink aria-hidden="true" />
       </UiButton>
       <UiButton :to="rankPath(year, num)" variant="outline" size="lg">
-        <Trophy aria-hidden="true" /> Rang lista
+        <Trophy aria-hidden="true" /> Ljestvica
       </UiButton>
     </div>
   </AppPage>
@@ -71,10 +77,16 @@ usePageSeo({ title: page.value.title, description: page.value.description });
 }
 
 .title {
-  margin-block: var(--space-2) var(--space-8);
+  margin-block: var(--space-2) var(--space-3);
   color: var(--color-red);
   font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
   line-height: 1.1;
+}
+
+.meta {
+  margin-bottom: var(--space-8);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 .actions {

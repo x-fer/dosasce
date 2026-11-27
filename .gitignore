@@ -22,3 +22,12 @@ logs
 .env
 .env.*
 !.env.example
+
+# Cloudflare Wrangler
+.wrangler
+.dev.vars*
+!.dev.vars.example
+
+# TypeScript / pnpm
+*.tsbuildinfo
+.pnpm-store

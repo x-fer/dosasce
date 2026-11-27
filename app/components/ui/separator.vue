@@ -9,10 +9,10 @@ const props = withDefaults(
   },
 );
 
-// Data URIs can't read CSS custom properties: %23e63047 = --color-red, %23fdfbfe = --color-white.
+// Data URIs can't read CSS custom properties: %23dc2e44 = --color-red, %23fdfbfe = --color-white.
 const start = `url("data:image/svg+xml,%3Csvg width='24' height='20' viewBox='0 0 24 20' xmlns='http://www.w3.org/2000/svg'%3E`;
 const end = `/%3E%3C/svg%3E")`;
-const red = "%23e63047";
+const red = "%23dc2e44";
 const white = "%23fdfbfe";
 
 const patterns = {

@@ -10,9 +10,14 @@ const error = ref<string>();
 
 onMounted(async () => {
   try {
-    const queryError = route.query.error_description ?? route.query.error;
+    if (route.query.error) {
+      error.value =
+        route.query.error === "access_denied"
+          ? "Prijava je otkazana."
+          : "Kontestis je odbio prijavu. Pokušaj ponovno.";
 
-    if (queryError) throw new Error(String(queryError));
+      return;
+    }
 
     const { error: initError } = await supabase.auth.initialize();
 
@@ -22,7 +27,11 @@ onMounted(async () => {
 
     if (sessionError) throw sessionError;
 
-    if (!data.session) throw new Error("Sesija nije pronađena.");
+    if (!data.session) {
+      error.value = "Sesija nije pronađena. Pokušaj ponovno.";
+
+      return;
+    }
 
     const category = await refreshCategory();
 
@@ -30,7 +39,8 @@ onMounted(async () => {
       replace: true,
     });
   } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e);
+    console.error(e);
+    error.value = "Nešto je pošlo po zlu. Pokušaj ponovno.";
   }
 });
 </script>

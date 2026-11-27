@@ -5,7 +5,6 @@
 -- Client contract:
 --   insert:     supabase.from('profiles').insert({ year, category })   (no .select())
 --   own check:  supabase.rpc('my_category', { p_year })                -> text | null
---   rank list:  supabase.from('profiles').select('kontestis_id,category').eq('year', year)
 --               (never select=* : user_id/created_at are not readable)
 
 -- Table ---------------------------------------------------------------------
@@ -14,11 +13,17 @@ CREATE TABLE IF NOT EXISTS public.profiles (
     user_id      UUID NOT NULL DEFAULT auth.uid() REFERENCES auth.users (id) ON DELETE CASCADE,
     year         INTEGER NOT NULL,
     kontestis_id TEXT NOT NULL, -- set by trigger from auth.identities, client value ignored
-    category     TEXT NOT NULL CHECK (category IN ('osnovna', 'srednja', 'preddiplomski', 'diplomski', 'open')),
+    category     TEXT NOT NULL CHECK (category IN ('skola', 'preddiplomski', 'diplomski', 'open')),
     created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (user_id, year),
     UNIQUE (kontestis_id, year)
 );
+
+-- Migration 2026-11: osnovna + srednja merged into skola. Idempotent.
+UPDATE public.profiles SET category = 'skola' WHERE category IN ('osnovna', 'srednja');
+ALTER TABLE public.profiles DROP CONSTRAINT IF EXISTS profiles_category_check;
+ALTER TABLE public.profiles ADD CONSTRAINT profiles_category_check
+    CHECK (category IN ('skola', 'preddiplomski', 'diplomski', 'open'));
 
 -- Private schema for internals (not exposed by the Data API).
 CREATE SCHEMA IF NOT EXISTS private;
@@ -75,10 +80,9 @@ CREATE TRIGGER profiles_set_identity
 
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 
+-- No SELECT policy or grant: nobody reads profiles through the API. Own
+-- category comes from my_category(); live rank lists must be built server-side.
 DROP POLICY IF EXISTS profiles_select_public ON public.profiles;
-CREATE POLICY profiles_select_public ON public.profiles
-    FOR SELECT TO anon, authenticated
-    USING (true); -- column grants below limit what is visible
 
 -- Own row, current year only (Europe/Zagreb). Competition runs Nov 30 - Dec,
 -- so the calendar year is the competition year. WITH CHECK runs after the
@@ -96,7 +100,6 @@ CREATE POLICY profiles_insert_own ON public.profiles
 -- Grants --------------------------------------------------------------------
 
 REVOKE ALL ON public.profiles FROM PUBLIC, anon, authenticated;
-GRANT SELECT (kontestis_id, category, year) ON public.profiles TO anon, authenticated;
 GRANT INSERT (year, category) ON public.profiles TO authenticated;
 
 -- RPC: own category for a year ---------------------------------------------

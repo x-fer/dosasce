@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /auth/
 
 Sitemap: https://dosasce.xfer.hr/sitemap.xml

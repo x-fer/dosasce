@@ -24,3 +24,13 @@ export function formatDate(iso: string): string {
 
   return `${Number(parts.day)}. ${Number(parts.month)}. ${parts.year}.`;
 }
+
+const timeFormat = new Intl.DateTimeFormat("hr-HR", {
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Europe/Zagreb",
+});
+
+export function formatDateTime(iso: string): string {
+  return `${formatDate(iso)} ${timeFormat.format(new Date(iso))}`;
+}

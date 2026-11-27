@@ -11,7 +11,7 @@ Supabase dashboard → SQL Editor → paste `profiles.sql` → Run. Safe to re-r
 - `profiles(user_id, year, kontestis_id, category)`, one row per user per year.
 - Insert only own row for the current year; no update/delete → category locked. Admins change it via SQL.
 - `kontestis_id` set by trigger from `auth.identities` (`provider = 'custom:kontestis'`), client value ignored.
-- Clients can read only `kontestis_id, category, year`. Own category via `rpc('my_category', { p_year })`.
+- Clients cannot read `profiles` at all (no SELECT policy/grant). Own category via `rpc('my_category', { p_year })`. A live rank list must join Kontestis results with categories server-side (service key, never in the browser) and return only ranked rows.
 - Email, name, picture from Kontestis live in `auth.users` / `auth.identities` (private, never sent to other users).
 - Security Advisor will warn about `my_category` (security definer, callable by authenticated). Expected: it only returns the caller's own row.
 
@@ -19,7 +19,10 @@ Supabase dashboard → SQL Editor → paste `profiles.sql` → Run. Safe to re-r
 
 - [ ] Auth → Providers: custom OAuth2 `custom:kontestis` enabled (`pkce_enabled: false`); Email, Google and the rest disabled; signups through Kontestis only.
   - Token auth method `client_secret`, scopes empty, attribute mapping `{"full_name": "name", "avatar_url": "picture"}`.
-- [ ] Auth → Sign In / Providers → **"Confirm email" OFF**. Kontestis userinfo has no `email_verified`, so with it ON every login fails with `provider_email_needs_verification`. (Long-term: ask visen to add `email_verified: true` to userinfo.)
+  - Client ID `dosasce` (secret from Kontestis, never committed). Plain OAuth 2.0, no PKCE.
+  - Authorization URL `https://kontestis.ac/oauth/authorize`, token URL `https://api.kontestis.ac/api/oauth/token`, userinfo URL `https://api.kontestis.ac/api/oauth/userinfo`.
+  - Kontestis-side redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback`.
+- [ ] Auth → Sign In / Providers → **"Confirm email" OFF**. Kontestis userinfo has no `email_verified`, so with it ON every login fails with `provider_email_needs_verification`.
 - [ ] "Allow new users to sign up" stays ON.
 - [ ] Auth → URL Configuration: Site URL `https://dosasce.xfer.hr`; redirect URLs `https://dosasce.xfer.hr/auth/callback**`, `http://localhost:3000/**` (`**` needed: `redirectTo` carries `?next=`).
 - [ ] Data API: exposed schemas `public` (+ `graphql_public`) only, never `private`.
@@ -48,7 +51,7 @@ Add a profile manually (no JWT in the SQL editor, so pass `user_id`; `kontestis_
 
 ```sql
 insert into public.profiles (user_id, year, kontestis_id, category)
-values ('<auth user uuid>', 2026, '', 'srednja');
+values ('<auth user uuid>', 2026, '', 'skola');
 ```
 
 Delete user / GDPR erasure (cascades to `profiles` and `auth.identities`; or Dashboard → Authentication → Users → Delete):

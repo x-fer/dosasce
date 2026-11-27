@@ -11,6 +11,8 @@ export function safeNext(value: unknown): string | undefined {
     : undefined;
 }
 
+let latestCategoryRequest = 0;
+
 export function useAuth() {
   const { $supabase: supabase } = useNuxtApp();
   const session = useState<Session | null>("auth-session", () => null);
@@ -36,6 +38,7 @@ export function useAuth() {
   });
 
   async function refreshCategory() {
+    const request = ++latestCategoryRequest;
     const {
       data: { session: current },
     } = await supabase.auth.getSession();
@@ -46,13 +49,16 @@ export function useAuth() {
       p_year: currentYear.year,
     });
 
+    if (request !== latestCategoryRequest) return category.value;
+
     if (res.error) throw res.error;
 
     return (category.value = isCategory(res.data) ? res.data : null);
   }
 
   async function signIn(next = location.pathname + location.search) {
-    const redirectTo = `${location.origin}/auth/callback?next=${encodeURIComponent(safeNext(next) ?? "/")}`;
+    const target = safeNext(next);
+    const redirectTo = `${location.origin}/auth/callback?next=${encodeURIComponent(target && !target.startsWith("/auth/") ? target : "/")}`;
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "custom:kontestis",
       options: { redirectTo },

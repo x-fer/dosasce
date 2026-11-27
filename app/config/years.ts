@@ -1,7 +1,6 @@
 import type { KontestisId } from "../utils/brand.ts";
 
-export type Category =
-  "osnovna" | "srednja" | "preddiplomski" | "diplomski" | "open";
+export type Category = "skola" | "preddiplomski" | "diplomski" | "open";
 
 export type Task = {
   num: number;
@@ -9,6 +8,7 @@ export type Task = {
   /** ISO 8601 with Croatian offset. */
   opensAt: string;
   closesAt: string;
+  author?: string;
   kontestisContestId?: KontestisId;
   kontestisProblemId?: KontestisId;
   /** Set to false when the task has no tester.py. */
@@ -34,28 +34,18 @@ export type Year = {
 };
 
 export const CATEGORY_LABELS = {
-  osnovna: "Osnovna škola",
-  srednja: "Srednja škola",
+  skola: "Škola",
   preddiplomski: "Preddiplomski studij",
   diplomski: "Diplomski studij",
   open: "Open",
 } as const satisfies Record<Category, string>;
-
-/** Categories used before 2026, only in archive JSON. */
-export const LEGACY_CATEGORY_LABELS = {
-  skolarci: "Školarci",
-} as const satisfies Record<string, string>;
 
 export function isCategory(value: unknown): value is Category {
   return typeof value === "string" && Object.hasOwn(CATEGORY_LABELS, value);
 }
 
 export function categoryLabel(value: string): string {
-  if (isCategory(value)) return CATEGORY_LABELS[value];
-
-  const legacy: Partial<Record<string, string>> = LEGACY_CATEGORY_LABELS;
-
-  return legacy[value] ?? value;
+  return isCategory(value) ? CATEGORY_LABELS[value] : value;
 }
 
 export const YEARS: Year[] = [
@@ -63,26 +53,26 @@ export const YEARS: Year[] = [
     year: 2026,
     // TODO: awards date/location, sponsors, Kontestis ids.
     sponsors: [],
-    categories: ["osnovna", "srednja", "preddiplomski", "diplomski", "open"],
+    categories: ["skola", "preddiplomski", "diplomski", "open"],
     hiddenKontestisIds: [],
     tasks: [
       {
         num: 1,
         title: "Zadatak 1",
-        opensAt: "2026-11-30T00:00:00+01:00",
-        closesAt: "2026-12-19T23:59:59+01:00",
+        opensAt: "2026-11-30T00:01:00+01:00",
+        closesAt: "2026-12-20T23:59:00+01:00",
       },
       {
         num: 2,
         title: "Zadatak 2",
-        opensAt: "2026-12-06T00:00:00+01:00",
-        closesAt: "2026-12-25T23:59:59+01:00",
+        opensAt: "2026-12-06T00:01:00+01:00",
+        closesAt: "2026-12-20T23:59:00+01:00",
       },
       {
         num: 3,
         title: "Zadatak 3",
-        opensAt: "2026-12-12T00:00:00+01:00",
-        closesAt: "2026-12-31T23:59:59+01:00",
+        opensAt: "2026-12-12T00:01:00+01:00",
+        closesAt: "2026-12-20T23:59:00+01:00",
       },
     ],
   },
@@ -100,20 +90,23 @@ export const YEARS: Year[] = [
       {
         num: 1,
         title: "Velika Božićna Patuljasta Fotografija",
-        opensAt: "2025-12-01T00:00:00+01:00",
+        opensAt: "2025-12-01T00:01:00+01:00",
         closesAt: "2025-12-19T23:59:00+01:00",
+        author: "Dominik Kanjuh",
       },
       {
         num: 2,
         title: "Djedove Saonice",
-        opensAt: "2025-12-06T00:00:00+01:00",
+        opensAt: "2025-12-06T00:01:00+01:00",
         closesAt: "2025-12-19T23:59:00+01:00",
+        author: "Toma Petrušić",
       },
       {
         num: 3,
         title: "Dostava poklona Djeda Mraza",
-        opensAt: "2025-12-13T00:00:00+01:00",
+        opensAt: "2025-12-13T00:01:00+01:00",
         closesAt: "2025-12-19T23:59:00+01:00",
+        author: "Dario Vuksan",
       },
     ],
   },
@@ -131,15 +124,17 @@ export const YEARS: Year[] = [
       {
         num: 1,
         title: "Prioritetne Liste Želja",
-        opensAt: "2024-12-07T00:00:00+01:00",
-        closesAt: "2024-12-13T23:59:59+01:00",
+        opensAt: "2024-12-07T00:01:00+01:00",
+        closesAt: "2024-12-13T23:59:00+01:00",
+        author: "Toma Petrušić",
         tester: false,
       },
       {
         num: 2,
         title: "Advent u Zagrebu",
-        opensAt: "2024-12-14T00:00:00+01:00",
-        closesAt: "2024-12-20T23:59:59+01:00",
+        opensAt: "2024-12-14T00:01:00+01:00",
+        closesAt: "2024-12-20T23:59:00+01:00",
+        author: "Ivan Milinović",
         tester: false,
       },
     ],
@@ -147,6 +142,10 @@ export const YEARS: Year[] = [
   {
     year: 2023,
     archived: true,
+    awards: {
+      date: "2023-12-21T19:00:00+01:00",
+      location: "FER, Unska 3, A202",
+    },
     sponsors: [],
     categories: [],
     hiddenKontestisIds: [],
@@ -154,26 +153,89 @@ export const YEARS: Year[] = [
       {
         num: 1,
         title: "Sarme",
-        opensAt: "2023-11-30T00:00:00+01:00",
-        closesAt: "2023-12-21T00:00:00+01:00",
+        opensAt: "2023-11-30T00:01:00+01:00",
+        closesAt: "2023-12-20T23:59:00+01:00",
+        author: "Ivan Milinović",
         tester: false,
       },
       {
         num: 2,
         title: "Božićna pisma",
-        opensAt: "2023-12-07T00:00:00+01:00",
-        closesAt: "2023-12-21T00:00:00+01:00",
+        opensAt: "2023-12-07T00:01:00+01:00",
+        closesAt: "2023-12-20T23:59:00+01:00",
+        author: "Milan Vrankić, Zvonimir Haramustek",
         tester: false,
       },
       {
         num: 3,
         title: "Vilenjaci",
-        opensAt: "2023-12-14T00:00:00+01:00",
-        closesAt: "2023-12-21T00:00:00+01:00",
+        opensAt: "2023-12-14T00:01:00+01:00",
+        closesAt: "2023-12-20T23:59:00+01:00",
+        author: "Nikola Kušen",
         tester: false,
       },
     ],
   },
 ];
 
-export const currentYear = YEARS.find((y) => !y.archived)!;
+const ISO_DATE_RE =
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/;
+
+function parseDate(value: string, where: string): number {
+  const time = Date.parse(value);
+
+  if (!ISO_DATE_RE.test(value) || Number.isNaN(time)) {
+    throw new Error(
+      `years.ts: ${where} "${value}" is not a valid ISO 8601 date with offset (e.g. 2026-11-30T00:01:00+01:00).`,
+    );
+  }
+
+  return time;
+}
+
+function validateYears(years: Year[]): Year {
+  const active = years.filter((y) => !y.archived);
+
+  if (active.length !== 1) {
+    throw new Error(
+      `years.ts: expected exactly one year without \`archived: true\`, found ${active.length} (${active.map((y) => y.year).join(", ") || "none"}). On season rollover, archive the old year and add the new one.`,
+    );
+  }
+
+  const seenYears = new Set<number>();
+
+  for (const y of years) {
+    if (seenYears.has(y.year)) {
+      throw new Error(`years.ts: year ${y.year} is listed more than once.`);
+    }
+
+    seenYears.add(y.year);
+
+    if (y.awards) parseDate(y.awards.date, `${y.year} awards.date`);
+
+    const seenNums = new Set<number>();
+
+    for (const t of y.tasks) {
+      const where = `${y.year} task ${t.num}`;
+
+      if (seenNums.has(t.num)) {
+        throw new Error(`years.ts: ${y.year} has duplicate task num ${t.num}.`);
+      }
+
+      seenNums.add(t.num);
+
+      const opensAt = parseDate(t.opensAt, `${where} opensAt`);
+      const closesAt = parseDate(t.closesAt, `${where} closesAt`);
+
+      if (opensAt >= closesAt) {
+        throw new Error(
+          `years.ts: ${where} opensAt (${t.opensAt}) must be before closesAt (${t.closesAt}).`,
+        );
+      }
+    }
+  }
+
+  return active[0]!;
+}
+
+export const currentYear: Year = validateYears(YEARS);

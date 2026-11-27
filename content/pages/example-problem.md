@@ -68,7 +68,7 @@ Za ovaj izlazni niz, računate:
 
 **Najveća Hammingova udaljenost:** Hammingove udaljenosti vašeg stringa i ulaznog stringa su 2, 2, 1, 3, 2. Znači za ovaj kriterij biste dobili (5 - 3) / 5 bodova. 5 je duljina svih stringova, a 3 je maksimalna Hammingova udaljenost
 
-**Suma Hammingovih udaljenosti:** Hammingove udaljenosti vašeg stringa i ulaznog stringa su 2, 2, 1, 3, 2. Znači suma je 10, vaš broj bodova za ovaj kriterij bio bi (5 _ 5 - 10) / (5 _ 5). 5 je broj ulaznih stringova i duljina ulaznih stringova, a 10 je suma Hammingovih udaljenosti
+**Suma Hammingovih udaljenosti:** Hammingove udaljenosti vašeg stringa i ulaznog stringa su 2, 2, 1, 3, 2. Znači suma je 10, vaš broj bodova za ovaj kriterij bio bi (5 \* 5 - 10) / (5 \* 5). 5 je broj ulaznih stringova i duljina ulaznih stringova, a 10 je suma Hammingovih udaljenosti
 
 ## Bodovanje
 
@@ -76,7 +76,7 @@ Vaš ukupan broj bodova bit će zbroj ovih dvaju kriterija:
 
 **70% bodova:** Najmanja maksimalna Hammingova udaljenost, broj bodova računa se prema formuli (100 - max(Hammingova_udaljenost(s, si))) / 100, gdje je s vaš izlazni string, si je svaki ulazni string, a 100 je duljina ulaznih stringova
 
-**30% bodova:** Minimalna suma Hammingovih udaljenosti, broj bodova računa se kao (1000 _ 100 - suma) / (1000 _ 100) gdje je 1000 broj ulaznih stringova, 100 je duljina svakog stringa, a suma je suma svih Hammingovih udaljenosti.
+**30% bodova:** Minimalna suma Hammingovih udaljenosti, broj bodova računa se kao (1000 \* 100 - suma) / (1000 \* 100) gdje je 1000 broj ulaznih stringova, 100 je duljina svakog stringa, a suma je suma svih Hammingovih udaljenosti.
 
 ### Ulazni podaci
 

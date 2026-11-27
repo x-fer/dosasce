@@ -70,7 +70,7 @@ function iconFor(status?: string) {
 
 .ui-toast {
   --toast-bg: var(--color-white);
-  --toast-fg: var(--color-black);
+  --toast-icon: var(--color-black);
   --toast-border: var(--color-light-red);
 
   display: flex;
@@ -80,28 +80,28 @@ function iconFor(status?: string) {
   border: 2px solid var(--toast-border);
   border-radius: var(--radius-lg);
   background: var(--toast-bg);
-  color: var(--toast-fg);
+  color: var(--color-black);
   font-size: var(--text-sm);
   box-shadow: var(--shadow-lg);
 
   &[data-status="success"] {
     --toast-bg: var(--color-light-green);
-    --toast-fg: var(--color-green);
+    --toast-icon: var(--color-green);
     --toast-border: var(--color-green);
   }
   &[data-status="error"] {
     --toast-bg: var(--color-light-red);
-    --toast-fg: var(--color-red);
+    --toast-icon: var(--color-red);
     --toast-border: var(--color-red);
   }
   &[data-status="warning"] {
     --toast-bg: var(--color-light-yellow);
-    --toast-fg: var(--color-yellow);
+    --toast-icon: #92400e;
     --toast-border: var(--color-yellow);
   }
   &[data-status="info"] {
     --toast-bg: var(--color-gray-100);
-    --toast-fg: var(--color-gray-900);
+    --toast-icon: var(--color-gray-900);
     --toast-border: var(--color-gray-300);
   }
 
@@ -131,6 +131,7 @@ function iconFor(status?: string) {
   flex-shrink: 0;
   width: 1.25rem;
   height: 1.25rem;
+  color: var(--toast-icon);
 }
 
 .ui-toast-text {
@@ -148,8 +149,15 @@ function iconFor(status?: string) {
 
 .ui-toast-close {
   display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  margin: -0.5rem -0.5rem -0.5rem 0;
   padding: 0;
   border: 0;
+  border-radius: var(--radius-md);
   background: none;
   color: inherit;
   opacity: 0.7;

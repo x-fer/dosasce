@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { DropdownMenuItem } from "reka-ui";
 
+defineProps<{ to?: string }>();
 defineEmits<{ select: [event: Event] }>();
 </script>
 
 <template>
-  <DropdownMenuItem class="item" @select="$emit('select', $event)">
+  <DropdownMenuItem v-if="to" class="item" as-child>
+    <NuxtLink :to="to"><slot /></NuxtLink>
+  </DropdownMenuItem>
+  <DropdownMenuItem v-else class="item" @select="$emit('select', $event)">
     <slot />
   </DropdownMenuItem>
 </template>
@@ -20,6 +24,7 @@ defineEmits<{ select: [event: Event] }>();
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-text);
+  text-decoration: none;
   cursor: pointer;
   outline: none;
   user-select: none;
@@ -36,7 +41,7 @@ defineEmits<{ select: [event: Event] }>();
 
   &[data-highlighted] {
     background: var(--color-light-red);
-    color: var(--color-red);
+    color: var(--color-black);
   }
 
   &[data-disabled] {

@@ -47,7 +47,12 @@ import { currentYear } from "~/config/years";
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 100svh;
+  min-height: calc(100svh - var(--header-height));
+  padding-bottom: 4rem;
+
+  @media (min-width: 768px) {
+    padding-bottom: 6rem;
+  }
 }
 
 .content {

@@ -35,17 +35,17 @@
       </UiAccordionItem>
 
       <UiAccordionItem value="kategorije" title="Koje kategorije postoje?">
-        Postoje kategorije <strong>osnovna škola</strong>,
-        <strong>srednja škola</strong>, <strong>preddiplomski</strong>,
-        <strong>diplomski</strong> i <strong>open</strong>. Open kategorija
-        obuhvaća sve koji trenutno nisu u školi ili ne studiraju.
+        Postoje kategorije <strong>škola</strong> (osnovna i srednja),
+        <strong>preddiplomski</strong>, <strong>diplomski</strong> i
+        <strong>open</strong>. Open kategorija obuhvaća sve koji trenutno nisu u
+        školi ili ne studiraju.
       </UiAccordionItem>
 
       <UiAccordionItem value="odabir" title="Kako mogu odabrati kategoriju?">
         Nakon prijave kategoriju odabireš na stranici
         <UiAnchor href="/category">Kategorija</UiAnchor>. Kategorija se bira
         jednom godišnje i nakon odabira se više ne može promijeniti. Sudionici
-        bez odabrane kategorije ne prikazuju se na rang listama.
+        bez odabrane kategorije ne prikazuju se na ljestvicama.
       </UiAccordionItem>
 
       <UiAccordionItem
@@ -70,7 +70,7 @@
 
       <UiAccordionItem value="ml" title="Trebam li znati strojno učenje?">
         Ne. Pišete pametne algoritme pretraživanja, ne trenirate modele. Za
-        početak su dovoljni osnove programiranja i znatiželja.
+        početak su dovoljne osnove programiranja i znatiželja.
       </UiAccordionItem>
 
       <UiAccordionItem
@@ -106,19 +106,18 @@
         value="izjednaceni"
         title="Što ako dvoje natjecatelja ima isti broj bodova?"
       >
-        Više je plasiran onaj tko je taj rezultat predao ranije.
+        Bolje je plasiran onaj tko je taj rezultat predao ranije.
       </UiAccordionItem>
 
-      <UiAccordionItem value="rang" title="Što se prikazuje na rang listi?">
+      <UiAccordionItem value="rang" title="Što se prikazuje na ljestvici?">
         Ime i prezime te broj bodova. Ništa drugo ne objavljujemo.
       </UiAccordionItem>
 
       <UiAccordionItem value="nagrade" title="Tko može osvojiti nagradu?">
         Nagrade mogu osvojiti sudionici unutar kategorija
-        <strong>osnovna škola</strong>, <strong>srednja škola</strong>,
-        <strong>preddiplomski</strong> i <strong>diplomski</strong>. Sudionici u
-        <strong>open</strong> kategoriji mogu sudjelovati, ali ne mogu osvojiti
-        nagradu.
+        <strong>škola</strong>, <strong>preddiplomski</strong> i
+        <strong>diplomski</strong>. Sudionici u <strong>open</strong> kategoriji
+        mogu sudjelovati, ali ne mogu osvojiti nagradu.
       </UiAccordionItem>
 
       <UiAccordionItem
@@ -128,9 +127,9 @@
         Uvijek volimo entuzijazam. Ako imaš ideju za zadatak, molim te pogledaj
         upute
         <UiAnchor href="/how-to-create-a-problem">ovdje</UiAnchor>. Ako želiš
-        pomoći u organizaciji natjecanja, slobodno nam se obrati na email
+        pomoći u organizaciji natjecanja, slobodno nam se obrati na e-mail
         <UiAnchor href="mailto:dosasce@xfer.hr">dosasce@xfer.hr</UiAnchor>.
-        Izvorni kod za dosasce++ također možeš pronaći na GitHubu:
+        Izvorni kod za došašće++ također možeš pronaći na GitHubu:
         <UiAnchor href="https://github.com/x-fer/dosasce"
           >github.com/x-fer/dosasce</UiAnchor
         >.

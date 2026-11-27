@@ -5,6 +5,8 @@ import {
   DropdownMenuRoot,
   DropdownMenuTrigger,
 } from "reka-ui";
+
+const { align = "end" } = defineProps<{ align?: "start" | "center" | "end" }>();
 </script>
 
 <template>
@@ -15,7 +17,7 @@ import {
     <DropdownMenuPortal>
       <DropdownMenuContent
         class="ui-dropdown"
-        align="end"
+        :align="align"
         :side-offset="8"
         :collision-padding="8"
       >

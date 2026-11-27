@@ -3,16 +3,16 @@
     <div class="entry">
       <h3>X.FER</h3>
       <p>
-        Studentska je udruga na Fakultetu elektrotehnike i računarstva nastala s
-        ciljem provođenja vještine Natjecateljsko programiranje. Polaznici
-        vještine se upoznaju s primjenom algoritama u rješavanju složenih
-        problema te uče optimizirati svoja programska rješenja. Osim vještine,
-        organiziramo i programerska natjecanja kroz godinu na kojima studenti
-        imaju priliku pokazati usvojena znanja, najveće od kojih je AlgoTrade
-        hackathon. Članovi kluba su bivši natjecalji i olimpijci, a udruga
-        trenutno broji 20-ak aktivnih te preko 50 počasnih članova. Naša misija
-        je omogućiti polaznicima vještine strukturirano obrazovanje iz
-        algoritama te ih pripremiti za poslovne intervjue karakteristične za
+        X.FER je studentska udruga na Fakultetu elektrotehnike i računarstva
+        nastala s ciljem provođenja vještine Natjecateljsko programiranje.
+        Polaznici vještine se upoznaju s primjenom algoritama u rješavanju
+        složenih problema te uče optimizirati svoja programska rješenja. Osim
+        vještine, kroz godinu organiziramo i programerska natjecanja na kojima
+        studenti imaju priliku pokazati usvojena znanja, a najveće od njih je
+        AlgoTrade hackathon. Članovi kluba su bivši natjecatelji i olimpijci, a
+        udruga trenutno broji 20-ak aktivnih te preko 50 počasnih članova. Naša
+        misija je omogućiti polaznicima vještine strukturirano obrazovanje iz
+        algoritama te ih pripremiti za razgovore za posao karakteristične za
         ovaj dio IT sektora. Cilj X.FER-a je okupiti najbolje studente te im
         omogućiti proširivanje znanja i napredak u ovom području. Želimo
         stvoriti otvorenu zajednicu u kojoj će članovi izmjenjivati

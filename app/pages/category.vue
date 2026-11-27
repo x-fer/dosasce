@@ -1,5 +1,16 @@
 <script setup lang="ts">
 import { Lock, TriangleAlert } from "@lucide/vue";
+import {
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogOverlay,
+  AlertDialogPortal,
+  AlertDialogRoot,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "reka-ui";
 
 import { type Category, CATEGORY_LABELS, currentYear } from "~/config/years";
 
@@ -10,8 +21,7 @@ usePageSeo({
 useSeoMeta({ robots: "noindex" });
 
 const descriptions: Record<Category, string> = {
-  osnovna: "Učenici osnovnih škola",
-  srednja: "Učenici srednjih škola",
+  skola: "Učenici osnovnih i srednjih škola",
   preddiplomski: "Studenti preddiplomskog (prijediplomskog) studija",
   diplomski: "Studenti diplomskog ili integriranog studija",
   open: "Svi ostali: zaposleni i svi koji trenutno nisu u školi ili ne studiraju",
@@ -45,9 +55,9 @@ async function load() {
 }
 
 watch(
-  user,
-  (u) => {
-    if (u) void load();
+  () => user.value?.id,
+  (id) => {
+    if (id) void load();
   },
   { immediate: true },
 );
@@ -95,7 +105,6 @@ async function submit() {
     });
   } finally {
     isSaving.value = false;
-    isConfirming.value = false;
   }
 }
 </script>
@@ -141,10 +150,7 @@ async function submit() {
           </div>
         </div>
 
-        <form
-          v-else
-          @submit.prevent="isConfirming ? submit() : (isConfirming = true)"
-        >
+        <form v-else @submit.prevent="isConfirming = !!selected">
           <div class="warning">
             <TriangleAlert aria-hidden="true" />
             <p>
@@ -154,7 +160,7 @@ async function submit() {
             </p>
           </div>
 
-          <fieldset class="options" :disabled="isConfirming || isSaving">
+          <fieldset class="options" :disabled="isSaving">
             <legend class="visually-hidden">Natjecateljska kategorija</legend>
             <label v-for="c in currentYear.categories" :key="c" class="option">
               <input
@@ -171,28 +177,38 @@ async function submit() {
             </label>
           </fieldset>
 
-          <p v-if="isConfirming && selected" class="confirm" role="alert">
-            Potvrdi odabir kategorije
-            <strong>{{ CATEGORY_LABELS[selected] }}</strong>. Ovo se ne može
-            poništiti.
-          </p>
-          <div class="actions">
-            <UiButton
-              v-if="isConfirming"
-              variant="ghost"
-              :disabled="isSaving"
-              @click="isConfirming = false"
-              >Odustani</UiButton
-            >
-            <UiButton
-              type="submit"
-              :variant="isConfirming ? 'primary' : 'default'"
-              :disabled="!selected"
-              :loading="isSaving"
-            >
-              {{ isConfirming ? "Potvrdi" : "Spremi kategoriju" }}
-            </UiButton>
-          </div>
+          <AlertDialogRoot v-model:open="isConfirming">
+            <div class="actions">
+              <AlertDialogTrigger as-child>
+                <UiButton :disabled="!selected" :loading="isSaving"
+                  >Spremi kategoriju</UiButton
+                >
+              </AlertDialogTrigger>
+            </div>
+            <AlertDialogPortal>
+              <AlertDialogOverlay class="category-dialog-overlay" />
+              <AlertDialogContent class="category-dialog">
+                <AlertDialogTitle class="category-dialog-title"
+                  >Potvrdi kategoriju</AlertDialogTitle
+                >
+                <AlertDialogDescription class="category-dialog-description">
+                  Odabrana kategorija:
+                  <strong>{{ selected && CATEGORY_LABELS[selected] }}</strong>.
+                  Ovo se ne može poništiti.
+                </AlertDialogDescription>
+                <div class="category-dialog-actions">
+                  <AlertDialogCancel as-child>
+                    <UiButton variant="ghost">Odustani</UiButton>
+                  </AlertDialogCancel>
+                  <AlertDialogAction as-child>
+                    <UiButton variant="primary" @click="submit"
+                      >Potvrdi</UiButton
+                    >
+                  </AlertDialogAction>
+                </div>
+              </AlertDialogContent>
+            </AlertDialogPortal>
+          </AlertDialogRoot>
         </form>
       </div>
 
@@ -339,16 +355,72 @@ async function submit() {
   font-size: var(--text-sm);
 }
 
-.confirm {
-  margin-top: var(--space-4);
-  font-size: var(--text-sm);
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-3);
   margin-top: var(--space-4);
+}
+</style>
+
+<!-- Not scoped: the dialog is portalled to body. -->
+<style>
+.category-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: color-mix(in oklab, var(--color-black) 50%, transparent);
+
+  &[data-state="open"] {
+    animation: category-dialog-fade var(--duration) ease-out;
+  }
+}
+
+.category-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 100;
+  display: grid;
+  gap: var(--space-3);
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: var(--space-6);
+  border: 1px solid var(--color-light-red);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 12px 32px -12px
+    color-mix(in oklab, var(--color-red) 35%, transparent);
+  translate: -50% -50%;
+
+  &[data-state="open"] {
+    animation: ui-dropdown-in var(--duration) ease-out;
+  }
+}
+
+.category-dialog-title {
+  color: var(--color-red);
+  font-size: var(--text-2xl);
+}
+
+.category-dialog-description {
+  font-size: var(--text-sm);
+}
+
+.category-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+@keyframes category-dialog-fade {
+  from {
+    opacity: 0;
+  }
 }
 </style>

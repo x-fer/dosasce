@@ -17,7 +17,7 @@ const awards = currentYear.awards
       Natjecanje se sastoji od nekoliko kola u kojima se u svakom otvara novi
       optimizacijski zadatak. Svaki zadatak
       <strong>otvoren je 20 dana.</strong> Možeš se prijaviti kao
-      <strong>osnovnoškolac</strong>, <strong>srednjoškolac</strong>,
+      <strong>učenik osnovne ili srednje škole</strong>,
       <strong>student preddiplomskog studija</strong> ili
       <strong>student diplomskog studija</strong> te se natjecati u svojoj
       kategoriji. Dostupna je i <strong>open</strong> kategorija koja obuhvaća

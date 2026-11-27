@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ArrowLeft } from "@lucide/vue";
 
-import { categoryLabel, YEARS } from "~/config/years";
+import { CATEGORY_LABELS, categoryLabel, YEARS } from "~/config/years";
 
 type Row = {
   name: string;
@@ -19,28 +19,39 @@ const task = config?.tasks.find((t) => t.num === num);
 if (!config || !task || !isPublished(year, num)) {
   throw createError({
     status: 404,
-    statusText: "Rang lista ne postoji",
+    statusText: "Ljestvica ne postoji",
     fatal: true,
   });
 }
 
-const { data: rows } = await useAsyncData(`rank-${year}-${num}`, () =>
-  config.archived
-    ? $fetch<Row[]>(`/archive/${year}/${num}.json`).catch(() => null)
-    : Promise.resolve(null),
+const archive = import.meta.glob<Row[]>("../../../data/archive/*/*.json", {
+  import: "default",
+});
+const load = archive[`../../../data/archive/${year}/${num}.json`];
+
+const { data: rows } = await useAsyncData(`rank-${year}-${num}`, async () =>
+  config.archived && load ? await load() : null,
 );
 
 const { category: myCategory } = useAuth();
 
+const CATEGORY_ORDER: string[] = Object.keys(CATEGORY_LABELS);
+
+function categoryRank(c: string) {
+  const i = CATEGORY_ORDER.indexOf(c);
+
+  return i === -1 ? CATEGORY_ORDER.length : i;
+}
+
 const category = ref("all");
 const tabs = computed(() => [
   { value: "all", label: "Ukupno" },
-  ...[
-    ...new Set((rows.value ?? []).map((r) => r.category).filter(Boolean)),
-  ].map((c) => ({
-    value: c,
-    label: categoryLabel(c),
-  })),
+  ...[...new Set((rows.value ?? []).map((r) => r.category).filter(Boolean))]
+    .sort((a, b) => categoryRank(a) - categoryRank(b))
+    .map((c) => ({
+      value: c,
+      label: categoryLabel(c),
+    })),
 ]);
 const visible = computed(() =>
   (rows.value ?? []).filter(
@@ -48,14 +59,17 @@ const visible = computed(() =>
   ),
 );
 const hasTime = computed(() => visible.value.some((r) => r.time));
+const scoreDigits = computed(() =>
+  (rows.value ?? []).some((r) => !Number.isInteger(r.score)) ? 2 : 0,
+);
 
 function displayName(name?: string) {
   return !name?.trim() || name.includes("@") ? "Anonimni" : name;
 }
 
 usePageSeo({
-  title: `Rang lista · Zadatak ${num} (${year}.)`,
-  description: `Rang lista za zadatak ${num}: ${task.title}.`,
+  title: `Ljestvica · Zadatak ${num} (${year}.)`,
+  description: `Ljestvica za zadatak ${num}: ${task.title}.`,
 });
 </script>
 
@@ -64,49 +78,60 @@ usePageSeo({
     <NuxtLink :to="taskPath(year, num)" class="back"
       ><ArrowLeft aria-hidden="true" /> {{ task?.title }}</NuxtLink
     >
-    <h1 class="title">Rang lista</h1>
+    <h1 class="title">Ljestvica</h1>
 
     <ClientOnly>
       <p v-if="!config?.archived && myCategory === null" class="banner">
-        Nisi odabrao/la kategoriju pa se ne prikazuješ na rang listi.
+        Kategorija nije odabrana pa se ne prikazuješ na ljestvici.
         <NuxtLink to="/category">Odaberi kategoriju</NuxtLink>
       </p>
     </ClientOnly>
 
     <template v-if="rows?.length">
-      <UiTabs v-model="category" :tabs="tabs" />
-      <div class="table-wrap">
-        <table class="table">
-          <thead>
-            <tr>
-              <th scope="col">#</th>
-              <th scope="col">Ime i prezime</th>
-              <th scope="col" class="num">Bodovi</th>
-              <th v-if="hasTime" scope="col">Vrijeme</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="(r, i) in visible" :key="i">
-              <td class="num">{{ i + 1 }}.</td>
-              <td>{{ displayName(r.name) }}</td>
-              <td class="num score">
-                {{ Number.isInteger(r.score) ? r.score : r.score.toFixed(2) }}
-              </td>
-              <td v-if="hasTime">{{ r.time }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <UiTabs v-model="category" :tabs="tabs">
+        <div class="table-wrap">
+          <table class="table">
+            <caption class="visually-hidden">
+              Ljestvica za zadatak
+              {{
+                num
+              }}
+              ({{
+                year
+              }}.)
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" class="num">#</th>
+                <th scope="col">Ime i prezime</th>
+                <th scope="col" class="num">Bodovi</th>
+                <th v-if="hasTime" scope="col" class="time">Vrijeme</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(r, i) in visible" :key="i">
+                <th scope="row" class="num">{{ i + 1 }}.</th>
+                <td class="name">
+                  {{ displayName(r.name) }}
+                  <span v-if="r.time" class="time-inline">{{ r.time }}</span>
+                </td>
+                <td class="num score">{{ r.score.toFixed(scoreDigits) }}</td>
+                <td v-if="hasTime" class="time">{{ r.time }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </UiTabs>
     </template>
 
     <div v-else class="state">
       <template v-if="config?.archived">
-        <h2>Rang lista nije dostupna</h2>
+        <h2>Ljestvica nije dostupna</h2>
         <p>Rezultati za ovaj zadatak još nisu objavljeni u arhivi.</p>
       </template>
       <template v-else>
-        <h2>Rang lista uskoro</h2>
-        <p>Rang lista uživo s Kontestisa uskoro stiže na ovu stranicu.</p>
+        <h2>Ljestvica uskoro</h2>
+        <p>Ljestvica uživo s Kontestisa uskoro stiže na ovu stranicu.</p>
       </template>
     </div>
   </AppPage>
@@ -169,7 +194,7 @@ usePageSeo({
     white-space: nowrap;
   }
 
-  th {
+  thead th {
     background: var(--color-gray-100);
     color: var(--color-gray-700);
     font-weight: 600;
@@ -179,9 +204,37 @@ usePageSeo({
     background: var(--color-gray-50);
   }
 
+  tbody th,
   td {
     border-top: 1px solid var(--color-border);
     color: var(--color-gray-900);
+    font-weight: 400;
+  }
+
+  .time-inline {
+    display: none;
+  }
+
+  @media (max-width: 30rem) {
+    th,
+    td {
+      padding: var(--space-2);
+    }
+
+    .name {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .time {
+      display: none;
+    }
+
+    .time-inline {
+      display: block;
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+    }
   }
 
   .num {

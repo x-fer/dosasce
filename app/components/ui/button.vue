@@ -40,7 +40,7 @@ const isDisabled = computed(() => props.disabled || props.loading);
     :disabled="isDisabled"
     :aria-busy="loading || undefined"
   >
-    <span :class="{ hidden: loading }"><slot /></span>
+    <span class="content" :class="{ hidden: loading }"><slot /></span>
     <UiSpinner v-if="loading" class="spinner" />
   </button>
 </template>
@@ -123,6 +123,12 @@ const isDisabled = computed(() => props.disabled || props.loading);
   &:hover:not(:disabled) {
     background: var(--color-light-red);
   }
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .hidden {
