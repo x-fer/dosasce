@@ -11,11 +11,12 @@ const faq: AccordionItem[] = [
     title: "Kakve zadatke mogu očekivati?",
     content: (
       <>
-        Svi zadatci su optimizacijskog tipa. Problem ima golemi broj mogućih
-        rješenja, znatno veći od 10<sup>10</sup>. Postoji teoretski optimalno
-        rješenje, ali ga je gotovo nemoguće pronaći u realnom vremenu. Cilj je
-        osmisliti algoritam koji pronalazi što bolje rješenje u ograničenom
-        vremenu. Primjer zadatka možete pronaći{" "}
+        Svi zadaci su NP-teški optimizacijski problemi u božićnom ruhu. Svi
+        dobivaju isti ulaz i predaju rješenje kao tekst. Svako ispravno rješenje
+        se prihvaća, a bolja rješenja donose više bodova. Mogućih rješenja ima
+        previše da bi se sva isprobala. Najbolje rješenje ne zna nitko, pa ni
+        mi. Cilj je osmisliti algoritam koji pronalazi što bolje rješenje.
+        Primjer zadatka možete pronaći{" "}
         <Anchor
           href="/example-problem"
           className="text-dosasce-red underline hover:opacity-60"
@@ -27,9 +28,48 @@ const faq: AccordionItem[] = [
     ),
   },
   {
+    title: "Trebam li znati strojno učenje?",
+    content:
+      "Ne. Pišete pametne algoritme pretraživanja, ne trenirate modele. Za početak su dovoljni osnove programiranja i znatiželja.",
+  },
+  {
+    title: "Kako se boduje rješenje?",
+    content:
+      "Svaki zadatak ima javno objavljenu formulu i checker koji možete pokrenuti lokalno. Ispravno rješenje donosi od 1 do 100 000 bodova. Neispravno rješenje (krivi format ili prekršeno pravilo) donosi 0 bodova.",
+  },
+  {
+    title: "Računa li se zadnje ili najbolje predano rješenje?",
+    content:
+      "Računa se najbolje rješenje za svaki zadatak, pa vam lošiji novi pokušaj nikad ne može naštetiti.",
+  },
+  {
+    title: "Što ako dvoje natjecatelja ima isti broj bodova?",
+    content: "Više je plasiran onaj tko je taj rezultat predao ranije.",
+  },
+  {
+    title:
+      "Koji se programski jezici ili tehnologije mogu koristiti na natjecanju?",
+    content:
+      "Možete koristiti bilo koji programski jezik ili alternativnu metodu rješavanja, ovisno o zadatku. Zadaci provjeravaju samo output rješenja pa možete koristiti bilo koji alat koji vas dovede do ispravnog rezultata.",
+  },
+  {
+    title: "Smijem li koristiti AI alate?",
+    content: "Da, možete koristiti bilo koji AI alat.",
+  },
+  {
+    title: "Kako početi?",
+    content:
+      "Predajte bilo koje ispravno rješenje, a zatim ga postupno poboljšavajte. Proučite strukturu ulaza, isprobajte različite ideje i usporedite ih. Najveći skokovi obično dolaze iz nove ideje, a ne iz duljeg izvršavanja programa.",
+  },
+  {
     title: "Tko se može natjecati?",
     content:
-      "Mogu se natjecati svi sudionici koji žele sudjelovati u rješavanju zadataka.",
+      "Svatko, bez obzira na dob i iskustvo. Natjecanje je pojedinačno, timovi nisu dozvoljeni.",
+  },
+  {
+    title: "Kako se prijaviti?",
+    content:
+      "Prijaviti se možete korištenjem Google računa u bilo kojem trenutku tijekom trajanja natjecanja.",
   },
   {
     title: "Koje kategorije postoje?",
@@ -66,17 +106,6 @@ const faq: AccordionItem[] = [
         mogu sudjelovati, ali ne mogu osvojiti nagradu.
       </>
     ),
-  },
-  {
-    title: "Kako se prijaviti?",
-    content:
-      "Prijaviti se možete korištenjem Google računa u bilo kojem trenutku tijekom trajanja natjecanja.",
-  },
-  {
-    title:
-      "Koji se programski jezici ili tehnologije mogu koristiti na natjecanju?",
-    content:
-      "Možete koristiti bilo koji programski jezik ili alternativnu metodu rješavanja, ovisno o zadatku. Zadaci provjeravaju samo output rješenja pa možete koristiti bilo koji alat koji vas dovede do ispravnog rezultata.",
   },
   {
     title: "Nisam iz Zagreba, mogu li svejedno sudjelovati?",
