@@ -314,6 +314,7 @@ async function submit() {
 }
 
 .locked {
+  align-items: center;
   border: 2px solid var(--color-green);
   background: var(--color-light-green);
 
@@ -371,7 +372,10 @@ async function submit() {
   }
 
   input {
-    margin-top: 0.2em;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    margin: calc((1lh - 1em) / 2) 0 0;
     accent-color: var(--color-red);
   }
 }
@@ -400,7 +404,10 @@ async function submit() {
   cursor: pointer;
 
   input {
-    margin-top: 0.2em;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    margin: calc((1lh - 1em) / 2) 0 0;
     accent-color: var(--color-red);
   }
 
