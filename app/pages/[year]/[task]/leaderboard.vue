@@ -41,7 +41,7 @@ const task = config?.tasks.find((t) => t.num === num);
 if (!config || !task || !isPublished(year, num)) {
   throw createError({
     status: 404,
-    statusText: t("rank.notFound"),
+    statusText: t("leaderboard.notFound"),
     fatal: true,
   });
 }
@@ -55,7 +55,7 @@ const archive = import.meta.glob<ArchiveRow[]>(
 const load = archive[`../../../data/archive/${year}/${num}.json`];
 
 const { data: archiveRows } = await useAsyncData(
-  `rank-${year}-${num}`,
+  `leaderboard-${year}-${num}`,
   async (): Promise<Row[] | null> =>
     config.archived && load
       ? (await load()).map((r) => ({ ...r, category: toCategory(r.category) }))
@@ -107,7 +107,7 @@ const tabs = computed(() => {
   const present = new Set((rows.value ?? []).map((r) => r.category));
 
   return [
-    { value: "all", label: t("rank.all") },
+    { value: "all", label: t("leaderboard.all") },
     ...CATEGORIES.filter((c) => present.has(c)).map((c) => ({
       value: c,
       label: t(categoryKey(c)),
@@ -135,8 +135,8 @@ function displayName(name?: string | null) {
 }
 
 usePageSeo({
-  title: t("rank.seoTitle", { num, year }),
-  description: t("rank.seoDescription", {
+  title: t("leaderboard.seoTitle", { num, year }),
+  description: t("leaderboard.seoDescription", {
     num,
     title: taskTitle(year, task),
   }),
@@ -149,20 +149,20 @@ usePageSeo({
       ><ArrowLeft aria-hidden="true" />
       {{ task && taskTitle(year, task) }}</NuxtLinkLocale
     >
-    <h1 class="title">{{ t("rank.title") }}</h1>
+    <h1 class="title">{{ t("leaderboard.title") }}</h1>
 
     <ClientOnly>
       <p v-if="!config?.archived && myCategory === null" class="banner">
-        {{ t("rank.noCategory") }}
+        {{ t("leaderboard.noCategory") }}
         <NuxtLinkLocale to="/category">{{
-          t("rank.chooseCategory")
+          t("leaderboard.chooseCategory")
         }}</NuxtLinkLocale>
       </p>
     </ClientOnly>
 
     <template v-if="rows?.length">
       <p v-if="isLive && updatedAt" class="updated">
-        {{ t("rank.updated") }}
+        {{ t("leaderboard.updated") }}
         <time :datetime="updatedAt">{{ formatDateTime(updatedAt) }}</time>
       </p>
       <UiTabs v-model="category" :tabs="tabs">
@@ -170,16 +170,16 @@ usePageSeo({
           <table class="table">
             <caption class="visually-hidden">
               {{
-                t("rank.caption", { num, year })
+                t("leaderboard.caption", { num, year })
               }}
             </caption>
             <thead>
               <tr>
                 <th scope="col" class="num">#</th>
-                <th scope="col">{{ t("rank.name") }}</th>
-                <th scope="col" class="num">{{ t("rank.score") }}</th>
+                <th scope="col">{{ t("leaderboard.name") }}</th>
+                <th scope="col" class="num">{{ t("leaderboard.score") }}</th>
                 <th v-if="hasTime" scope="col" class="time">
-                  {{ t("rank.time") }}
+                  {{ t("leaderboard.time") }}
                 </th>
               </tr>
             </thead>
@@ -207,12 +207,12 @@ usePageSeo({
 
     <div v-else class="state">
       <template v-if="config?.archived">
-        <h2>{{ t("rank.unavailableTitle") }}</h2>
-        <p>{{ t("rank.unavailableText") }}</p>
+        <h2>{{ t("leaderboard.unavailableTitle") }}</h2>
+        <p>{{ t("leaderboard.unavailableText") }}</p>
       </template>
       <template v-else>
-        <h2>{{ t("rank.emptyTitle") }}</h2>
-        <p>{{ t("rank.emptyText") }}</p>
+        <h2>{{ t("leaderboard.emptyTitle") }}</h2>
+        <p>{{ t("leaderboard.emptyText") }}</p>
       </template>
     </div>
   </AppPage>

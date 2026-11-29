@@ -25,8 +25,8 @@ const { t } = useI18n();
             >– {{ taskTitle(year, task) }}</span
           ></NuxtLinkLocale
         >
-        <NuxtLinkLocale :to="rankPath(year, task.num)"
-          ><Trophy aria-hidden="true" /> {{ t("common.rank") }}
+        <NuxtLinkLocale :to="leaderboardPath(year, task.num)"
+          ><Trophy aria-hidden="true" /> {{ t("common.leaderboard") }}
           <span class="visually-hidden"
             >– {{ taskTitle(year, task) }}</span
           ></NuxtLinkLocale

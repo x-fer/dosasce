@@ -14,7 +14,7 @@
     "close": "Schließen",
     "notifications": "Benachrichtigungen ({hotkey})",
     "task": "Aufgabe",
-    "rank": "Rangliste",
+    "leaderboard": "Rangliste",
     "anonymous": "Anonym"
   },
   "seo": {
@@ -177,7 +177,7 @@
     "y2023t2": "Weihnachtsbriefe",
     "y2023t3": "Wichtel"
   },
-  "rank": {
+  "leaderboard": {
     "all": "Gesamt",
     "title": "Rangliste",
     "notFound": "Rangliste nicht gefunden",

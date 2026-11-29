@@ -77,8 +77,8 @@ usePageSeo({
       >
         {{ t("task.submit") }} <ExternalLink aria-hidden="true" />
       </UiButton>
-      <UiButton :to="rankPath(year, num)" variant="outline" size="lg">
-        <Trophy aria-hidden="true" /> {{ t("common.rank") }}
+      <UiButton :to="leaderboardPath(year, num)" variant="outline" size="lg">
+        <Trophy aria-hidden="true" /> {{ t("common.leaderboard") }}
       </UiButton>
     </div>
   </AppPage>

@@ -14,7 +14,7 @@
     "close": "Close",
     "notifications": "Notifications ({hotkey})",
     "task": "Task",
-    "rank": "Leaderboard",
+    "leaderboard": "Leaderboard",
     "anonymous": "Anonymous"
   },
   "seo": {
@@ -177,7 +177,7 @@
     "y2023t2": "Christmas Letters",
     "y2023t3": "Elves"
   },
-  "rank": {
+  "leaderboard": {
     "all": "Overall",
     "title": "Leaderboard",
     "notFound": "Leaderboard not found",

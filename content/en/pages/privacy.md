@@ -28,7 +28,7 @@ We do not use cookies or analytics tools. Sign-in data is stored only in your br
 
 We use the data to run the competition, publish leaderboards, keep an archive of results and award prizes.
 
-The legal basis is legitimate interest (Article 6(1)(f) of the General Data Protection Regulation). Our legitimate interest is to run the competition, publish the rankings publicly and verifiably, award prizes and preserve a historical record of the competition. In balancing interests, we took into account that some participants are minors. We therefore publish only your first and last name and your result (no school, age or email address), archives of previous years are not indexed by search engines, and you can object at any time.
+The legal basis is legitimate interest (Article 6(1)(f) of the General Data Protection Regulation). Our legitimate interest is to run the competition, publish the rankings publicly and verifiably, award prizes and preserve a historical record of the competition. In balancing interests, we took into account that some participants are minors. We therefore publish only your first and last name and your result (no school, age or email address), leaderboards of previous years are not indexed by search engines, and you can object at any time.
 
 We do not make decisions based solely on automated processing that produce legal or similarly significant effects (Article 22 of the General Data Protection Regulation).
 

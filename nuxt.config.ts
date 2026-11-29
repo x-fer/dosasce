@@ -54,7 +54,10 @@ const localized = (paths: string[]) =>
     paths.map((p) => (code === DEFAULT_LOCALE ? p || "/" : `/${code}${p}`)),
   );
 
-const taskRoutes = publishedTasks.flatMap((p) => [`/${p}`, `/${p}/rank`]);
+const taskRoutes = publishedTasks.flatMap((p) => [
+  `/${p}`,
+  `/${p}/leaderboard`,
+]);
 
 const pagePaths = [
   "/archive",
@@ -73,7 +76,7 @@ const sitemapPaths = localized([
   "/privacy",
   ...taskRoutes.filter(
     (p) =>
-      !p.endsWith("/rank") ||
+      !p.endsWith("/leaderboard") ||
       !YEARS.find((y) => y.year === Number(p.split("/")[1]))?.archived,
   ),
 ]);
