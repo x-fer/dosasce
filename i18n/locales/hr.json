@@ -52,37 +52,36 @@
     "soon": "uskoro"
   },
   "about": {
-    "intro": "{brand} je online božićno natjecanje inspirirano omiljenim natjecanjem {aoc}. Natjecanje se sastoji od nekoliko kola u kojima se u svakom otvara novi optimizacijski zadatak. Svaki zadatak {days} Možeš se prijaviti kao {school}, {undergrad} ili {grad} te se natjecati u svojoj kategoriji. Dostupna je i {open} kategorija koja obuhvaća sve ostale koji ne pripadaju prethodnim kategorijama, a žele sudjelovati.",
-    "days": "otvoren je do kraja natjecanja.",
-    "school": "učenik osnovne ili srednje škole",
-    "undergrad": "student preddiplomskog studija",
-    "grad": "student diplomskog studija",
+    "title": "O NATJECANJU",
+    "intro": "{brand} je online božićno natjecanje inspirirano omiljenim natjecanjem {aoc}. Zadaci su NP-hard optimizacijski problemi u božićnom ruhu: najbolje rješenje teoretski postoji, ali ga je u praksi nemoguće pronaći, pa ga ne znamo ni mi. Svako ispravno rješenje donosi bodove, a bolje rješenje više bodova, pa je cilj osmisliti algoritam koji dolazi što bliže optimumu. Svaki tjedan otvara se novi zadatak, a svi zadaci ostaju otvoreni do kraja natjecanja.",
+    "schedule": "Natjecanje počinje {start} i traje do {end}, a pridružiti se možeš u bilo kojem trenutku. Svaki zadatak otvara se u {openTime} na dan objave, a svi se zatvaraju posljednjeg dana u {closeTime}.",
+    "categories": "Natječeš se u jednoj od četiri kategorije: {school} (učenici osnovnih i srednjih škola), {undergrad} (studenti preddiplomskog studija), {grad} (studenti diplomskog studija) te {open}, koja obuhvaća sve ostale koji ne pripadaju prethodnim kategorijama, a žele sudjelovati.",
+    "signin": "Prijavljuješ se na platformi {kontestis} koristeći AAI{'@'}EduHr račun (za hrvatske obrazovne ustanove) ili Google račun i ondje predaješ rješenja.",
+    "prizes": "Nagrade su skromne i blagdanske, keksi, čokolade, majice i slično, a osvajaju ih najbolji u svakoj kategoriji osim otvorene. Svečana dodjela nagrada i druženje održat će se {awards}, gdje ćemo čuti kako su najbolji sudionici pristupili zadacima, a nakon toga se družiti i raspravljati jer smo ipak svi ljubitelji programiranja i tehnologije, a koji je bolji način za dočekati Božić nego uz kekse i raspravu o heuristikama? :D",
+    "school": "škola",
+    "undergrad": "preddiplomski",
+    "grad": "diplomski",
     "open": "otvorena",
-    "details": "Natjecanje službeno počinje {start}, a završava {end}, no priključiti se možeš u bilo kojem trenutku. Prijavljuješ se {kontestis} računom, a rješenja predaješ na Kontestisu. Svečana dodjela nagrada i druženje održat će se {awards}, gdje ćemo čuti kako su najbolji sudionici pristupili zadacima. Očekuje te mnogo nagrada, od keksa i čokolada do majica i drugih poklona. Nagrade se dodjeljuju pobjednicima svake kategorije te ukupnim pobjednicima natjecanja, a tu su i utješne nagrade za sve sudionike. Iskoristi priliku pokazati svoje vještine, upoznati druge entuzijastične programere i osvojiti nešto usput. Pridruži se i doprinesi blagdanskom programerskom duhu.",
     "awardsOn": "{date} na FER-u",
     "awardsAtFer": "na FER-u"
   },
   "organizers": {
     "title": "ORGANIZATORI",
-    "xfer": "X.FER je studentska udruga na Fakultetu elektrotehnike i računarstva nastala s ciljem provođenja vještine Natjecateljsko programiranje. Polaznici vještine se upoznaju s primjenom algoritama u rješavanju složenih problema te uče optimizirati svoja programska rješenja. Osim vještine, kroz godinu organiziramo i programerska natjecanja na kojima studenti imaju priliku pokazati usvojena znanja, a najveće od njih je AlgoTrade hackathon. Članovi kluba su bivši natjecatelji i olimpijci, a udruga trenutno broji 20-ak aktivnih te preko 50 počasnih članova. Naša misija je omogućiti polaznicima vještine strukturirano obrazovanje iz algoritama te ih pripremiti za razgovore za posao karakteristične za ovaj dio IT sektora. Cilj X.FER-a je okupiti najbolje studente te im omogućiti proširivanje znanja i napredak u ovom području. Želimo stvoriti otvorenu zajednicu u kojoj će članovi izmjenjivati natjecateljska i poslovna iskustva te učiti jedni od drugih."
+    "xfer": "{name} je studentska udruga na Fakultetu elektrotehnike i računarstva u Zagrebu, osnovana 2009. godine s ciljem provođenja vještine Natjecateljsko programiranje. Danas se bavimo algoritmima, kibernetičkom sigurnošću, robotikom i još mnogo čime, a kroz godinu organiziramo radionice i natjecanja poput NAP!-a, AlgoTrade hackathona i, naravno, došašća++. Članovi kluba su bivši natjecatelji i olimpijci, a naša je misija okupiti studente koje zanimaju ova područja i stvoriti otvorenu zajednicu u kojoj učimo jedni od drugih. Više o nama saznaj na {site}."
   },
   "sponsors": {
     "title": "SPONZORI"
   },
   "contact": {
     "title": "KONTAKT",
-    "lead": "Ako imate bilo kakva pitanja, slobodno nam se obratite!",
+    "lead": "Ako imaš bilo kakvo pitanje, slobodno nam se obrati!",
     "email": "E-mail:"
   },
   "faq": {
     "title": "ČESTO POSTAVLJANA PITANJA",
-    "kako": {
-      "q": "Kako natjecanje funkcionira?",
-      "a": "Svaki tjedan otvara se novi zadatak, a svi zadaci ostaju otvoreni do kraja natjecanja. Rješenja predajete na Kontestisu."
-    },
     "vrijeme": {
       "q": "U kojoj su vremenskoj zoni navedena vremena?",
-      "a": "Sva vremena na stranici navedena su po zagrebačkom, odnosno bečkom vremenu (CET, UTC+1)."
+      "a": "Sva vremena na stranici navedena su po zagrebačkom vremenu (CET, UTC+1)."
     },
     "tko": {
       "q": "Tko se može natjecati?",
@@ -92,55 +91,43 @@
       "q": "Nisam iz Zagreba, mogu li svejedno sudjelovati?",
       "a": "Naravno! Natjecanje se u potpunosti održava online. Dodjela je uživo u Zagrebu, ali ako osvojiš neku od nagrada, a ne možeš doći, oko preuzimanja ćemo se dogovoriti naknadno."
     },
-    "prijava": {
-      "q": "Kako se prijaviti?",
-      "a": "Prijaviti se možete Kontestis računom (putem Googlea ili AAI{'@'}EduHr) u bilo kojem trenutku tijekom trajanja natjecanja. Rješenja predajete na Kontestisu, gumbom „Predaj na Kontestisu” na stranici zadatka."
-    },
     "pocetak": {
-      "q": "Kako početi?",
-      "a": "Predajte bilo koje ispravno rješenje, a zatim ga postupno poboljšavajte. Proučite strukturu ulaza, isprobajte različite ideje i usporedite ih. Najveći skokovi obično dolaze iz nove ideje, a ne iz duljeg izvršavanja programa."
-    },
-    "kategorije": {
-      "q": "Koje kategorije postoje?",
-      "a": "Postoje kategorije {school} (osnovna i srednja), {undergrad}, {grad} i {open}. Otvorena kategorija obuhvaća sve koji trenutno nisu u školi ili ne studiraju.",
-      "school": "škola",
-      "undergrad": "preddiplomski",
-      "grad": "diplomski",
-      "open": "otvorena"
+      "q": "Ne znam kako početi rješavati zadatak. Imate li savjet?",
+      "a": "Predaj bilo koje ispravno rješenje, a zatim ga postupno poboljšavaj. Prouči strukturu ulaza, isprobaj različite ideje i usporedi ih. Najveći skokovi obično dolaze iz nove ideje, a ne iz duljeg izvršavanja programa."
     },
     "odabir": {
       "q": "Kako mogu odabrati kategoriju?",
-      "a": "Nakon prijave kategoriju odabireš na stranici {link}. Kategorija se bira jednom godišnje i nakon odabira se više ne može promijeniti. Sudionici bez odabrane kategorije ne prikazuju se na ljestvicama.",
+      "a": "Nakon prijave kategoriju odabireš na stranici {link}. Kategorija se bira jednom godišnje i nakon odabira se više ne može promijeniti, osim u iznimnim slučajevima ako nam se javiš. Sudionici bez odabrane kategorije ne prikazuju se na ljestvicama.",
       "link": "Kategorija"
     },
     "provjera": {
       "q": "Kako osiguravamo da se sudionici natječu u svojoj kategoriji?",
-      "a": "Nemamo sustav za provjeru identiteta ili statusa učenika i studenata. Tijekom dodjele nagrada očekujemo dokaz da sudionik pripada kategoriji u kojoj je sudjelovao. Ako se natječete u kategoriji koja vam ne pripada, nagradu nećete moći preuzeti."
+      "a": "Nemamo sustav za provjeru identiteta ili statusa učenika i studenata. Tijekom dodjele nagrada očekujemo dokaz da sudionik pripada kategoriji u kojoj je sudjelovao. Ako se natječeš u kategoriji koja ti ne pripada, nisi cool! Ako je tvoja kategorija odabrana zabunom, pošalji nam e-mail na {email} pa ćemo ti je resetirati."
     },
     "zadaci": {
       "q": "Kakve zadatke mogu očekivati?",
-      "a": "Svi zadaci su NP-teški optimizacijski problemi u božićnom ruhu. Svi dobivaju isti ulaz i predaju rješenje kao tekst. Svako ispravno rješenje se prihvaća, a bolja rješenja donose više bodova. Mogućih rješenja ima previše da bi se sva isprobala. Najbolje rješenje ne zna nitko, pa ni mi. Cilj je osmisliti algoritam koji pronalazi što bolje rješenje. Zadatke iz prošlih godina možete pogledati u našoj {link}.",
+      "a": "Zadatke iz prošlih godina možeš pogledati u našoj {link}.",
       "link": "arhivi"
     },
     "ml": {
       "q": "Trebam li znati strojno učenje?",
-      "a": "Ne. Pišete pametne algoritme pretraživanja, ne trenirate modele. Za početak su dovoljne osnove programiranja i znatiželja."
+      "a": "Ne. Pišeš pametne algoritme pretraživanja, ne treniraš modele. Za početak su dovoljne osnove programiranja i znatiželja."
     },
     "jezici": {
       "q": "Koji se programski jezici ili tehnologije mogu koristiti na natjecanju?",
-      "a": "Možete koristiti bilo koji programski jezik ili alternativnu metodu rješavanja, ovisno o zadatku. Zadaci provjeravaju samo output rješenja pa možete koristiti bilo koji alat koji vas dovede do ispravnog rezultata."
+      "a": "Možeš koristiti bilo koji programski jezik ili alternativnu metodu rješavanja, ovisno o zadatku. Zadaci provjeravaju samo output rješenja pa možeš koristiti bilo koji alat koji te dovede do ispravnog rezultata."
     },
     "ai": {
       "q": "Smijem li koristiti AI alate?",
-      "a": "Da, možete koristiti bilo koji AI alat."
+      "a": "Da, možeš koristiti bilo koji AI alat."
     },
     "bodovanje": {
       "q": "Kako se boduje rješenje?",
-      "a": "Svaki zadatak ima javno objavljenu formulu i checker koji možete pokrenuti lokalno. Ispravno rješenje donosi od 1 do 100 000 bodova. Neispravno rješenje (krivi format ili prekršeno pravilo) donosi 0 bodova."
+      "a": "Svaki zadatak ima javno objavljenu formulu i checker koji možeš pokrenuti lokalno. Ispravno rješenje donosi od 1 do 100 000 bodova. Neispravno rješenje (krivi format ili prekršeno pravilo) donosi 0 bodova."
     },
     "najbolje": {
       "q": "Računa li se zadnje ili najbolje predano rješenje?",
-      "a": "Računa se najbolje rješenje za svaki zadatak, pa vam lošiji novi pokušaj nikad ne može naštetiti."
+      "a": "Računa se najbolje rješenje za svaki zadatak, pa ti lošiji novi pokušaj nikad ne može naštetiti."
     },
     "izjednaceni": {
       "q": "Što ako dvoje natjecatelja ima isti broj bodova?",
@@ -148,7 +135,7 @@
     },
     "rang": {
       "q": "Što se prikazuje na ljestvici?",
-      "a": "Ime i prezime te broj bodova. Ništa drugo ne objavljujemo."
+      "a": "Ime i prezime, broj bodova te vrijeme predaje najboljeg rješenja. Ništa drugo ne objavljujemo."
     },
     "nagrade": {
       "q": "Tko može osvojiti nagradu?",
@@ -159,7 +146,7 @@
       "open": "otvorenoj"
     },
     "pomoc": {
-      "q": "Imam ideju za zadatak / Htio bih pomoći u organizaciji natjecanja",
+      "q": "Imam ideju za zadatak / Želim pomoći u organizaciji natjecanja",
       "a": "Uvijek volimo entuzijazam. Ako imaš ideju za zadatak, molim te pogledaj upute {link}. Ako želiš pomoći u organizaciji natjecanja, slobodno nam se obrati na e-mail {email}. Izvorni kod za došašće++ također možeš pronaći na GitHubu: {github}.",
       "link": "ovdje"
     }

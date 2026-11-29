@@ -52,19 +52,22 @@
     "soon": "coming soon"
   },
   "about": {
-    "intro": "{brand} is an online Christmas competition inspired by everyone's favourite, {aoc}. It runs over several rounds, and each round unlocks a new optimisation task. Every task {days} You can enter as a {school}, a {undergrad} or a {grad} and compete in your own category. There's also an {open} category for everyone else who'd like to join in.",
-    "days": "stays open until the competition ends.",
-    "school": "primary or secondary school pupil",
-    "undergrad": "bachelor's student",
-    "grad": "master's student",
+    "title": "ABOUT",
+    "intro": "{brand} is an online Christmas competition inspired by everyone's favourite, {aoc}. The tasks are NP-hard optimisation problems in Christmas wrapping: the best solution exists in theory, but in practice it's impossible to find, so not even we know it. Every valid solution earns points and better solutions earn more, so the goal is to design an algorithm that gets as close to the optimum as possible. A new task opens every week, and all tasks stay open until the competition ends.",
+    "schedule": "The competition starts on {start} and runs until {end}, and you can join at any time. Each task opens at {openTime} on its release day, and all of them close at {closeTime} on the last day.",
+    "categories": "You compete in one of four categories: {school} (primary and secondary school pupils), {undergrad} (bachelor's students), {grad} (master's students) and {open}, which covers everyone else who doesn't fit the previous categories but wants to take part.",
+    "signin": "You sign in on the {kontestis} platform with an AAI{'@'}EduHr account (for Croatian educational institutions) or a Google account, and submit your solutions there.",
+    "prizes": "The prizes are modest and festive, biscuits, chocolate, T-shirts and the like, and they go to the best in each category except the open one. The award ceremony and get-together will take place {awards}, where we'll hear how the top participants tackled the tasks and then hang out and chat, since we're all programming and tech enthusiasts after all, and what better way to welcome Christmas than with biscuits and a debate about heuristics? :D",
+    "school": "school",
+    "undergrad": "undergraduate",
+    "grad": "graduate",
     "open": "open",
-    "details": "The competition officially starts on {start} and ends on {end}, but you can jump in at any time. You sign in with your {kontestis} account and submit your solutions on Kontestis. The award ceremony and get-together will take place {awards}, where the top participants will share how they tackled the tasks. There are plenty of prizes waiting, from biscuits and chocolate to T-shirts and other goodies. Prizes go to the winners of each category and the overall winners, and there are consolation prizes for all participants too. It's a great chance to show off your skills, meet other enthusiastic programmers and win something along the way. Join in and add to the festive coding spirit.",
     "awardsOn": "at FER on {date}",
     "awardsAtFer": "at FER"
   },
   "organizers": {
     "title": "ORGANISERS",
-    "xfer": "X.FER is a student association at the Faculty of Electrical Engineering and Computing (FER), founded to run the Competitive Programming course. Participants learn how to apply algorithms to complex problems and how to optimise their code. Alongside the course, we organise programming competitions throughout the year where students can put what they've learned to the test, the biggest being the AlgoTrade hackathon. Our members are former competitors and olympiad participants, and the association currently has around 20 active and more than 50 honorary members. Our mission is to give participants a structured education in algorithms and prepare them for the kind of job interviews typical of this part of the IT industry. X.FER aims to bring together the best students and help them grow their knowledge and skills in this field. We want to build an open community where members share competitive and professional experience and learn from one another."
+    "xfer": "{name} is a student association at the Faculty of Electrical Engineering and Computing (FER) in Zagreb, founded in 2009 to run the Competitive Programming course. Today we work on algorithms, cybersecurity, robotics and much more, and throughout the year we organise workshops and competitions such as NAP!, the AlgoTrade hackathon and, of course, došašće++. Our members are former competitors and olympiad participants, and our mission is to bring together students interested in these fields and build an open community where we learn from one another. Find out more about us at {site}."
   },
   "sponsors": {
     "title": "SPONSORS"
@@ -76,13 +79,9 @@
   },
   "faq": {
     "title": "FREQUENTLY ASKED QUESTIONS",
-    "kako": {
-      "q": "How does the competition work?",
-      "a": "A new task opens every week, and all tasks stay open until the competition ends. You submit your solutions on Kontestis."
-    },
     "vrijeme": {
       "q": "Which time zone are the times in?",
-      "a": "All times on the site are Zagreb/Vienna time (CET, UTC+1)."
+      "a": "All times on the site are Zagreb time (CET, UTC+1)."
     },
     "tko": {
       "q": "Who can compete?",
@@ -92,34 +91,22 @@
       "q": "I'm not from Zagreb. Can I still take part?",
       "a": "Of course! The competition runs entirely online. The award ceremony is held in person in Zagreb, but if you win a prize and can't make it, we'll sort out how to get it to you afterwards."
     },
-    "prijava": {
-      "q": "How do I sign up?",
-      "a": "You can sign in with a Kontestis account (via Google or AAI{'@'}EduHr) at any point while the competition is running. Solutions are submitted on Kontestis using the “Submit on Kontestis” button on each task page."
-    },
     "pocetak": {
-      "q": "How do I get started?",
+      "q": "I don't know how to start solving a task. Any tips?",
       "a": "Submit any valid solution first, then improve it step by step. Study the structure of the input, try out different ideas and compare them. The biggest jumps usually come from a fresh idea, not from letting your program run longer."
-    },
-    "kategorije": {
-      "q": "What categories are there?",
-      "a": "There are four categories: {school} (primary and secondary), {undergrad}, {grad} and {open}. The open category is for everyone who isn't currently in school or studying.",
-      "school": "school",
-      "undergrad": "bachelor",
-      "grad": "master",
-      "open": "open"
     },
     "odabir": {
       "q": "How do I choose my category?",
-      "a": "Once you've signed in, pick your category on the {link} page. You choose it once a year, and it can't be changed afterwards. Participants without a category don't appear on the leaderboards.",
+      "a": "Once you've signed in, pick your category on the {link} page. You choose it once a year, and it can't be changed afterwards, except in exceptional cases if you get in touch with us. Participants without a category don't appear on the leaderboards.",
       "link": "Category"
     },
     "provjera": {
       "q": "How do you make sure people compete in the right category?",
-      "a": "We don't have a system for verifying identity or student status. At the award ceremony, we'll ask for proof that you belong to the category you competed in. If you compete in a category you don't belong to, you won't be able to claim your prize."
+      "a": "We don't have a system for verifying identity or student status. At the award ceremony, we'll ask for proof that you belong to the category you competed in. If you compete in a category you don't belong to, you're not cool! If you picked the wrong category by mistake, email us at {email} and we'll reset it for you."
     },
     "zadaci": {
       "q": "What kind of tasks can I expect?",
-      "a": "All tasks are NP-hard optimisation problems dressed up for Christmas. Everyone gets the same input and submits their solution as text. Every valid solution is accepted, and better solutions score more points. There are far too many possible solutions to try them all, and nobody knows the best one, not even us. The goal is to design an algorithm that finds the best solution it can. You can browse tasks from previous years in our {link}.",
+      "a": "You can browse tasks from previous years in our {link}.",
       "link": "archive"
     },
     "ml": {
@@ -148,7 +135,7 @@
     },
     "rang": {
       "q": "What's shown on the leaderboard?",
-      "a": "Your full name and your score. We don't publish anything else."
+      "a": "Your full name, your score and when you submitted your best solution. We don't publish anything else."
     },
     "nagrade": {
       "q": "Who can win a prize?",

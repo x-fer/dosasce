@@ -37,7 +37,11 @@ export type Year = {
 export const YEARS: Year[] = [
   {
     year: 2026,
-    // TODO: awards date/location, sponsors, Kontestis ids.
+    // TODO: confirm awards date/room, sponsors, Kontestis ids.
+    awards: {
+      date: "2026-12-21T17:00:00Z", // 21.12.2026. 18:00 Zagreb, provisional
+      location: "FER, Unska ul. 3",
+    },
     sponsors: [],
     categories: [...CATEGORIES],
     hiddenKontestisIds: [],

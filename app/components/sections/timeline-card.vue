@@ -15,6 +15,7 @@ defineProps<{
       alt=""
       width="256"
       height="160"
+      fit="inside"
       format="webp"
       loading="lazy"
       class="image"
@@ -158,10 +159,10 @@ defineProps<{
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 14rem;
+  min-width: 14rem;
   height: 10rem;
   margin-block: var(--space-8);
-  padding: var(--space-2);
+  padding: var(--space-2) var(--space-4);
   border: 6px solid var(--color-red);
   border-radius: var(--radius-xl);
   background: var(--color-white);
@@ -169,10 +170,10 @@ defineProps<{
   font-size: var(--text-xl);
 
   @media (min-width: 768px) {
-    width: 16rem;
+    min-width: 16rem;
     height: 12rem;
     margin-block: var(--space-12);
-    padding: var(--space-4);
+    padding: var(--space-4) var(--space-6);
     border-width: 8px;
     border-radius: var(--radius-2xl);
     font-size: var(--text-2xl);

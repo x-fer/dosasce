@@ -7,6 +7,9 @@
       <br />
       Instagram:
       <UiAnchor href="https://www.instagram.com/xfer_hr/">@xfer_hr</UiAnchor>
+      <br />
+      LinkedIn:
+      <UiAnchor href="https://www.linkedin.com/company/xferhr">X.FER</UiAnchor>
     </p>
   </SectionsBlock>
 </template>

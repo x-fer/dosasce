@@ -5,45 +5,12 @@ const { t } = useI18n();
 <template>
   <SectionsBlock id="faq" :title="t('faq.title')">
     <UiAccordion>
-      <UiAccordionItem value="kako" :title="t('faq.kako.q')">
-        {{ t("faq.kako.a") }}
-      </UiAccordionItem>
-
-      <UiAccordionItem value="vrijeme" :title="t('faq.vrijeme.q')">
-        {{ t("faq.vrijeme.a") }}
-      </UiAccordionItem>
-
       <UiAccordionItem value="tko" :title="t('faq.tko.q')">
         {{ t("faq.tko.a") }}
       </UiAccordionItem>
 
       <UiAccordionItem value="zagreb" :title="t('faq.zagreb.q')">
         {{ t("faq.zagreb.a") }}
-      </UiAccordionItem>
-
-      <UiAccordionItem value="prijava" :title="t('faq.prijava.q')">
-        {{ t("faq.prijava.a") }}
-      </UiAccordionItem>
-
-      <UiAccordionItem value="pocetak" :title="t('faq.pocetak.q')">
-        {{ t("faq.pocetak.a") }}
-      </UiAccordionItem>
-
-      <UiAccordionItem value="kategorije" :title="t('faq.kategorije.q')">
-        <i18n-t keypath="faq.kategorije.a">
-          <template #school>
-            <strong>{{ t("faq.kategorije.school") }}</strong>
-          </template>
-          <template #undergrad>
-            <strong>{{ t("faq.kategorije.undergrad") }}</strong>
-          </template>
-          <template #grad>
-            <strong>{{ t("faq.kategorije.grad") }}</strong>
-          </template>
-          <template #open>
-            <strong>{{ t("faq.kategorije.open") }}</strong>
-          </template>
-        </i18n-t>
       </UiAccordionItem>
 
       <UiAccordionItem value="odabir" :title="t('faq.odabir.q')">
@@ -54,8 +21,29 @@ const { t } = useI18n();
         </i18n-t>
       </UiAccordionItem>
 
+      <UiAccordionItem value="nagrade" :title="t('faq.nagrade.q')">
+        <i18n-t keypath="faq.nagrade.a">
+          <template #school>
+            <strong>{{ t("faq.nagrade.school") }}</strong>
+          </template>
+          <template #undergrad>
+            <strong>{{ t("faq.nagrade.undergrad") }}</strong>
+          </template>
+          <template #grad>
+            <strong>{{ t("faq.nagrade.grad") }}</strong>
+          </template>
+          <template #open>
+            <strong>{{ t("faq.nagrade.open") }}</strong>
+          </template>
+        </i18n-t>
+      </UiAccordionItem>
+
       <UiAccordionItem value="provjera" :title="t('faq.provjera.q')">
-        {{ t("faq.provjera.a") }}
+        <i18n-t keypath="faq.provjera.a">
+          <template #email>
+            <UiAnchor href="mailto:dosasce@xfer.hr">dosasce@xfer.hr</UiAnchor>
+          </template>
+        </i18n-t>
       </UiAccordionItem>
 
       <UiAccordionItem value="zadaci" :title="t('faq.zadaci.q')">
@@ -78,6 +66,10 @@ const { t } = useI18n();
         {{ t("faq.ai.a") }}
       </UiAccordionItem>
 
+      <UiAccordionItem value="pocetak" :title="t('faq.pocetak.q')">
+        {{ t("faq.pocetak.a") }}
+      </UiAccordionItem>
+
       <UiAccordionItem value="bodovanje" :title="t('faq.bodovanje.q')">
         {{ t("faq.bodovanje.a") }}
       </UiAccordionItem>
@@ -94,21 +86,8 @@ const { t } = useI18n();
         {{ t("faq.rang.a") }}
       </UiAccordionItem>
 
-      <UiAccordionItem value="nagrade" :title="t('faq.nagrade.q')">
-        <i18n-t keypath="faq.nagrade.a">
-          <template #school>
-            <strong>{{ t("faq.nagrade.school") }}</strong>
-          </template>
-          <template #undergrad>
-            <strong>{{ t("faq.nagrade.undergrad") }}</strong>
-          </template>
-          <template #grad>
-            <strong>{{ t("faq.nagrade.grad") }}</strong>
-          </template>
-          <template #open>
-            <strong>{{ t("faq.nagrade.open") }}</strong>
-          </template>
-        </i18n-t>
+      <UiAccordionItem value="vrijeme" :title="t('faq.vrijeme.q')">
+        {{ t("faq.vrijeme.a") }}
       </UiAccordionItem>
 
       <UiAccordionItem value="pomoc" :title="t('faq.pomoc.q')">

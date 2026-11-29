@@ -58,8 +58,12 @@ export function formatDate(iso: string): string {
   return `${Number(parts.day)}. ${Number(parts.month)}. ${parts.year}.`;
 }
 
+export function formatTime(iso: string): string {
+  return formatter(currentLanguage(), "time").format(new Date(iso));
+}
+
 export function formatDateTime(iso: string): string {
-  return `${formatDate(iso)} ${formatter(currentLanguage(), "time").format(new Date(iso))}`;
+  return `${formatDate(iso)} ${formatTime(iso)}`;
 }
 
 /** Task title in the current locale (`tasks.y<year>t<num>`), else the Croatian title from config. */

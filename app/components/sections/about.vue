@@ -4,21 +4,38 @@ import { currentYear } from "~/config/years";
 const { t } = useI18n();
 const start = formatDate(currentYear.tasks[0]!.opensAt);
 const end = formatDate(currentYear.tasks.at(-1)!.closesAt);
+const openTime = formatTime(currentYear.tasks[0]!.opensAt);
+const closeTime = formatTime(currentYear.tasks.at(-1)!.closesAt);
 const awards = currentYear.awards
   ? t("about.awardsOn", { date: formatDate(currentYear.awards.date) })
   : t("about.awardsAtFer");
 </script>
 
 <template>
-  <SectionsBlock id="about">
-    <i18n-t keypath="about.intro" tag="p" class="intro">
+  <SectionsBlock id="about" :title="t('about.title')">
+    <i18n-t keypath="about.intro" tag="p">
       <template #brand><b class="brand">došašće++</b></template>
       <template #aoc>
         <UiAnchor href="https://adventofcode.com/">Advent of Code</UiAnchor>
       </template>
-      <template #days>
-        <strong>{{ t("about.days") }}</strong>
+    </i18n-t>
+
+    <i18n-t keypath="about.schedule" tag="p">
+      <template #start>
+        <strong>{{ start }}</strong>
       </template>
+      <template #end>
+        <strong>{{ end }}</strong>
+      </template>
+      <template #openTime>
+        <strong>{{ openTime }}</strong>
+      </template>
+      <template #closeTime>
+        <strong>{{ closeTime }}</strong>
+      </template>
+    </i18n-t>
+
+    <i18n-t keypath="about.categories" tag="p">
       <template #school>
         <strong>{{ t("about.school") }}</strong>
       </template>
@@ -33,14 +50,13 @@ const awards = currentYear.awards
       </template>
     </i18n-t>
 
-    <i18n-t keypath="about.details" tag="p">
-      <template #start>
-        <strong>{{ start }}</strong>
+    <i18n-t keypath="about.signin" tag="p">
+      <template #kontestis>
+        <UiAnchor href="https://kontestis.ac/">Kontestis</UiAnchor>
       </template>
-      <template #end>
-        <strong>{{ end }}</strong>
-      </template>
-      <template #kontestis><strong>Kontestis</strong></template>
+    </i18n-t>
+
+    <i18n-t keypath="about.prizes" tag="p">
       <template #awards>
         <strong>{{ awards }}</strong>
       </template>
@@ -49,7 +65,7 @@ const awards = currentYear.awards
 </template>
 
 <style scoped>
-.intro {
+p:not(:last-child) {
   margin-bottom: var(--space-4);
 }
 
