@@ -6,9 +6,10 @@ import type { NuxtError } from "#app";
 const props = defineProps<{ error: NuxtError }>();
 const isNotFound = computed(() => props.error.status === 404);
 const localePath = useLocalePath();
+const { t } = useI18n();
 
 useSeoMeta({
-  title: isNotFound.value ? "Stranica ne postoji" : "Greška",
+  title: () => t(isNotFound.value ? "error.notFoundTitle" : "error.title"),
   robots: "noindex",
 });
 </script>
@@ -20,22 +21,17 @@ useSeoMeta({
         <template v-if="isNotFound">
           <Gift class="gift" aria-hidden="true" />
           <p class="code">404</p>
-          <h1>Patuljci su zagubili ovu stranicu</h1>
-          <p class="text">
-            Pretražili su cijelu radionicu, ali je nema. Možda je završila pod
-            borom.
-          </p>
+          <h1>{{ t("error.notFoundHeading") }}</h1>
+          <p class="text">{{ t("error.notFoundText") }}</p>
         </template>
         <template v-else>
           <p class="code">{{ error.status }}</p>
-          <h1>Nešto je pošlo po zlu</h1>
-          <p class="text">
-            Djedovi pomoćnici već rade na popravku. Pokušaj ponovno kasnije.
-          </p>
+          <h1>{{ t("error.heading") }}</h1>
+          <p class="text">{{ t("error.text") }}</p>
         </template>
-        <UiButton :to="localePath('/')" external variant="ghost"
-          >← Vrati se na početnu stranicu</UiButton
-        >
+        <UiButton :to="localePath('/')" external variant="ghost">{{
+          t("error.home")
+        }}</UiButton>
       </div>
     </AppPage>
   </NuxtLayout>

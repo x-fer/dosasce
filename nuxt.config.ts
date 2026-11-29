@@ -115,6 +115,7 @@ export default defineNuxtConfig({
         provider: "google",
         weights: ["400 700"],
         styles: ["normal", "italic"],
+        preload: true,
       },
       { name: "Fira Code", provider: "google", weights: [400] },
     ],
@@ -130,6 +131,14 @@ export default defineNuxtConfig({
     ignore: ["**/.DS_Store"],
   },
   hooks: {
+    // Digits only, so `/en/xyz` isn't caught by the Croatian `/:year/:task` route.
+    "pages:extend"(pages) {
+      for (const page of pages) {
+        page.path = page.path
+          .replace(":year()", String.raw`:year(\d+)`)
+          .replace(":task()", String.raw`:task(\d+)`);
+      }
+    },
     ready(nuxt) {
       if (nuxt.options.dev || nuxt.options._prepare) return;
 

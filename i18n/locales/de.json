@@ -7,5 +7,14 @@
   },
   "rank": {
     "all": "Gesamt"
+  },
+  "error": {
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundHeading": "Die Wichtel haben diese Seite verlegt",
+    "notFoundText": "Sie haben die ganze Werkstatt durchsucht, aber sie ist nicht da. Vielleicht ist sie unter dem Baum gelandet.",
+    "title": "Fehler",
+    "heading": "Etwas ist schiefgelaufen",
+    "text": "Die Helfer des Weihnachtsmanns arbeiten schon an einer Lösung. Versuche es später noch einmal.",
+    "home": "← Zurück zur Startseite"
   }
 }

@@ -33,7 +33,7 @@
   --color-border-strong: var(--color-gray-300);
   --color-focus: var(--color-red);
 
-  --font-display: "Monomaniac One HR", Georgia, "Times New Roman", serif;
+  --font-display: "Monomaniac One HR", system-ui, sans-serif;
   --font-sans:
     "Albert Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial,
     sans-serif;

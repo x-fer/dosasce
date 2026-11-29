@@ -35,13 +35,40 @@ const firstOpening = computed(
 );
 const accountName = computed(() => displayName.value ?? "Moj račun");
 
-const { locale, locales } = useI18n();
+const { locale, locales, defaultLocale } = useI18n();
 const switchLocalePath = useSwitchLocalePath();
+const error = useError();
+
+// Error pages have no route for switchLocalePath (nuxt-modules/i18n#3166), so swap the URL's
+// locale prefix. Static 404s are prerendered at `/<locale>/404.html`, so read the real URL.
+const errorPath = ref("/");
+const syncErrorPath = () => (errorPath.value = location.pathname);
+onMounted(syncErrorPath);
+watch(error, syncErrorPath, { flush: "post" });
+
+function swapPrefix(path: string, code: string) {
+  const [, first, ...rest] = path.split("/");
+  const bare = locales.value.some((l) => l.code === first)
+    ? `/${rest.join("/")}`
+    : path;
+  if (code === defaultLocale) return bare;
+  return bare === "/" ? `/${code}` : `/${code}${bare}`;
+}
+
 const localeLinks = computed(() =>
   locales.value
-    .map((l) => ({ ...l, to: switchLocalePath(l.code) }))
+    .map((l) => ({
+      ...l,
+      to: error.value
+        ? swapPrefix(errorPath.value, l.code)
+        : switchLocalePath(l.code),
+    }))
     .filter((l) => l.to),
 );
+const nextLocale = computed(() => {
+  const i = localeLinks.value.findIndex((l) => l.code === locale.value);
+  return localeLinks.value[(i + 1) % localeLinks.value.length];
+});
 
 watch(
   () => route.fullPath,
@@ -179,6 +206,17 @@ async function onAuthAction(action: () => Promise<void>) {
             </template>
           </ClientOnly>
 
+          <NuxtLink
+            v-if="localeLinks.length > 1 && nextLocale"
+            :to="nextLocale.to"
+            :hreflang="nextLocale.language"
+            :aria-label="`Jezik: ${locale.toUpperCase()}. Promijeni u ${nextLocale.name}`"
+            class="language mobile-only"
+            @click="setLocalePreference(nextLocale.code)"
+          >
+            <Languages aria-hidden="true" /> {{ locale.toUpperCase() }}
+          </NuxtLink>
+
           <CollapsibleTrigger
             class="toggle"
             :aria-label="isOpen ? 'Zatvori izbornik' : 'Otvori izbornik'"
@@ -205,22 +243,6 @@ async function onAuthAction(action: () => Promise<void>) {
           <NuxtLinkLocale to="/archive" class="row">
             <Archive aria-hidden="true" /> Arhiva
           </NuxtLinkLocale>
-
-          <template v-if="localeLinks.length > 1">
-            <p class="sheet-title">Jezik</p>
-            <NuxtLink
-              v-for="l in localeLinks"
-              :key="l.code"
-              :to="l.to"
-              :lang="l.language"
-              :hreflang="l.language"
-              :aria-current="l.code === locale ? 'true' : undefined"
-              class="row"
-              @click="setLocalePreference(l.code)"
-            >
-              {{ l.name }}
-            </NuxtLink>
-          </template>
 
           <ClientOnly>
             <div v-if="isReady" class="sheet-account">
@@ -401,6 +423,7 @@ async function onAuthAction(action: () => Promise<void>) {
     display: inline-flex;
   }
 
+  .mobile-only,
   .toggle,
   .sheet,
   .backdrop {

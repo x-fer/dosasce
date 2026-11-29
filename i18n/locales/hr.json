@@ -7,5 +7,14 @@
   },
   "rank": {
     "all": "Ukupno"
+  },
+  "error": {
+    "notFoundTitle": "Stranica ne postoji",
+    "notFoundHeading": "Patuljci su zagubili ovu stranicu",
+    "notFoundText": "Pretražili su cijelu radionicu, ali je nema. Možda je završila pod borom.",
+    "title": "Greška",
+    "heading": "Nešto je pošlo po zlu",
+    "text": "Djedovi pomoćnici već rade na popravku. Pokušaj ponovno kasnije.",
+    "home": "← Vrati se na početnu stranicu"
   }
 }

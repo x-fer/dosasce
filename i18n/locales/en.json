@@ -7,5 +7,14 @@
   },
   "rank": {
     "all": "Overall"
+  },
+  "error": {
+    "notFoundTitle": "Page not found",
+    "notFoundHeading": "The elves misplaced this page",
+    "notFoundText": "They searched the whole workshop, but it's not there. Maybe it ended up under the tree.",
+    "title": "Error",
+    "heading": "Something went wrong",
+    "text": "Santa's helpers are already fixing it. Please try again later.",
+    "home": "← Back to the home page"
   }
 }
