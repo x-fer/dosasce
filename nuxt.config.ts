@@ -1,7 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { CATEGORIES } from "./app/config/categories.ts";
 import { YEARS } from "./app/config/years.ts";
 
 const siteUrl = "https://dosasce.xfer.hr";
@@ -13,6 +14,22 @@ const publishedTasks = YEARS.flatMap((y) =>
     )
     .map((t) => `${y.year}/${t.num}`),
 );
+
+const sqlCategoryChecks = [
+  ...readFileSync(
+    new URL("./supabase/10-profiles.sql", import.meta.url),
+    "utf8",
+  ).matchAll(/CHECK \(category IN \(([^)]*)\)\)/g),
+].map((m) => [...m[1]!.matchAll(/'([^']*)'/g)].map((v) => v[1]).join());
+
+if (
+  sqlCategoryChecks.length === 0 ||
+  sqlCategoryChecks.some((list) => list !== CATEGORIES.join())
+) {
+  throw new Error(
+    `supabase/10-profiles.sql category CHECK (${sqlCategoryChecks.join(" | ")}) does not match CATEGORIES in app/config/categories.ts (${CATEGORIES.join()}).`,
+  );
+}
 
 const REQUIRED_BUILD_ENV = [
   "NUXT_PUBLIC_SUPABASE_URL",
@@ -27,8 +44,11 @@ const LOCALES = [
   { code: "de", language: "de-AT", file: "de.json", name: "Deutsch" },
 ];
 
+// Default locale (hr) has no prefix: `/`, `/archive`; others are `/en/...`, `/de/...`.
 const localized = (paths: string[]) =>
-  LOCALES.flatMap(({ code }) => paths.map((p) => `/${code}${p}`));
+  LOCALES.flatMap(({ code }) =>
+    paths.map((p) => (code === DEFAULT_LOCALE ? p || "/" : `/${code}${p}`)),
+  );
 
 const taskRoutes = publishedTasks.flatMap((p) => [`/${p}`, `/${p}/rank`]);
 
@@ -123,7 +143,9 @@ export default defineNuxtConfig({
     },
     // Nuxt only treats root `/404.html` as an error page; keep the per-locale ones too.
     "nitro:init"(nitro) {
-      const localized404 = new Set(localized(["/404.html"]));
+      const localized404 = new Set(
+        localized(["/404.html"]).filter((p) => p !== "/404.html"),
+      );
 
       nitro.hooks.hook("prerender:generate", (route) => {
         if (localized404.has(route.route) && route.error?.statusCode === 404) {
@@ -140,18 +162,11 @@ export default defineNuxtConfig({
         join(nitro.options.output.publicDir, "sitemap.xml"),
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
       );
-
-      writeFileSync(
-        join(nitro.options.output.publicDir, "_redirects"),
-        ["", ...pagePaths]
-          .map((p) => `${p || "/"} /${DEFAULT_LOCALE}${p} 302\n`)
-          .join(""),
-      );
     },
   },
   i18n: {
     defaultLocale: DEFAULT_LOCALE,
-    strategy: "prefix",
+    strategy: "prefix_except_default",
     locales: LOCALES,
     baseUrl: siteUrl,
     detectBrowserLanguage: false,

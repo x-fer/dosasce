@@ -1,20 +1,32 @@
 import type { Session } from "@supabase/supabase-js";
 
-import { type Category, currentYear, isCategory } from "~/config/years";
+import { type Category, isCategory } from "~/config/categories";
+import { currentYear } from "~/config/years";
+
+const SAFE_NEXT_BASE = "https://x.invalid";
 
 export function safeNext(value: unknown): string | undefined {
-  return typeof value === "string" &&
-    value.startsWith("/") &&
-    !value.startsWith("//") &&
-    !value.startsWith("/\\")
-    ? value
+  if (
+    typeof value !== "string" ||
+    !value.startsWith("/") ||
+    value.startsWith("//") ||
+    // eslint-disable-next-line no-control-regex
+    /[\u0000-\u001F\u007F\\]/.test(value)
+  ) {
+    return undefined;
+  }
+
+  const url = new URL(value, SAFE_NEXT_BASE);
+
+  return url.origin === SAFE_NEXT_BASE && !url.pathname.startsWith("//")
+    ? url.pathname + url.search + url.hash
     : undefined;
 }
 
 let latestCategoryRequest = 0;
 
 export function useAuth() {
-  const { $supabase: supabase, $i18n } = useNuxtApp();
+  const { $supabase: supabase } = useNuxtApp();
   const session = useState<Session | null>("auth-session", () => null);
   const isReady = useState("auth-ready", () => false);
   /** `undefined` while unknown or logged out, `null` when not chosen for the current year. */
@@ -45,20 +57,24 @@ export function useAuth() {
 
     if (!current) return (category.value = undefined);
 
-    const res = await supabase.rpc("my_category", {
-      p_year: currentYear.year,
-    });
+    const res = await supabase
+      .from("profiles")
+      .select("category")
+      .eq("year", currentYear.year)
+      .maybeSingle();
 
     if (request !== latestCategoryRequest) return category.value;
 
     if (res.error) throw res.error;
 
-    return (category.value = isCategory(res.data) ? res.data : null);
+    return (category.value = isCategory(res.data?.category)
+      ? res.data.category
+      : null);
   }
 
   async function signIn(next = location.pathname + location.search) {
     const target = safeNext(next);
-    const redirectTo = `${location.origin}/auth/callback?next=${encodeURIComponent(target && !target.startsWith("/auth/") ? target : `/${$i18n.defaultLocale}`)}`;
+    const redirectTo = `${location.origin}/auth/callback?next=${encodeURIComponent(target && !target.startsWith("/auth/") ? target : "/")}`;
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "custom:kontestis",
       options: { redirectTo },

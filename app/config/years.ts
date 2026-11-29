@@ -1,6 +1,5 @@
-import type { KontestisId } from "../utils/brand.ts";
-
-export type Category = "skola" | "preddiplomski" | "diplomski" | "open";
+import { type KontestisId, toKontestisId } from "../utils/brand.ts";
+import { CATEGORIES, type Category } from "./categories.ts";
 
 export type Task = {
   num: number;
@@ -11,6 +10,8 @@ export type Task = {
   author?: string;
   kontestisContestId?: KontestisId;
   kontestisProblemId?: KontestisId;
+  /** Kontestis join code. Participants must join with it before submitting, otherwise their score never counts. */
+  kontestisJoinCode?: string;
   /** Set to false when the task has no tester.py. */
   tester?: false;
 };
@@ -33,46 +34,41 @@ export type Year = {
   tasks: Task[];
 };
 
-export const CATEGORY_LABELS = {
-  skola: "Škola",
-  preddiplomski: "Preddiplomski studij",
-  diplomski: "Diplomski studij",
-  open: "Open",
-} as const satisfies Record<Category, string>;
-
-export function isCategory(value: unknown): value is Category {
-  return typeof value === "string" && Object.hasOwn(CATEGORY_LABELS, value);
-}
-
-export function categoryLabel(value: string): string {
-  return isCategory(value) ? CATEGORY_LABELS[value] : value;
-}
-
 export const YEARS: Year[] = [
   {
     year: 2026,
     // TODO: awards date/location, sponsors, Kontestis ids.
     sponsors: [],
-    categories: ["skola", "preddiplomski", "diplomski", "open"],
+    categories: [...CATEGORIES],
     hiddenKontestisIds: [],
+    // All tasks close when the competition ends: 20.12.2026. 23:59 Zagreb.
     tasks: [
       {
         num: 1,
         title: "Zadatak 1",
-        opensAt: "2026-11-29T23:01:00Z",
-        closesAt: "2026-12-20T22:59:00Z",
+        opensAt: "2026-11-29T23:01:00Z", // 30.11.2026. 00:01 Zagreb
+        closesAt: "2026-12-20T22:59:00Z", // 20.12.2026. 23:59 Zagreb
+        kontestisContestId: toKontestisId("649753720833183744"), // dosasce-26-1
+        kontestisProblemId: toKontestisId("649754597862150144"),
+        kontestisJoinCode: "643ffc40917b6fa6",
       },
       {
         num: 2,
         title: "Zadatak 2",
-        opensAt: "2026-12-05T23:01:00Z",
-        closesAt: "2026-12-20T22:59:00Z",
+        opensAt: "2026-12-06T23:01:00Z", // 07.12.2026. 00:01 Zagreb
+        closesAt: "2026-12-20T22:59:00Z", // 20.12.2026. 23:59 Zagreb
+        kontestisContestId: toKontestisId("649753829394354176"), // dosasce-26-2
+        kontestisProblemId: toKontestisId("649754761498726400"),
+        kontestisJoinCode: "c19495f096c9100f",
       },
       {
         num: 3,
         title: "Zadatak 3",
-        opensAt: "2026-12-11T23:01:00Z",
-        closesAt: "2026-12-20T22:59:00Z",
+        opensAt: "2026-12-13T23:01:00Z", // 14.12.2026. 00:01 Zagreb
+        closesAt: "2026-12-20T22:59:00Z", // 20.12.2026. 23:59 Zagreb
+        kontestisContestId: toKontestisId("649753961082916864"), // dosasce-26-3
+        kontestisProblemId: toKontestisId("649754874266783744"),
+        kontestisJoinCode: "e96e4684c1591a19",
       },
     ],
   },
@@ -84,7 +80,7 @@ export const YEARS: Year[] = [
       location: "FER, Unska 3, A201",
     },
     sponsors: [],
-    categories: [],
+    categories: [...CATEGORIES],
     hiddenKontestisIds: [],
     tasks: [
       {
@@ -229,6 +225,16 @@ function validateYears(years: Year[]): Year {
       if (opensAt >= closesAt) {
         throw new Error(
           `years.ts: ${where} opensAt (${t.opensAt}) must be before closesAt (${t.closesAt}).`,
+        );
+      }
+
+      // Registration window in supabase/12-profiles-access.sql: Nov 1 - Dec 20, Europe/Zagreb (UTC+1).
+      if (
+        opensAt < Date.UTC(y.year, 9, 31, 23) ||
+        closesAt > Date.UTC(y.year, 11, 20, 23)
+      ) {
+        throw new Error(
+          `years.ts: ${where} must open and close between ${y.year}-11-01 and ${y.year}-12-20 (Zagreb); supabase/12-profiles-access.sql only allows registration then.`,
         );
       }
     }

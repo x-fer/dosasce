@@ -7,8 +7,8 @@ useSeoMeta({ robots: "noindex" });
 const { $supabase: supabase } = useNuxtApp();
 const { refreshCategory } = useAuth();
 const route = useRoute();
-const { locales, defaultLocale } = useI18n();
-const next = safeNext(route.query.next) ?? `/${defaultLocale}`;
+const { locales } = useI18n();
+const next = safeNext(route.query.next) ?? "/";
 const localePath = useLocalePath();
 const nextLocale = locales.value.find(
   (l) => next === `/${l.code}` || next.startsWith(`/${l.code}/`),

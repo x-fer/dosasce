@@ -1,14 +1,35 @@
 <script setup lang="ts">
 import { ArrowLeft } from "@lucide/vue";
 
-import { CATEGORY_LABELS, categoryLabel, YEARS } from "~/config/years";
+import {
+  CATEGORIES,
+  type Category,
+  categoryKey,
+  type RankFilter,
+  toCategory,
+} from "~/config/categories";
+import { YEARS } from "~/config/years";
 
-type Row = {
+type ArchiveRow = {
   name: string;
-  category: string;
+  category?: string;
   score: number;
   time?: string;
 };
+
+type Row = Omit<ArchiveRow, "category" | "name"> & {
+  name?: string | null;
+  category?: Category;
+};
+
+type LiveRow = {
+  name: string | null;
+  category: string;
+  score: number;
+  updated_at: string;
+};
+
+const LIVE_POLL_MS = 60_000;
 
 const route = useRoute();
 const year = Number(route.params.year);
@@ -24,38 +45,82 @@ if (!config || !task || !isPublished(year, num)) {
   });
 }
 
-const archive = import.meta.glob<Row[]>("../../../data/archive/*/*.json", {
-  import: "default",
-});
+const archive = import.meta.glob<ArchiveRow[]>(
+  "../../../data/archive/*/*.json",
+  {
+    import: "default",
+  },
+);
 const load = archive[`../../../data/archive/${year}/${num}.json`];
 
-const { data: rows } = await useAsyncData(`rank-${year}-${num}`, async () =>
-  config.archived && load ? await load() : null,
+const { data: archiveRows } = await useAsyncData(
+  `rank-${year}-${num}`,
+  async (): Promise<Row[] | null> =>
+    config.archived && load
+      ? (await load()).map((r) => ({ ...r, category: toCategory(r.category) }))
+      : null,
 );
+
+const isLive = !config.archived;
+const liveRows = ref<Row[] | null>(null);
+const updatedAt = ref<string>();
+const rows = computed(() => (isLive ? liveRows.value : archiveRows.value));
+
+async function loadLive() {
+  const { data, error } = await useNuxtApp()
+    .$supabase.from("leaderboard")
+    .select("name,category,score,updated_at")
+    .eq("year", year)
+    .eq("task", num)
+    .order("rank")
+    .overrideTypes<LiveRow[], { merge: false }>();
+
+  if (error) return;
+
+  liveRows.value = data.map((r) => ({
+    name: r.name,
+    category: toCategory(r.category),
+    score: Number(r.score),
+  }));
+  updatedAt.value = data[0]?.updated_at;
+}
+
+if (isLive) {
+  let timer: ReturnType<typeof setInterval> | undefined;
+
+  onMounted(() => {
+    void loadLive();
+    timer = setInterval(() => {
+      if (document.visibilityState === "visible") void loadLive();
+    }, LIVE_POLL_MS);
+  });
+  onBeforeUnmount(() => clearInterval(timer));
+}
 
 const { category: myCategory } = useAuth();
 
-const CATEGORY_ORDER: string[] = Object.keys(CATEGORY_LABELS);
+const { t } = useI18n();
+const category = ref<RankFilter>("all");
+const tabs = computed(() => {
+  const present = new Set((rows.value ?? []).map((r) => r.category));
 
-function categoryRank(c: string) {
-  const i = CATEGORY_ORDER.indexOf(c);
-
-  return i === -1 ? CATEGORY_ORDER.length : i;
-}
-
-const category = ref("all");
-const tabs = computed(() => [
-  { value: "all", label: "Ukupno" },
-  ...[...new Set((rows.value ?? []).map((r) => r.category).filter(Boolean))]
-    .sort((a, b) => categoryRank(a) - categoryRank(b))
-    .map((c) => ({
+  return [
+    { value: "all", label: t("rank.all") },
+    ...CATEGORIES.filter((c) => present.has(c)).map((c) => ({
       value: c,
-      label: categoryLabel(c),
+      label: t(categoryKey(c)),
     })),
-]);
+  ];
+});
 const visible = computed(() =>
   (rows.value ?? []).filter(
     (r) => category.value === "all" || r.category === category.value,
+  ),
+);
+// Live: equal scores share a rank within the current tab (1, 1, 3). Archive: list order.
+const ranks = computed(() =>
+  visible.value.map((r, i) =>
+    isLive ? visible.value.filter((o) => o.score > r.score).length + 1 : i + 1,
   ),
 );
 const hasTime = computed(() => visible.value.some((r) => r.time));
@@ -63,7 +128,7 @@ const scoreDigits = computed(() =>
   (rows.value ?? []).some((r) => !Number.isInteger(r.score)) ? 2 : 0,
 );
 
-function displayName(name?: string) {
+function displayName(name?: string | null) {
   return !name?.trim() || name.includes("@") ? "Anonimni" : name;
 }
 
@@ -88,6 +153,10 @@ usePageSeo({
     </ClientOnly>
 
     <template v-if="rows?.length">
+      <p v-if="isLive && updatedAt" class="updated">
+        Ažurirano:
+        <time :datetime="updatedAt">{{ formatDateTime(updatedAt) }}</time>
+      </p>
       <UiTabs v-model="category" :tabs="tabs">
         <div class="table-wrap">
           <table class="table">
@@ -110,13 +179,19 @@ usePageSeo({
             </thead>
             <tbody>
               <tr v-for="(r, i) in visible" :key="i">
-                <th scope="row" class="num">{{ i + 1 }}.</th>
+                <th scope="row" class="num">{{ ranks[i] }}.</th>
                 <td class="name">
                   {{ displayName(r.name) }}
-                  <span v-if="r.time" class="time-inline">{{ r.time }}</span>
+                  <time v-if="r.time" :datetime="r.time" class="time-inline">{{
+                    formatDateTime(r.time)
+                  }}</time>
                 </td>
                 <td class="num score">{{ r.score.toFixed(scoreDigits) }}</td>
-                <td v-if="hasTime" class="time">{{ r.time }}</td>
+                <td v-if="hasTime" class="time">
+                  <time v-if="r.time" :datetime="r.time">{{
+                    formatDateTime(r.time)
+                  }}</time>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -130,8 +205,8 @@ usePageSeo({
         <p>Rezultati za ovaj zadatak još nisu objavljeni u arhivi.</p>
       </template>
       <template v-else>
-        <h2>Ljestvica uskoro</h2>
-        <p>Ljestvica uživo s Kontestisa uskoro stiže na ovu stranicu.</p>
+        <h2>Još nema rezultata</h2>
+        <p>Ljestvica se osvježava svake minute s Kontestisa.</p>
       </template>
     </div>
   </AppPage>
@@ -174,6 +249,12 @@ usePageSeo({
     color: var(--color-red);
     font-weight: 600;
   }
+}
+
+.updated {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 .table-wrap {

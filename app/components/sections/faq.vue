@@ -45,8 +45,8 @@
       <UiAccordionItem value="kategorije" title="Koje kategorije postoje?">
         Postoje kategorije <strong>škola</strong> (osnovna i srednja),
         <strong>preddiplomski</strong>, <strong>diplomski</strong> i
-        <strong>open</strong>. Open kategorija obuhvaća sve koji trenutno nisu u
-        školi ili ne studiraju.
+        <strong>otvorena</strong>. Otvorena kategorija obuhvaća sve koji
+        trenutno nisu u školi ili ne studiraju.
       </UiAccordionItem>
 
       <UiAccordionItem value="odabir" title="Kako mogu odabrati kategoriju?">
@@ -124,8 +124,9 @@
       <UiAccordionItem value="nagrade" title="Tko može osvojiti nagradu?">
         Nagrade mogu osvojiti sudionici unutar kategorija
         <strong>škola</strong>, <strong>preddiplomski</strong> i
-        <strong>diplomski</strong>. Sudionici u <strong>open</strong> kategoriji
-        mogu sudjelovati, ali ne mogu osvojiti nagradu.
+        <strong>diplomski</strong>. Sudionici u
+        <strong>otvorenoj</strong> kategoriji mogu sudjelovati, ali ne mogu
+        osvojiti nagradu.
       </UiAccordionItem>
 
       <UiAccordionItem

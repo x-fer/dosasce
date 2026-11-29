@@ -143,6 +143,7 @@ async function onAuthAction(action: () => Promise<void>) {
               :lang="l.language"
               :hreflang="l.language"
               :aria-current="l.code === locale ? 'true' : undefined"
+              @click="setLocalePreference(l.code)"
             >
               {{ l.name }}
             </UiDropdownMenuItem>
@@ -215,6 +216,7 @@ async function onAuthAction(action: () => Promise<void>) {
               :hreflang="l.language"
               :aria-current="l.code === locale ? 'true' : undefined"
               class="row"
+              @click="setLocalePreference(l.code)"
             >
               {{ l.name }}
             </NuxtLink>

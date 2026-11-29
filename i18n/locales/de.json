@@ -1,1 +1,11 @@
-{}
+{
+  "category": {
+    "skola": "Schule",
+    "preddiplomski": "Bachelor",
+    "diplomski": "Master",
+    "otvorena": "Offen"
+  },
+  "rank": {
+    "all": "Gesamt"
+  }
+}

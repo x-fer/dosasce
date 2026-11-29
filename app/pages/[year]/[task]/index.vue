@@ -49,6 +49,19 @@ usePageSeo({ title: page.value.title, description: page.value.description });
       :base="`/problem-assets/${year}/${num}`"
       :tester="task?.tester !== false"
     />
+    <div v-if="task?.kontestisJoinCode" class="join">
+      <p>
+        Kod za pridruživanje na Kontestisu:
+        <code>{{ task.kontestisJoinCode }}</code>
+      </p>
+      <p>
+        Prije predaje se pridruži natjecanju na
+        <a href="https://kontestis.ac/contests" target="_blank" rel="noopener"
+          >kontestis.ac</a
+        >
+        (Contests → Join contest). Predaje bez pridruživanja se ne računaju.
+      </p>
+    </div>
     <div class="actions">
       <UiButton
         v-if="task?.kontestisContestId"
@@ -87,6 +100,27 @@ usePageSeo({ title: page.value.title, description: page.value.description });
   margin-bottom: var(--space-8);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+}
+
+.join {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-6) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-light-yellow);
+  font-size: var(--text-sm);
+
+  code {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    user-select: all;
+  }
+
+  a {
+    color: var(--color-red);
+    font-weight: 600;
+  }
 }
 
 .actions {

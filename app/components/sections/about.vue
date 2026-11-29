@@ -20,8 +20,9 @@ const awards = currentYear.awards
       <strong>učenik osnovne ili srednje škole</strong>,
       <strong>student preddiplomskog studija</strong> ili
       <strong>student diplomskog studija</strong> te se natjecati u svojoj
-      kategoriji. Dostupna je i <strong>open</strong> kategorija koja obuhvaća
-      sve ostale koji ne pripadaju prethodnim kategorijama, a žele sudjelovati.
+      kategoriji. Dostupna je i <strong>otvorena</strong> kategorija koja
+      obuhvaća sve ostale koji ne pripadaju prethodnim kategorijama, a žele
+      sudjelovati.
     </p>
 
     <p>

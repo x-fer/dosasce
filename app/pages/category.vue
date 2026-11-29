@@ -12,7 +12,8 @@ import {
   AlertDialogTrigger,
 } from "reka-ui";
 
-import { type Category, CATEGORY_LABELS, currentYear } from "~/config/years";
+import { type Category, categoryKey } from "~/config/categories";
+import { currentYear } from "~/config/years";
 
 usePageSeo({
   title: "Kategorija",
@@ -20,11 +21,14 @@ usePageSeo({
 });
 useSeoMeta({ robots: "noindex" });
 
+const { t } = useI18n();
+
 const descriptions: Record<Category, string> = {
   skola: "Učenici osnovnih i srednjih škola",
   preddiplomski: "Studenti preddiplomskog (prijediplomskog) studija",
   diplomski: "Studenti diplomskog ili integriranog studija",
-  open: "Svi ostali: zaposleni i svi koji trenutno nisu u školi ili ne studiraju",
+  otvorena:
+    "Svi ostali: zaposleni i svi koji trenutno nisu u školi ili ne studiraju",
 };
 
 const {
@@ -87,7 +91,7 @@ async function submit() {
       isCreated
         ? {
             title: "Kategorija spremljena",
-            description: CATEGORY_LABELS[selected.value],
+            description: t(categoryKey(selected.value)),
             status: "success",
           }
         : {
@@ -141,7 +145,7 @@ async function submit() {
           <Lock aria-hidden="true" />
           <div>
             <p class="locked-label">
-              {{ CATEGORY_LABELS[category] ?? category }}
+              {{ $t(categoryKey(category)) }}
             </p>
             <p>
               Kategorija je konačna za ovu godinu. Za promjenu se javi na
@@ -172,7 +176,7 @@ async function submit() {
                 required
               />
               <span>
-                <span class="option-label">{{ CATEGORY_LABELS[c] }}</span>
+                <span class="option-label">{{ $t(categoryKey(c)) }}</span>
                 <span class="option-description">{{ descriptions[c] }}</span>
               </span>
             </label>
@@ -194,7 +198,7 @@ async function submit() {
                 >
                 <AlertDialogDescription class="category-dialog-description">
                   Odabrana kategorija:
-                  <strong>{{ selected && CATEGORY_LABELS[selected] }}</strong>.
+                  <strong>{{ selected && $t(categoryKey(selected)) }}</strong>.
                   Ovo se ne može poništiti.
                 </AlertDialogDescription>
                 <div class="category-dialog-actions">
