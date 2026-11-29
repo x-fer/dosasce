@@ -14,6 +14,16 @@
 /200
   X-Robots-Tag: noindex
 
+# Leaderboard data (names) lives in payloads and JS chunks; keep it out of search.
+/:year/:task/leaderboard/_payload.json
+  X-Robots-Tag: noindex
+
+/:locale/:year/:task/leaderboard/_payload.json
+  X-Robots-Tag: noindex
+
+/_nuxt/*
+  X-Robots-Tag: noindex
+
 # Nuxt Image keeps the source extension, so set the real type of converted images.
 /_ipx/f_avif*
   Content-Type: image/avif

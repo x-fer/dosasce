@@ -62,7 +62,7 @@ const { data: archiveRows } = await useAsyncData(
       : null,
 );
 
-if (config.archived) useSeoMeta({ robots: "noindex" });
+useSeoMeta({ robots: "noindex" });
 
 const isLive = !config.archived;
 const liveRows = ref<Row[] | null>(null);

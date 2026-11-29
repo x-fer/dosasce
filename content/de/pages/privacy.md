@@ -28,7 +28,7 @@ Wir verwenden weder Cookies noch Analysewerkzeuge. Anmeldedaten speichern wir au
 
 Wir verwenden die Daten, um den Wettbewerb durchzuführen, Ranglisten zu veröffentlichen, ein Ergebnisarchiv zu führen und Preise zu vergeben.
 
-Rechtsgrundlage ist das berechtigte Interesse (Art. 6 Abs. 1 lit. f der Datenschutz-Grundverordnung). Unser berechtigtes Interesse besteht darin, den Wettbewerb durchzuführen, die Rangfolge öffentlich und nachprüfbar zu veröffentlichen, Preise zu vergeben und die Geschichte des Wettbewerbs zu dokumentieren. Bei der Interessenabwägung haben wir berücksichtigt, dass auch Minderjährige teilnehmen. Daher veröffentlichen wir nur Vor- und Nachname und das Ergebnis (ohne Schule, Alter oder E-Mail-Adresse), die Ranglisten früherer Jahre werden von Suchmaschinen nicht indexiert, und Sie können jederzeit Widerspruch einlegen.
+Rechtsgrundlage ist das berechtigte Interesse (Art. 6 Abs. 1 lit. f der Datenschutz-Grundverordnung). Unser berechtigtes Interesse besteht darin, den Wettbewerb durchzuführen, die Rangfolge öffentlich und nachprüfbar zu veröffentlichen, Preise zu vergeben und die Geschichte des Wettbewerbs zu dokumentieren. Bei der Interessenabwägung haben wir berücksichtigt, dass auch Minderjährige teilnehmen. Daher veröffentlichen wir nur Vor- und Nachname und das Ergebnis (ohne Schule, Alter oder E-Mail-Adresse), die Ranglisten (aktuelle und archivierte) werden von Suchmaschinen nicht indexiert, und Sie können jederzeit Widerspruch einlegen.
 
 Wir treffen keine ausschließlich auf automatisierter Verarbeitung beruhenden Entscheidungen, die rechtliche oder ähnlich erhebliche Wirkungen entfalten (Art. 22 der Datenschutz-Grundverordnung).
 
