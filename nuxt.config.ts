@@ -177,15 +177,6 @@ export default defineNuxtConfig({
         },
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
         { rel: "manifest", href: "/site.webmanifest" },
-        ...(process.env.NUXT_PUBLIC_SUPABASE_URL
-          ? [
-              {
-                rel: "preconnect" as const,
-                href: new URL(process.env.NUXT_PUBLIC_SUPABASE_URL).origin,
-                crossorigin: "" as const,
-              },
-            ]
-          : []),
       ],
     },
   },

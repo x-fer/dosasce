@@ -18,6 +18,7 @@ const { t } = useI18n();
         format="webp"
         loading="eager"
         fetchpriority="high"
+        :preload="{ fetchPriority: 'high' }"
         class="image"
       />
 
