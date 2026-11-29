@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { currentYear } from "~/config/years";
 
+const { t } = useI18n();
+
 const images = [
   "/images/mistletoe.png",
   "/images/snowman.png",
@@ -10,11 +12,11 @@ const images = [
 </script>
 
 <template>
-  <section id="timeline" class="timeline" aria-label="Vremenska crta">
+  <section id="timeline" class="timeline" :aria-label="t('timeline.label')">
     <SectionsTimelineCard
       v-for="(task, i) in currentYear.tasks"
       :key="task.num"
-      :name="`Zadatak ${task.num}`"
+      :name="t('task.placeholder', { num: task.num })"
       :image="images[i]"
       :left="i % 2 === 0"
     >
@@ -23,20 +25,20 @@ const images = [
         :href="taskPath(currentYear.year, task.num)"
         class="open"
       >
-        Otvori zadatak
+        {{ t("timeline.open") }}
       </UiAnchor>
       <template v-else>
-        <p>od {{ formatDate(task.opensAt) }}</p>
-        <p>do {{ formatDate(task.closesAt) }}</p>
+        <p>{{ t("timeline.from", { date: formatDate(task.opensAt) }) }}</p>
+        <p>{{ t("timeline.to", { date: formatDate(task.closesAt) }) }}</p>
       </template>
     </SectionsTimelineCard>
 
-    <SectionsTimelineCard name="Dodjela" awards>
+    <SectionsTimelineCard :name="t('timeline.awards')" awards>
       <template v-if="currentYear.awards">
         <p>{{ formatDate(currentYear.awards.date) }}</p>
         <p class="location">{{ currentYear.awards.location }}</p>
       </template>
-      <p v-else>uskoro</p>
+      <p v-else>{{ t("timeline.soon") }}</p>
     </SectionsTimelineCard>
   </section>
 </template>

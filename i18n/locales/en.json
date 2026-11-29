@@ -5,8 +5,254 @@
     "diplomski": "Master",
     "otvorena": "Open"
   },
+  "common": {
+    "loading": "Loading",
+    "retry": "Try again",
+    "tryAgain": "Please try again.",
+    "genericError": "Something went wrong",
+    "newTab": "(opens in a new tab)",
+    "close": "Close",
+    "notifications": "Notifications ({hotkey})",
+    "task": "Task",
+    "rank": "Leaderboard",
+    "anonymous": "Anonymous"
+  },
+  "seo": {
+    "description": "A Christmas optimisation competition.",
+    "home": "došašće++ is an online Christmas optimisation competition inspired by Advent of Code."
+  },
+  "header": {
+    "tasks": "{year} tasks",
+    "firstTask": "First task on {date}",
+    "firstTaskOpens": "The first task opens on {date}",
+    "archive": "Archive",
+    "language": "Language:",
+    "switchLanguage": "Language: {current}. Switch to {next}",
+    "category": "Category",
+    "choose": "Choose",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "account": "My account",
+    "mainNav": "Main menu",
+    "nav": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "imageAlt": "Santa Claus",
+    "subtitle": "A Christmas optimisation competition",
+    "scroll": "Scroll to the timeline"
+  },
+  "timeline": {
+    "label": "Timeline",
+    "open": "Open task",
+    "from": "from {date}",
+    "to": "to {date}",
+    "awards": "Awards",
+    "soon": "coming soon"
+  },
+  "about": {
+    "intro": "{brand} is an online Christmas competition inspired by everyone's favourite, {aoc}. It runs over several rounds, and each round unlocks a new optimisation task. Every task {days} You can enter as a {school}, a {undergrad} or a {grad} and compete in your own category. There's also an {open} category for everyone else who'd like to join in.",
+    "days": "stays open until the competition ends.",
+    "school": "primary or secondary school pupil",
+    "undergrad": "bachelor's student",
+    "grad": "master's student",
+    "open": "open",
+    "details": "The competition officially starts on {start} and ends on {end}, but you can jump in at any time. You sign in with your {kontestis} account and submit your solutions on Kontestis. The award ceremony and get-together will take place {awards}, where the top participants will share how they tackled the tasks. There are plenty of prizes waiting, from biscuits and chocolate to T-shirts and other goodies. Prizes go to the winners of each category and the overall winners, and there are consolation prizes for all participants too. It's a great chance to show off your skills, meet other enthusiastic programmers and win something along the way. Join in and add to the festive coding spirit.",
+    "awardsOn": "at FER on {date}",
+    "awardsAtFer": "at FER"
+  },
+  "organizers": {
+    "title": "ORGANISERS",
+    "xfer": "X.FER is a student association at the Faculty of Electrical Engineering and Computing (FER), founded to run the Competitive Programming course. Participants learn how to apply algorithms to complex problems and how to optimise their code. Alongside the course, we organise programming competitions throughout the year where students can put what they've learned to the test, the biggest being the AlgoTrade hackathon. Our members are former competitors and olympiad participants, and the association currently has around 20 active and more than 50 honorary members. Our mission is to give participants a structured education in algorithms and prepare them for the kind of job interviews typical of this part of the IT industry. X.FER aims to bring together the best students and help them grow their knowledge and skills in this field. We want to build an open community where members share competitive and professional experience and learn from one another."
+  },
+  "sponsors": {
+    "title": "SPONSORS"
+  },
+  "contact": {
+    "title": "CONTACT",
+    "lead": "Got any questions? Feel free to get in touch!",
+    "email": "Email:"
+  },
+  "faq": {
+    "title": "FREQUENTLY ASKED QUESTIONS",
+    "kako": {
+      "q": "How does the competition work?",
+      "a": "A new task opens every week, and all tasks stay open until the competition ends. You submit your solutions on Kontestis."
+    },
+    "vrijeme": {
+      "q": "Which time zone are the times in?",
+      "a": "All times on the site are Zagreb/Vienna time (CET, UTC+1)."
+    },
+    "tko": {
+      "q": "Who can compete?",
+      "a": "Anyone, regardless of age or experience. It's an individual competition, so no teams."
+    },
+    "zagreb": {
+      "q": "I'm not from Zagreb. Can I still take part?",
+      "a": "Of course! The competition runs entirely online. The award ceremony is held in person in Zagreb, but if you win a prize and can't make it, we'll sort out how to get it to you afterwards."
+    },
+    "prijava": {
+      "q": "How do I sign up?",
+      "a": "You can sign in with a Kontestis account (via Google or AAI{'@'}EduHr) at any point while the competition is running. Solutions are submitted on Kontestis using the “Submit on Kontestis” button on each task page."
+    },
+    "pocetak": {
+      "q": "How do I get started?",
+      "a": "Submit any valid solution first, then improve it step by step. Study the structure of the input, try out different ideas and compare them. The biggest jumps usually come from a fresh idea, not from letting your program run longer."
+    },
+    "kategorije": {
+      "q": "What categories are there?",
+      "a": "There are four categories: {school} (primary and secondary), {undergrad}, {grad} and {open}. The open category is for everyone who isn't currently in school or studying.",
+      "school": "school",
+      "undergrad": "bachelor",
+      "grad": "master",
+      "open": "open"
+    },
+    "odabir": {
+      "q": "How do I choose my category?",
+      "a": "Once you've signed in, pick your category on the {link} page. You choose it once a year, and it can't be changed afterwards. Participants without a category don't appear on the leaderboards.",
+      "link": "Category"
+    },
+    "provjera": {
+      "q": "How do you make sure people compete in the right category?",
+      "a": "We don't have a system for verifying identity or student status. At the award ceremony, we'll ask for proof that you belong to the category you competed in. If you compete in a category you don't belong to, you won't be able to claim your prize."
+    },
+    "zadaci": {
+      "q": "What kind of tasks can I expect?",
+      "a": "All tasks are NP-hard optimisation problems dressed up for Christmas. Everyone gets the same input and submits their solution as text. Every valid solution is accepted, and better solutions score more points. There are far too many possible solutions to try them all, and nobody knows the best one, not even us. The goal is to design an algorithm that finds the best solution it can. You can browse tasks from previous years in our {link}.",
+      "link": "archive"
+    },
+    "ml": {
+      "q": "Do I need to know machine learning?",
+      "a": "No. You'll be writing clever search algorithms, not training models. Basic programming and a bit of curiosity are all you need to get started."
+    },
+    "jezici": {
+      "q": "Which programming languages or tools can I use?",
+      "a": "Any programming language or alternative approach you like, depending on the task. Only the output of your solution is checked, so use whatever tool gets you to a valid result."
+    },
+    "ai": {
+      "q": "Can I use AI tools?",
+      "a": "Yes, you can use any AI tool."
+    },
+    "bodovanje": {
+      "q": "How are solutions scored?",
+      "a": "Every task has a published scoring formula and a checker you can run locally. A valid solution earns between 1 and 100,000 points. An invalid solution (wrong format or a broken rule) scores 0."
+    },
+    "najbolje": {
+      "q": "Does my last or my best submission count?",
+      "a": "Your best submission for each task counts, so a worse new attempt can never hurt you."
+    },
+    "izjednaceni": {
+      "q": "What if two participants have the same score?",
+      "a": "Whoever submitted that score first ranks higher."
+    },
+    "rang": {
+      "q": "What's shown on the leaderboard?",
+      "a": "Your full name and your score. We don't publish anything else."
+    },
+    "nagrade": {
+      "q": "Who can win a prize?",
+      "a": "Prizes are awarded to participants in the {school}, {undergrad} and {grad} categories. Participants in the {open} category are welcome to compete but aren't eligible for prizes.",
+      "school": "school",
+      "undergrad": "bachelor",
+      "grad": "master",
+      "open": "open"
+    },
+    "pomoc": {
+      "q": "I have an idea for a task / I'd like to help organise the competition",
+      "a": "We love enthusiasm! If you have a task idea, please check out the guidelines {link}. If you'd like to help organise the competition, drop us an email at {email}. You can also find the source code for došašće++ on GitHub: {github}.",
+      "link": "here"
+    }
+  },
+  "task": {
+    "eyebrow": "{year} · Task {num}",
+    "placeholder": "Task {num}",
+    "author": "Author: {name}",
+    "notFound": "Task not found",
+    "joinCode": "Kontestis join code:",
+    "joinText": "Before submitting, join the contest on {link} (Contests → Join contest). Submissions made without joining won't count.",
+    "submit": "Submit on Kontestis",
+    "input": "Input data",
+    "tester": "Checker"
+  },
+  "tasks": {
+    "y2026t1": "Task 1",
+    "y2026t2": "Task 2",
+    "y2026t3": "Task 3",
+    "y2025t1": "The Great Christmas Elf Photo",
+    "y2025t2": "Santa's Sleighs",
+    "y2025t3": "Santa's Present Delivery",
+    "y2024t1": "Priority Wish Lists",
+    "y2024t2": "Advent in Zagreb",
+    "y2023t1": "Sarma",
+    "y2023t2": "Christmas Letters",
+    "y2023t3": "Elves"
+  },
   "rank": {
-    "all": "Overall"
+    "all": "Overall",
+    "title": "Leaderboard",
+    "notFound": "Leaderboard not found",
+    "seoTitle": "Leaderboard · Task {num} ({year})",
+    "seoDescription": "Leaderboard for task {num}: {title}.",
+    "noCategory": "You haven't chosen a category, so you don't appear on the leaderboard.",
+    "chooseCategory": "Choose a category",
+    "updated": "Updated:",
+    "caption": "Leaderboard for task {num} ({year})",
+    "name": "Name",
+    "score": "Score",
+    "time": "Time",
+    "unavailableTitle": "Leaderboard unavailable",
+    "unavailableText": "Results for this task haven't been added to the archive yet.",
+    "emptyTitle": "No results yet",
+    "emptyText": "The leaderboard syncs with Kontestis every minute."
+  },
+  "archive": {
+    "title": "Archive",
+    "description": "Tasks and leaderboards from previous years of došašće++.",
+    "year": "{year}",
+    "empty": "The archive is still empty."
+  },
+  "categoryPage": {
+    "title": "Category",
+    "description": "Choose your competition category.",
+    "descriptions": {
+      "skola": "Primary and secondary school pupils",
+      "preddiplomski": "Bachelor's (undergraduate) students",
+      "diplomski": "Master's or integrated programme students",
+      "otvorena": "Everyone else: working people and anyone not currently in school or studying"
+    },
+    "signInFailed": "Sign-in failed",
+    "saved": "Category saved",
+    "alreadyChosen": "Category already chosen",
+    "alreadyChosenText": "Your category for this year has already been saved.",
+    "saveFailed": "Couldn't save",
+    "saveFailedText": "Something went wrong. Please try again.",
+    "signInTitle": "Sign in",
+    "signInText": "Sign in with Kontestis to choose your category.",
+    "signIn": "Sign in",
+    "loadFailed": "Couldn't load your category",
+    "loadFailedText": "Something went wrong. Please try again.",
+    "signedInUser": "Signed-in user",
+    "locked": "Your category is final for this year. To change it, email {email}.",
+    "warning": "You choose your category once for {year}, and {final}. At the award ceremony, we'll ask for proof that you belong to the category you chose.",
+    "warningFinal": "it can't be changed afterwards",
+    "legend": "Competition category",
+    "save": "Save category",
+    "confirmTitle": "Confirm category",
+    "confirmText": "Selected category: {category}. This can't be undone.",
+    "cancel": "Cancel",
+    "confirm": "Confirm"
+  },
+  "auth": {
+    "title": "Sign in",
+    "description": "Sign in with Kontestis.",
+    "cancelled": "Sign-in was cancelled.",
+    "rejected": "Kontestis rejected the sign-in. Please try again.",
+    "noSession": "No session found. Please try again.",
+    "generic": "Something went wrong. Please try again.",
+    "failed": "Sign-in failed",
+    "inProgress": "Signing in",
+    "inProgressText": "Signing you in…"
   },
   "error": {
     "notFoundTitle": "Page not found",

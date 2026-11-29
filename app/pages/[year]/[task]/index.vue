@@ -4,6 +4,7 @@ import { ExternalLink, Trophy } from "@lucide/vue";
 import { YEARS } from "~/config/years";
 
 const route = useRoute();
+const { t } = useI18n();
 const year = Number(route.params.year);
 const num = Number(route.params.task);
 const task = YEARS.find((y) => y.year === year)?.tasks.find(
@@ -13,19 +14,17 @@ const task = YEARS.find((y) => y.year === year)?.tasks.find(
 if (!task || !isPublished(year, num)) {
   throw createError({
     status: 404,
-    statusText: "Zadatak ne postoji",
+    statusText: t("task.notFound"),
     fatal: true,
   });
 }
 
-const { data: page } = await useAsyncData(`task-${year}-${num}`, () =>
-  queryCollection("tasks").path(taskPath(year, num)).first(),
-);
+const { data: page } = await useLocalizedContent("tasks", taskPath(year, num));
 
 if (!page.value) {
   throw createError({
     status: 404,
-    statusText: "Zadatak ne postoji",
+    statusText: t("task.notFound"),
     fatal: true,
   });
 }
@@ -36,10 +35,10 @@ usePageSeo({ title: page.value.title, description: page.value.description });
 <template>
   <AppPage v-if="page">
     <ContentCover v-if="page.cover" :src="page.cover" :alt="page.coverAlt" />
-    <p class="eyebrow">{{ year }}. · Zadatak {{ num }}</p>
+    <p class="eyebrow">{{ t("task.eyebrow", { year, num }) }}</p>
     <h1 class="title">{{ page.title }}</h1>
     <div v-if="task" class="meta">
-      <p v-if="task.author">Autor: {{ task.author }}</p>
+      <p v-if="task.author">{{ t("task.author", { name: task.author }) }}</p>
       <p>
         {{ formatDateTime(task.opensAt) }} – {{ formatDateTime(task.closesAt) }}
       </p>
@@ -51,16 +50,16 @@ usePageSeo({ title: page.value.title, description: page.value.description });
     />
     <div v-if="task?.kontestisJoinCode" class="join">
       <p>
-        Kod za pridruživanje na Kontestisu:
+        {{ t("task.joinCode") }}
         <code>{{ task.kontestisJoinCode }}</code>
       </p>
-      <p>
-        Prije predaje se pridruži natjecanju na
-        <a href="https://kontestis.ac/contests" target="_blank" rel="noopener"
-          >kontestis.ac</a
-        >
-        (Contests → Join contest). Predaje bez pridruživanja se ne računaju.
-      </p>
+      <i18n-t keypath="task.joinText" tag="p">
+        <template #link>
+          <a href="https://kontestis.ac/contests" target="_blank" rel="noopener"
+            >kontestis.ac</a
+          >
+        </template>
+      </i18n-t>
     </div>
     <div class="actions">
       <UiButton
@@ -71,10 +70,10 @@ usePageSeo({ title: page.value.title, description: page.value.description });
         rel="noopener"
         size="lg"
       >
-        Predaj na Kontestisu <ExternalLink aria-hidden="true" />
+        {{ t("task.submit") }} <ExternalLink aria-hidden="true" />
       </UiButton>
       <UiButton :to="rankPath(year, num)" variant="outline" size="lg">
-        <Trophy aria-hidden="true" /> Ljestvica
+        <Trophy aria-hidden="true" /> {{ t("common.rank") }}
       </UiButton>
     </div>
   </AppPage>

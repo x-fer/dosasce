@@ -11,6 +11,7 @@ const props = withDefaults(
   },
 );
 
+const { t } = useI18n();
 const isExternal = computed(() => /^https?:\/\//.test(props.href));
 </script>
 
@@ -27,9 +28,9 @@ const isExternal = computed(() => /^https?:\/\//.test(props.href));
       class="marker"
       aria-hidden="true"
     />
-    <span v-if="isExternal" class="visually-hidden"
-      >(otvara se u novoj kartici)</span
-    >
+    <span v-if="isExternal" class="visually-hidden">{{
+      t("common.newTab")
+    }}</span>
   </NuxtLinkLocale>
 </template>
 

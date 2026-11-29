@@ -1,14 +1,13 @@
 <script setup lang="ts">
 const props = defineProps<{ path: string }>();
 
-const { data: page } = await useAsyncData(`page-${props.path}`, () =>
-  queryCollection("pages").path(props.path).first(),
-);
+const { t } = useI18n();
+const { data: page } = await useLocalizedContent("pages", props.path);
 
 if (!page.value) {
   throw createError({
     status: 404,
-    statusText: "Stranica ne postoji",
+    statusText: t("error.notFoundTitle"),
     fatal: true,
   });
 }

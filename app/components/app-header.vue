@@ -33,9 +33,8 @@ const tasks = computed(() =>
 const firstOpening = computed(
   () => currentYear.tasks[0] && formatDate(currentYear.tasks[0].opensAt),
 );
-const accountName = computed(() => displayName.value ?? "Moj račun");
-
-const { locale, locales, defaultLocale } = useI18n();
+const { t, locale, locales, defaultLocale } = useI18n();
+const accountName = computed(() => displayName.value ?? t("header.account"));
 const switchLocalePath = useSwitchLocalePath();
 const error = useError();
 
@@ -113,8 +112,8 @@ async function onAuthAction(action: () => Promise<void>) {
     await action();
   } catch {
     toast.add({
-      title: "Došlo je do greške",
-      description: "Pokušaj ponovno.",
+      title: t("common.genericError"),
+      description: t("common.tryAgain"),
       status: "error",
     });
   }
@@ -133,10 +132,11 @@ async function onAuthAction(action: () => Promise<void>) {
       <div class="bar">
         <NuxtLinkLocale to="/" class="logo">došašće++</NuxtLinkLocale>
 
-        <nav class="desktop-nav" aria-label="Glavni izbornik">
+        <nav class="desktop-nav" :aria-label="t('header.mainNav')">
           <PopoverRoot v-if="tasks.length" v-model:open="isTasksOpen">
             <PopoverTrigger class="nav-link">
-              Zadaci {{ currentYear.year }}. <ChevronDown aria-hidden="true" />
+              {{ t("header.tasks", { year: currentYear.year }) }}
+              <ChevronDown aria-hidden="true" />
             </PopoverTrigger>
             <PopoverPortal>
               <PopoverContent
@@ -148,8 +148,12 @@ async function onAuthAction(action: () => Promise<void>) {
               </PopoverContent>
             </PopoverPortal>
           </PopoverRoot>
-          <span v-else class="nav-note"> Prvi zadatak {{ firstOpening }} </span>
-          <NuxtLinkLocale to="/archive" class="nav-link">Arhiva</NuxtLinkLocale>
+          <span v-else class="nav-note">
+            {{ t("header.firstTask", { date: firstOpening }) }}
+          </span>
+          <NuxtLinkLocale to="/archive" class="nav-link">{{
+            t("header.archive")
+          }}</NuxtLinkLocale>
         </nav>
 
         <div class="end">
@@ -157,7 +161,7 @@ async function onAuthAction(action: () => Promise<void>) {
             <template #trigger>
               <button type="button" class="language desktop-only">
                 <Languages aria-hidden="true" />
-                <span class="visually-hidden">Jezik:</span>
+                <span class="visually-hidden">{{ t("header.language") }}</span>
                 {{ locale.toUpperCase() }}
                 <ChevronDown aria-hidden="true" />
               </button>
@@ -188,11 +192,13 @@ async function onAuthAction(action: () => Promise<void>) {
                   </button>
                 </template>
                 <UiDropdownMenuItem to="/category">
-                  <Tag aria-hidden="true" /> Kategorija
-                  <span v-if="category === null" class="badge">Odaberi</span>
+                  <Tag aria-hidden="true" /> {{ t("header.category") }}
+                  <span v-if="category === null" class="badge">{{
+                    t("header.choose")
+                  }}</span>
                 </UiDropdownMenuItem>
                 <UiDropdownMenuItem @select="onAuthAction(signOut)">
-                  <LogOut aria-hidden="true" /> Odjava
+                  <LogOut aria-hidden="true" /> {{ t("header.signOut") }}
                 </UiDropdownMenuItem>
               </UiDropdownMenu>
               <button
@@ -201,7 +207,7 @@ async function onAuthAction(action: () => Promise<void>) {
                 class="login desktop-only"
                 @click="onAuthAction(() => signIn())"
               >
-                <LogIn aria-hidden="true" /> Prijava
+                <LogIn aria-hidden="true" /> {{ t("header.signIn") }}
               </button>
             </template>
           </ClientOnly>
@@ -210,7 +216,12 @@ async function onAuthAction(action: () => Promise<void>) {
             v-if="localeLinks.length > 1 && nextLocale"
             :to="nextLocale.to"
             :hreflang="nextLocale.language"
-            :aria-label="`Jezik: ${locale.toUpperCase()}. Promijeni u ${nextLocale.name}`"
+            :aria-label="
+              t('header.switchLanguage', {
+                current: locale.toUpperCase(),
+                next: nextLocale.name,
+              })
+            "
             class="language mobile-only"
             @click="setLocalePreference(nextLocale.code)"
           >
@@ -219,7 +230,7 @@ async function onAuthAction(action: () => Promise<void>) {
 
           <CollapsibleTrigger
             class="toggle"
-            :aria-label="isOpen ? 'Zatvori izbornik' : 'Otvori izbornik'"
+            :aria-label="isOpen ? t('header.closeMenu') : t('header.openMenu')"
           >
             <X v-if="isOpen" aria-hidden="true" />
             <Menu v-else aria-hidden="true" />
@@ -228,8 +239,10 @@ async function onAuthAction(action: () => Promise<void>) {
       </div>
 
       <CollapsibleContent class="sheet">
-        <nav class="sheet-nav" aria-label="Izbornik">
-          <p class="sheet-title">Zadaci {{ currentYear.year }}.</p>
+        <nav class="sheet-nav" :aria-label="t('header.nav')">
+          <p class="sheet-title">
+            {{ t("header.tasks", { year: currentYear.year }) }}
+          </p>
           <TaskList
             v-if="tasks.length"
             class="sheet-tasks"
@@ -237,11 +250,11 @@ async function onAuthAction(action: () => Promise<void>) {
             :tasks="tasks"
           />
           <p v-else class="sheet-note">
-            Prvi zadatak otvara se {{ firstOpening }}
+            {{ t("header.firstTaskOpens", { date: firstOpening }) }}
           </p>
 
           <NuxtLinkLocale to="/archive" class="row">
-            <Archive aria-hidden="true" /> Arhiva
+            <Archive aria-hidden="true" /> {{ t("header.archive") }}
           </NuxtLinkLocale>
 
           <ClientOnly>
@@ -249,15 +262,17 @@ async function onAuthAction(action: () => Promise<void>) {
               <template v-if="user">
                 <p class="sheet-title">{{ accountName }}</p>
                 <NuxtLinkLocale to="/category" class="row">
-                  <Tag aria-hidden="true" /> Kategorija
-                  <span v-if="category === null" class="badge">Odaberi</span>
+                  <Tag aria-hidden="true" /> {{ t("header.category") }}
+                  <span v-if="category === null" class="badge">{{
+                    t("header.choose")
+                  }}</span>
                 </NuxtLinkLocale>
                 <button
                   type="button"
                   class="row"
                   @click="onAuthAction(signOut)"
                 >
-                  <LogOut aria-hidden="true" /> Odjava
+                  <LogOut aria-hidden="true" /> {{ t("header.signOut") }}
                 </button>
               </template>
               <UiButton
@@ -266,7 +281,7 @@ async function onAuthAction(action: () => Promise<void>) {
                 class="sheet-login"
                 @click="onAuthAction(() => signIn())"
               >
-                <LogIn aria-hidden="true" /> Prijava
+                <LogIn aria-hidden="true" /> {{ t("header.signIn") }}
               </UiButton>
             </div>
           </ClientOnly>

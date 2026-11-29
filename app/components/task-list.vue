@@ -4,25 +4,32 @@ import { FileText, Trophy } from "@lucide/vue";
 import type { Task } from "~/config/years";
 
 defineProps<{ year: number; tasks: Task[]; dates?: boolean }>();
+
+const { t } = useI18n();
 </script>
 
 <template>
   <ul role="list" class="tasks">
-    <li v-for="t in tasks" :key="t.num" class="task">
+    <li v-for="task in tasks" :key="task.num" class="task">
       <span class="name"
-        >{{ t.num }}. {{ t.title }}
+        >{{ task.num }}. {{ taskTitle(year, task) }}
         <small v-if="dates" class="dates"
-          >{{ formatDate(t.opensAt) }} – {{ formatDate(t.closesAt) }}</small
+          >{{ formatDate(task.opensAt) }} –
+          {{ formatDate(task.closesAt) }}</small
         ></span
       >
-      <span v-if="isPublished(year, t.num)" class="links">
-        <NuxtLinkLocale :to="taskPath(year, t.num)"
-          ><FileText aria-hidden="true" /> Zadatak
-          <span class="visually-hidden">– {{ t.title }}</span></NuxtLinkLocale
+      <span v-if="isPublished(year, task.num)" class="links">
+        <NuxtLinkLocale :to="taskPath(year, task.num)"
+          ><FileText aria-hidden="true" /> {{ t("common.task") }}
+          <span class="visually-hidden"
+            >– {{ taskTitle(year, task) }}</span
+          ></NuxtLinkLocale
         >
-        <NuxtLinkLocale :to="rankPath(year, t.num)"
-          ><Trophy aria-hidden="true" /> Ljestvica
-          <span class="visually-hidden">– {{ t.title }}</span></NuxtLinkLocale
+        <NuxtLinkLocale :to="rankPath(year, task.num)"
+          ><Trophy aria-hidden="true" /> {{ t("common.rank") }}
+          <span class="visually-hidden"
+            >– {{ taskTitle(year, task) }}</span
+          ></NuxtLinkLocale
         >
       </span>
     </li>

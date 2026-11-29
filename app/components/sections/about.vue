@@ -1,43 +1,50 @@
 <script setup lang="ts">
 import { currentYear } from "~/config/years";
 
+const { t } = useI18n();
 const start = formatDate(currentYear.tasks[0]!.opensAt);
 const end = formatDate(currentYear.tasks.at(-1)!.closesAt);
 const awards = currentYear.awards
-  ? `${formatDate(currentYear.awards.date)} na FER-u`
-  : "na FER-u";
+  ? t("about.awardsOn", { date: formatDate(currentYear.awards.date) })
+  : t("about.awardsAtFer");
 </script>
 
 <template>
   <SectionsBlock id="about">
-    <p class="intro">
-      <b class="brand">došašće++</b>
-      je online božićno natjecanje inspirirano omiljenim natjecanjem
-      <UiAnchor href="https://adventofcode.com/">Advent of Code</UiAnchor>.
-      Natjecanje se sastoji od nekoliko kola u kojima se u svakom otvara novi
-      optimizacijski zadatak. Svaki zadatak
-      <strong>otvoren je 20 dana.</strong> Možeš se prijaviti kao
-      <strong>učenik osnovne ili srednje škole</strong>,
-      <strong>student preddiplomskog studija</strong> ili
-      <strong>student diplomskog studija</strong> te se natjecati u svojoj
-      kategoriji. Dostupna je i <strong>otvorena</strong> kategorija koja
-      obuhvaća sve ostale koji ne pripadaju prethodnim kategorijama, a žele
-      sudjelovati.
-    </p>
+    <i18n-t keypath="about.intro" tag="p" class="intro">
+      <template #brand><b class="brand">došašće++</b></template>
+      <template #aoc>
+        <UiAnchor href="https://adventofcode.com/">Advent of Code</UiAnchor>
+      </template>
+      <template #days>
+        <strong>{{ t("about.days") }}</strong>
+      </template>
+      <template #school>
+        <strong>{{ t("about.school") }}</strong>
+      </template>
+      <template #undergrad>
+        <strong>{{ t("about.undergrad") }}</strong>
+      </template>
+      <template #grad>
+        <strong>{{ t("about.grad") }}</strong>
+      </template>
+      <template #open>
+        <strong>{{ t("about.open") }}</strong>
+      </template>
+    </i18n-t>
 
-    <p>
-      Natjecanje službeno počinje <strong>{{ start }}</strong>, a završava
-      <strong>{{ end }}</strong>, no priključiti se možeš u bilo kojem trenutku.
-      Prijavljuješ se <strong>Kontestis</strong> računom, a rješenja predaješ na
-      Kontestisu. Svečana dodjela nagrada i druženje održat će se
-      <strong>{{ awards }}</strong>, gdje ćemo čuti kako su najbolji sudionici
-      pristupili zadacima. Očekuje te mnogo nagrada, od keksa i čokolada do
-      majica i drugih poklona. Nagrade se dodjeljuju pobjednicima svake
-      kategorije te ukupnim pobjednicima natjecanja, a tu su i utješne nagrade
-      za sve sudionike. Iskoristi priliku pokazati svoje vještine, upoznati
-      druge entuzijastične programere i osvojiti nešto usput. Pridruži se i
-      doprinesi blagdanskom programerskom duhu.
-    </p>
+    <i18n-t keypath="about.details" tag="p">
+      <template #start>
+        <strong>{{ start }}</strong>
+      </template>
+      <template #end>
+        <strong>{{ end }}</strong>
+      </template>
+      <template #kontestis><strong>Kontestis</strong></template>
+      <template #awards>
+        <strong>{{ awards }}</strong>
+      </template>
+    </i18n-t>
   </SectionsBlock>
 </template>
 

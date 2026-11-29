@@ -32,6 +32,7 @@ type LiveRow = {
 const LIVE_POLL_MS = 60_000;
 
 const route = useRoute();
+const { t } = useI18n();
 const year = Number(route.params.year);
 const num = Number(route.params.task);
 const config = YEARS.find((y) => y.year === year);
@@ -40,7 +41,7 @@ const task = config?.tasks.find((t) => t.num === num);
 if (!config || !task || !isPublished(year, num)) {
   throw createError({
     status: 404,
-    statusText: "Ljestvica ne postoji",
+    statusText: t("rank.notFound"),
     fatal: true,
   });
 }
@@ -99,7 +100,6 @@ if (isLive) {
 
 const { category: myCategory } = useAuth();
 
-const { t } = useI18n();
 const category = ref<RankFilter>("all");
 const tabs = computed(() => {
   const present = new Set((rows.value ?? []).map((r) => r.category));
@@ -129,52 +129,56 @@ const scoreDigits = computed(() =>
 );
 
 function displayName(name?: string | null) {
-  return !name?.trim() || name.includes("@") ? "Anonimni" : name;
+  return !name?.trim() || name.includes("@") ? t("common.anonymous") : name;
 }
 
 usePageSeo({
-  title: `Ljestvica · Zadatak ${num} (${year}.)`,
-  description: `Ljestvica za zadatak ${num}: ${task.title}.`,
+  title: t("rank.seoTitle", { num, year }),
+  description: t("rank.seoDescription", {
+    num,
+    title: taskTitle(year, task),
+  }),
 });
 </script>
 
 <template>
   <AppPage>
     <NuxtLinkLocale :to="taskPath(year, num)" class="back"
-      ><ArrowLeft aria-hidden="true" /> {{ task?.title }}</NuxtLinkLocale
+      ><ArrowLeft aria-hidden="true" />
+      {{ task && taskTitle(year, task) }}</NuxtLinkLocale
     >
-    <h1 class="title">Ljestvica</h1>
+    <h1 class="title">{{ t("rank.title") }}</h1>
 
     <ClientOnly>
       <p v-if="!config?.archived && myCategory === null" class="banner">
-        Kategorija nije odabrana pa se ne prikazuješ na ljestvici.
-        <NuxtLinkLocale to="/category">Odaberi kategoriju</NuxtLinkLocale>
+        {{ t("rank.noCategory") }}
+        <NuxtLinkLocale to="/category">{{
+          t("rank.chooseCategory")
+        }}</NuxtLinkLocale>
       </p>
     </ClientOnly>
 
     <template v-if="rows?.length">
       <p v-if="isLive && updatedAt" class="updated">
-        Ažurirano:
+        {{ t("rank.updated") }}
         <time :datetime="updatedAt">{{ formatDateTime(updatedAt) }}</time>
       </p>
       <UiTabs v-model="category" :tabs="tabs">
         <div class="table-wrap">
           <table class="table">
             <caption class="visually-hidden">
-              Ljestvica za zadatak
               {{
-                num
+                t("rank.caption", { num, year })
               }}
-              ({{
-                year
-              }}.)
             </caption>
             <thead>
               <tr>
                 <th scope="col" class="num">#</th>
-                <th scope="col">Ime i prezime</th>
-                <th scope="col" class="num">Bodovi</th>
-                <th v-if="hasTime" scope="col" class="time">Vrijeme</th>
+                <th scope="col">{{ t("rank.name") }}</th>
+                <th scope="col" class="num">{{ t("rank.score") }}</th>
+                <th v-if="hasTime" scope="col" class="time">
+                  {{ t("rank.time") }}
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -201,12 +205,12 @@ usePageSeo({
 
     <div v-else class="state">
       <template v-if="config?.archived">
-        <h2>Ljestvica nije dostupna</h2>
-        <p>Rezultati za ovaj zadatak još nisu objavljeni u arhivi.</p>
+        <h2>{{ t("rank.unavailableTitle") }}</h2>
+        <p>{{ t("rank.unavailableText") }}</p>
       </template>
       <template v-else>
-        <h2>Još nema rezultata</h2>
-        <p>Ljestvica se osvježava svake minute s Kontestisa.</p>
+        <h2>{{ t("rank.emptyTitle") }}</h2>
+        <p>{{ t("rank.emptyText") }}</p>
       </template>
     </div>
   </AppPage>

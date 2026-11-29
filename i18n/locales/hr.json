@@ -5,8 +5,254 @@
     "diplomski": "Diplomski studij",
     "otvorena": "Otvorena"
   },
+  "common": {
+    "loading": "Učitavanje",
+    "retry": "Pokušaj ponovno",
+    "tryAgain": "Pokušaj ponovno.",
+    "genericError": "Došlo je do greške",
+    "newTab": "(otvara se u novoj kartici)",
+    "close": "Zatvori",
+    "notifications": "Obavijesti ({hotkey})",
+    "task": "Zadatak",
+    "rank": "Ljestvica",
+    "anonymous": "Anonimni"
+  },
+  "seo": {
+    "description": "Božićno optimizacijsko natjecanje.",
+    "home": "došašće++ je online božićno optimizacijsko natjecanje inspirirano natjecanjem Advent of Code."
+  },
+  "header": {
+    "tasks": "Zadaci {year}.",
+    "firstTask": "Prvi zadatak {date}",
+    "firstTaskOpens": "Prvi zadatak otvara se {date}",
+    "archive": "Arhiva",
+    "language": "Jezik:",
+    "switchLanguage": "Jezik: {current}. Promijeni u {next}",
+    "category": "Kategorija",
+    "choose": "Odaberi",
+    "signIn": "Prijava",
+    "signOut": "Odjava",
+    "account": "Moj račun",
+    "mainNav": "Glavni izbornik",
+    "nav": "Izbornik",
+    "openMenu": "Otvori izbornik",
+    "closeMenu": "Zatvori izbornik"
+  },
+  "hero": {
+    "imageAlt": "Slika djeda božićnjaka",
+    "subtitle": "Božićno optimizacijsko natjecanje",
+    "scroll": "Pomakni se na vremensku crtu"
+  },
+  "timeline": {
+    "label": "Vremenska crta",
+    "open": "Otvori zadatak",
+    "from": "od {date}",
+    "to": "do {date}",
+    "awards": "Dodjela",
+    "soon": "uskoro"
+  },
+  "about": {
+    "intro": "{brand} je online božićno natjecanje inspirirano omiljenim natjecanjem {aoc}. Natjecanje se sastoji od nekoliko kola u kojima se u svakom otvara novi optimizacijski zadatak. Svaki zadatak {days} Možeš se prijaviti kao {school}, {undergrad} ili {grad} te se natjecati u svojoj kategoriji. Dostupna je i {open} kategorija koja obuhvaća sve ostale koji ne pripadaju prethodnim kategorijama, a žele sudjelovati.",
+    "days": "otvoren je do kraja natjecanja.",
+    "school": "učenik osnovne ili srednje škole",
+    "undergrad": "student preddiplomskog studija",
+    "grad": "student diplomskog studija",
+    "open": "otvorena",
+    "details": "Natjecanje službeno počinje {start}, a završava {end}, no priključiti se možeš u bilo kojem trenutku. Prijavljuješ se {kontestis} računom, a rješenja predaješ na Kontestisu. Svečana dodjela nagrada i druženje održat će se {awards}, gdje ćemo čuti kako su najbolji sudionici pristupili zadacima. Očekuje te mnogo nagrada, od keksa i čokolada do majica i drugih poklona. Nagrade se dodjeljuju pobjednicima svake kategorije te ukupnim pobjednicima natjecanja, a tu su i utješne nagrade za sve sudionike. Iskoristi priliku pokazati svoje vještine, upoznati druge entuzijastične programere i osvojiti nešto usput. Pridruži se i doprinesi blagdanskom programerskom duhu.",
+    "awardsOn": "{date} na FER-u",
+    "awardsAtFer": "na FER-u"
+  },
+  "organizers": {
+    "title": "ORGANIZATORI",
+    "xfer": "X.FER je studentska udruga na Fakultetu elektrotehnike i računarstva nastala s ciljem provođenja vještine Natjecateljsko programiranje. Polaznici vještine se upoznaju s primjenom algoritama u rješavanju složenih problema te uče optimizirati svoja programska rješenja. Osim vještine, kroz godinu organiziramo i programerska natjecanja na kojima studenti imaju priliku pokazati usvojena znanja, a najveće od njih je AlgoTrade hackathon. Članovi kluba su bivši natjecatelji i olimpijci, a udruga trenutno broji 20-ak aktivnih te preko 50 počasnih članova. Naša misija je omogućiti polaznicima vještine strukturirano obrazovanje iz algoritama te ih pripremiti za razgovore za posao karakteristične za ovaj dio IT sektora. Cilj X.FER-a je okupiti najbolje studente te im omogućiti proširivanje znanja i napredak u ovom području. Želimo stvoriti otvorenu zajednicu u kojoj će članovi izmjenjivati natjecateljska i poslovna iskustva te učiti jedni od drugih."
+  },
+  "sponsors": {
+    "title": "SPONZORI"
+  },
+  "contact": {
+    "title": "KONTAKT",
+    "lead": "Ako imate bilo kakva pitanja, slobodno nam se obratite!",
+    "email": "E-mail:"
+  },
+  "faq": {
+    "title": "ČESTO POSTAVLJANA PITANJA",
+    "kako": {
+      "q": "Kako natjecanje funkcionira?",
+      "a": "Svaki tjedan otvara se novi zadatak, a svi zadaci ostaju otvoreni do kraja natjecanja. Rješenja predajete na Kontestisu."
+    },
+    "vrijeme": {
+      "q": "U kojoj su vremenskoj zoni navedena vremena?",
+      "a": "Sva vremena na stranici navedena su po zagrebačkom, odnosno bečkom vremenu (CET, UTC+1)."
+    },
+    "tko": {
+      "q": "Tko se može natjecati?",
+      "a": "Svatko, bez obzira na dob i iskustvo. Natjecanje je pojedinačno, timovi nisu dozvoljeni."
+    },
+    "zagreb": {
+      "q": "Nisam iz Zagreba, mogu li svejedno sudjelovati?",
+      "a": "Naravno! Natjecanje se u potpunosti održava online. Dodjela je uživo u Zagrebu, ali ako osvojiš neku od nagrada, a ne možeš doći, oko preuzimanja ćemo se dogovoriti naknadno."
+    },
+    "prijava": {
+      "q": "Kako se prijaviti?",
+      "a": "Prijaviti se možete Kontestis računom (putem Googlea ili AAI{'@'}EduHr) u bilo kojem trenutku tijekom trajanja natjecanja. Rješenja predajete na Kontestisu, gumbom „Predaj na Kontestisu” na stranici zadatka."
+    },
+    "pocetak": {
+      "q": "Kako početi?",
+      "a": "Predajte bilo koje ispravno rješenje, a zatim ga postupno poboljšavajte. Proučite strukturu ulaza, isprobajte različite ideje i usporedite ih. Najveći skokovi obično dolaze iz nove ideje, a ne iz duljeg izvršavanja programa."
+    },
+    "kategorije": {
+      "q": "Koje kategorije postoje?",
+      "a": "Postoje kategorije {school} (osnovna i srednja), {undergrad}, {grad} i {open}. Otvorena kategorija obuhvaća sve koji trenutno nisu u školi ili ne studiraju.",
+      "school": "škola",
+      "undergrad": "preddiplomski",
+      "grad": "diplomski",
+      "open": "otvorena"
+    },
+    "odabir": {
+      "q": "Kako mogu odabrati kategoriju?",
+      "a": "Nakon prijave kategoriju odabireš na stranici {link}. Kategorija se bira jednom godišnje i nakon odabira se više ne može promijeniti. Sudionici bez odabrane kategorije ne prikazuju se na ljestvicama.",
+      "link": "Kategorija"
+    },
+    "provjera": {
+      "q": "Kako osiguravamo da se sudionici natječu u svojoj kategoriji?",
+      "a": "Nemamo sustav za provjeru identiteta ili statusa učenika i studenata. Tijekom dodjele nagrada očekujemo dokaz da sudionik pripada kategoriji u kojoj je sudjelovao. Ako se natječete u kategoriji koja vam ne pripada, nagradu nećete moći preuzeti."
+    },
+    "zadaci": {
+      "q": "Kakve zadatke mogu očekivati?",
+      "a": "Svi zadaci su NP-teški optimizacijski problemi u božićnom ruhu. Svi dobivaju isti ulaz i predaju rješenje kao tekst. Svako ispravno rješenje se prihvaća, a bolja rješenja donose više bodova. Mogućih rješenja ima previše da bi se sva isprobala. Najbolje rješenje ne zna nitko, pa ni mi. Cilj je osmisliti algoritam koji pronalazi što bolje rješenje. Zadatke iz prošlih godina možete pogledati u našoj {link}.",
+      "link": "arhivi"
+    },
+    "ml": {
+      "q": "Trebam li znati strojno učenje?",
+      "a": "Ne. Pišete pametne algoritme pretraživanja, ne trenirate modele. Za početak su dovoljne osnove programiranja i znatiželja."
+    },
+    "jezici": {
+      "q": "Koji se programski jezici ili tehnologije mogu koristiti na natjecanju?",
+      "a": "Možete koristiti bilo koji programski jezik ili alternativnu metodu rješavanja, ovisno o zadatku. Zadaci provjeravaju samo output rješenja pa možete koristiti bilo koji alat koji vas dovede do ispravnog rezultata."
+    },
+    "ai": {
+      "q": "Smijem li koristiti AI alate?",
+      "a": "Da, možete koristiti bilo koji AI alat."
+    },
+    "bodovanje": {
+      "q": "Kako se boduje rješenje?",
+      "a": "Svaki zadatak ima javno objavljenu formulu i checker koji možete pokrenuti lokalno. Ispravno rješenje donosi od 1 do 100 000 bodova. Neispravno rješenje (krivi format ili prekršeno pravilo) donosi 0 bodova."
+    },
+    "najbolje": {
+      "q": "Računa li se zadnje ili najbolje predano rješenje?",
+      "a": "Računa se najbolje rješenje za svaki zadatak, pa vam lošiji novi pokušaj nikad ne može naštetiti."
+    },
+    "izjednaceni": {
+      "q": "Što ako dvoje natjecatelja ima isti broj bodova?",
+      "a": "Bolje je plasiran onaj tko je taj rezultat predao ranije."
+    },
+    "rang": {
+      "q": "Što se prikazuje na ljestvici?",
+      "a": "Ime i prezime te broj bodova. Ništa drugo ne objavljujemo."
+    },
+    "nagrade": {
+      "q": "Tko može osvojiti nagradu?",
+      "a": "Nagrade mogu osvojiti sudionici unutar kategorija {school}, {undergrad} i {grad}. Sudionici u {open} kategoriji mogu sudjelovati, ali ne mogu osvojiti nagradu.",
+      "school": "škola",
+      "undergrad": "preddiplomski",
+      "grad": "diplomski",
+      "open": "otvorenoj"
+    },
+    "pomoc": {
+      "q": "Imam ideju za zadatak / Htio bih pomoći u organizaciji natjecanja",
+      "a": "Uvijek volimo entuzijazam. Ako imaš ideju za zadatak, molim te pogledaj upute {link}. Ako želiš pomoći u organizaciji natjecanja, slobodno nam se obrati na e-mail {email}. Izvorni kod za došašće++ također možeš pronaći na GitHubu: {github}.",
+      "link": "ovdje"
+    }
+  },
+  "task": {
+    "eyebrow": "{year}. · Zadatak {num}",
+    "placeholder": "Zadatak {num}",
+    "author": "Autor: {name}",
+    "notFound": "Zadatak ne postoji",
+    "joinCode": "Kod za pridruživanje na Kontestisu:",
+    "joinText": "Prije predaje se pridruži natjecanju na {link} (Contests → Join contest). Predaje bez pridruživanja se ne računaju.",
+    "submit": "Predaj na Kontestisu",
+    "input": "Ulazni podaci",
+    "tester": "Program za provjeru"
+  },
+  "tasks": {
+    "y2026t1": "Zadatak 1",
+    "y2026t2": "Zadatak 2",
+    "y2026t3": "Zadatak 3",
+    "y2025t1": "Velika Božićna Patuljasta Fotografija",
+    "y2025t2": "Djedove Saonice",
+    "y2025t3": "Dostava poklona Djeda Mraza",
+    "y2024t1": "Prioritetne Liste Želja",
+    "y2024t2": "Advent u Zagrebu",
+    "y2023t1": "Sarme",
+    "y2023t2": "Božićna pisma",
+    "y2023t3": "Vilenjaci"
+  },
   "rank": {
-    "all": "Ukupno"
+    "all": "Ukupno",
+    "title": "Ljestvica",
+    "notFound": "Ljestvica ne postoji",
+    "seoTitle": "Ljestvica · Zadatak {num} ({year}.)",
+    "seoDescription": "Ljestvica za zadatak {num}: {title}.",
+    "noCategory": "Kategorija nije odabrana pa se ne prikazuješ na ljestvici.",
+    "chooseCategory": "Odaberi kategoriju",
+    "updated": "Ažurirano:",
+    "caption": "Ljestvica za zadatak {num} ({year}.)",
+    "name": "Ime i prezime",
+    "score": "Bodovi",
+    "time": "Vrijeme",
+    "unavailableTitle": "Ljestvica nije dostupna",
+    "unavailableText": "Rezultati za ovaj zadatak još nisu objavljeni u arhivi.",
+    "emptyTitle": "Još nema rezultata",
+    "emptyText": "Ljestvica se osvježava svake minute s Kontestisa."
+  },
+  "archive": {
+    "title": "Arhiva",
+    "description": "Zadaci i ljestvice prethodnih godina došašća++.",
+    "year": "{year}.",
+    "empty": "Arhiva je još prazna."
+  },
+  "categoryPage": {
+    "title": "Kategorija",
+    "description": "Odabir natjecateljske kategorije.",
+    "descriptions": {
+      "skola": "Učenici osnovnih i srednjih škola",
+      "preddiplomski": "Studenti preddiplomskog (prijediplomskog) studija",
+      "diplomski": "Studenti diplomskog ili integriranog studija",
+      "otvorena": "Svi ostali: zaposleni i svi koji trenutno nisu u školi ili ne studiraju"
+    },
+    "signInFailed": "Prijava nije uspjela",
+    "saved": "Kategorija spremljena",
+    "alreadyChosen": "Kategorija je već odabrana",
+    "alreadyChosenText": "Za ovu godinu kategorija je već spremljena.",
+    "saveFailed": "Spremanje nije uspjelo",
+    "saveFailedText": "Došlo je do greške. Pokušaj ponovno.",
+    "signInTitle": "Prijavi se",
+    "signInText": "Za odabir kategorije prijavi se preko Kontestisa.",
+    "signIn": "Prijava",
+    "loadFailed": "Kategorija se nije učitala",
+    "loadFailedText": "Došlo je do greške. Pokušaj ponovno.",
+    "signedInUser": "Prijavljeni korisnik",
+    "locked": "Kategorija je konačna za ovu godinu. Za promjenu se javi na {email}.",
+    "warning": "Kategorija se bira jednom za {year}. godinu i {final}. Na dodjeli nagrada očekujemo dokaz da pripadaš odabranoj kategoriji.",
+    "warningFinal": "nakon odabira se ne može promijeniti",
+    "legend": "Natjecateljska kategorija",
+    "save": "Spremi kategoriju",
+    "confirmTitle": "Potvrdi kategoriju",
+    "confirmText": "Odabrana kategorija: {category}. Ovo se ne može poništiti.",
+    "cancel": "Odustani",
+    "confirm": "Potvrdi"
+  },
+  "auth": {
+    "title": "Prijava",
+    "description": "Prijava preko Kontestisa.",
+    "cancelled": "Prijava je otkazana.",
+    "rejected": "Kontestis je odbio prijavu. Pokušaj ponovno.",
+    "noSession": "Sesija nije pronađena. Pokušaj ponovno.",
+    "generic": "Nešto je pošlo po zlu. Pokušaj ponovno.",
+    "failed": "Prijava nije uspjela",
+    "inProgress": "Prijava u tijeku",
+    "inProgressText": "Prijava u tijeku…"
   },
   "error": {
     "notFoundTitle": "Stranica ne postoji",

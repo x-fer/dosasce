@@ -45,11 +45,14 @@ function iconFor(status?: string) {
       <ToastTitle class="ui-toast-title" />
       <ToastDescription v-if="t.description" class="ui-toast-description" />
     </div>
-    <ToastClose class="ui-toast-close" aria-label="Zatvori">
+    <ToastClose class="ui-toast-close" :aria-label="$t('common.close')">
       <X aria-hidden="true" />
     </ToastClose>
   </ToastRoot>
-  <ToastViewport class="ui-toast-viewport" label="Obavijesti ({hotkey})" />
+  <ToastViewport
+    class="ui-toast-viewport"
+    :label="$t('common.notifications', { hotkey: '{hotkey}' })"
+  />
 </template>
 
 <!-- Not scoped: Reka renders toasts inside its own viewport, so the scoped attribute never reaches them. -->

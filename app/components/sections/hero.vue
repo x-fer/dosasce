@@ -2,6 +2,8 @@
 import { ChevronDown } from "@lucide/vue";
 
 import { currentYear } from "~/config/years";
+
+const { t } = useI18n();
 </script>
 
 <template>
@@ -9,7 +11,7 @@ import { currentYear } from "~/config/years";
     <div class="content">
       <NuxtImg
         src="/images/santa-logo-full.png"
-        alt="Slika djeda božićnjaka"
+        :alt="t('hero.imageAlt')"
         width="350"
         height="280"
         densities="x1 x2"
@@ -26,15 +28,11 @@ import { currentYear } from "~/config/years";
           :description="currentYear.announcement.description"
         />
         <h1 class="name">došašće++</h1>
-        <p class="subtitle">Božićno optimizacijsko natjecanje</p>
+        <p class="subtitle">{{ t("hero.subtitle") }}</p>
       </div>
     </div>
 
-    <a
-      href="#timeline"
-      class="scroll"
-      aria-label="Pomakni se na vremensku crtu"
-    >
+    <a href="#timeline" class="scroll" :aria-label="t('hero.scroll')">
       <ChevronDown :size="48" :stroke-width="3" aria-hidden="true" />
     </a>
   </section>

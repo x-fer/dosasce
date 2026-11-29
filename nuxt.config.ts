@@ -10,7 +10,9 @@ const siteUrl = "https://dosasce.xfer.hr";
 const publishedTasks = YEARS.flatMap((y) =>
   y.tasks
     .filter((t) =>
-      existsSync(new URL(`./content/${y.year}/${t.num}.md`, import.meta.url)),
+      existsSync(
+        new URL(`./content/hr/${y.year}/${t.num}.md`, import.meta.url),
+      ),
     )
     .map((t) => `${y.year}/${t.num}`),
 );

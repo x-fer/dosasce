@@ -1,13 +1,10 @@
 <script setup lang="ts">
 definePageMeta({ i18n: false });
 
-usePageSeo({ title: "Prijava", description: "Prijava preko Kontestisa." });
-useSeoMeta({ robots: "noindex" });
-
-const { $supabase: supabase } = useNuxtApp();
+const { $supabase: supabase, $i18n } = useNuxtApp();
 const { refreshCategory } = useAuth();
 const route = useRoute();
-const { locales } = useI18n();
+const { locales, t: translate } = useI18n();
 const next = safeNext(route.query.next) ?? "/";
 const localePath = useLocalePath();
 const nextLocale = locales.value.find(
@@ -15,14 +12,25 @@ const nextLocale = locales.value.find(
 )?.code;
 const categoryPath = localePath("/category", nextLocale);
 const error = ref<string>();
+// This page has no locale prefix; speak the language of the page the user came from.
+const messagesLocale = ref($i18n.locale.value);
+const t = (key: string) => translate(key, {}, { locale: messagesLocale.value });
+
+usePageSeo({ title: t("auth.title"), description: t("auth.description") });
+useSeoMeta({ robots: "noindex" });
 
 onMounted(async () => {
   try {
+    if (nextLocale) {
+      await $i18n.loadLocaleMessages(nextLocale);
+      messagesLocale.value = nextLocale;
+    }
+
     if (route.query.error) {
       error.value =
         route.query.error === "access_denied"
-          ? "Prijava je otkazana."
-          : "Kontestis je odbio prijavu. Pokušaj ponovno.";
+          ? t("auth.cancelled")
+          : t("auth.rejected");
 
       return;
     }
@@ -36,7 +44,7 @@ onMounted(async () => {
     if (sessionError) throw sessionError;
 
     if (!data.session) {
-      error.value = "Sesija nije pronađena. Pokušaj ponovno.";
+      error.value = t("auth.noSession");
 
       return;
     }
@@ -51,7 +59,7 @@ onMounted(async () => {
     );
   } catch (e) {
     console.error(e);
-    error.value = "Nešto je pošlo po zlu. Pokušaj ponovno.";
+    error.value = t("auth.generic");
   }
 });
 </script>
@@ -59,18 +67,18 @@ onMounted(async () => {
 <template>
   <AppPage>
     <div v-if="error" class="state" role="alert">
-      <h2>Prijava nije uspjela</h2>
+      <h2>{{ t("auth.failed") }}</h2>
       <p>{{ error }}</p>
       <UiButton
         :to="{ path: '/category', query: { next } }"
         :locale="nextLocale"
         variant="outline"
-        >Pokušaj ponovno</UiButton
+        >{{ t("common.retry") }}</UiButton
       >
     </div>
     <div v-else class="state">
-      <UiSpinner label="Prijava u tijeku" class="spinner" />
-      <p>Prijava u tijeku…</p>
+      <UiSpinner :label="t('auth.inProgress')" class="spinner" />
+      <p>{{ t("auth.inProgressText") }}</p>
     </div>
   </AppPage>
 </template>

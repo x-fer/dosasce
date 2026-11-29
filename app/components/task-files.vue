@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Download, FileCode } from "@lucide/vue";
 
+const { t } = useI18n();
+
 withDefaults(defineProps<{ base: string; tester?: boolean }>(), {
   tester: true,
 });
@@ -9,7 +11,7 @@ withDefaults(defineProps<{ base: string; tester?: boolean }>(), {
 <template>
   <div class="files">
     <UiButton :to="`${base}/input.txt`" external download
-      ><Download aria-hidden="true" /> Ulazni podaci</UiButton
+      ><Download aria-hidden="true" /> {{ t("task.input") }}</UiButton
     >
     <UiButton
       v-if="tester"
@@ -17,7 +19,7 @@ withDefaults(defineProps<{ base: string; tester?: boolean }>(), {
       external
       download
       variant="primary"
-      ><FileCode aria-hidden="true" /> Program za provjeru</UiButton
+      ><FileCode aria-hidden="true" /> {{ t("task.tester") }}</UiButton
     >
   </div>
 </template>

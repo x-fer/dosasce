@@ -3,7 +3,7 @@ import { currentYear } from "~/config/years";
 </script>
 
 <template>
-  <SectionsBlock id="sponsors" title="SPONZORI">
+  <SectionsBlock id="sponsors" :title="$t('sponsors.title')">
     <div v-for="s in currentYear.sponsors" :key="s.name" class="entry">
       <h3>{{ s.name }}</h3>
       <p>{{ s.text }}</p>

@@ -1,3 +1,5 @@
+import type { Task } from "~/config/years";
+
 export function isPublished(year: number, num: number): boolean {
   return useRuntimeConfig().public.publishedTasks.includes(`${year}/${num}`);
 }
@@ -58,4 +60,12 @@ export function formatDate(iso: string): string {
 
 export function formatDateTime(iso: string): string {
   return `${formatDate(iso)} ${formatter(currentLanguage(), "time").format(new Date(iso))}`;
+}
+
+/** Task title in the current locale (`tasks.y<year>t<num>`), else the Croatian title from config. */
+export function taskTitle(year: number, task: Task): string {
+  const i18n = useNuxtApp().$i18n;
+  const key = `tasks.y${year}t${task.num}`;
+
+  return i18n.te(key) ? i18n.t(key) : task.title;
 }

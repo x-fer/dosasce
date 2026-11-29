@@ -15,21 +15,13 @@ import {
 import { type Category, categoryKey } from "~/config/categories";
 import { currentYear } from "~/config/years";
 
-usePageSeo({
-  title: "Kategorija",
-  description: "Odabir natjecateljske kategorije.",
-});
-useSeoMeta({ robots: "noindex" });
-
 const { t } = useI18n();
 
-const descriptions: Record<Category, string> = {
-  skola: "Učenici osnovnih i srednjih škola",
-  preddiplomski: "Studenti preddiplomskog (prijediplomskog) studija",
-  diplomski: "Studenti diplomskog ili integriranog studija",
-  otvorena:
-    "Svi ostali: zaposleni i svi koji trenutno nisu u školi ili ne studiraju",
-};
+usePageSeo({
+  title: t("categoryPage.title"),
+  description: t("categoryPage.description"),
+});
+useSeoMeta({ robots: "noindex" });
 
 const {
   isReady,
@@ -72,8 +64,8 @@ async function login() {
     await signIn(next.value ?? localePath("/"));
   } catch {
     toast.add({
-      title: "Prijava nije uspjela",
-      description: "Pokušaj ponovno.",
+      title: t("categoryPage.signInFailed"),
+      description: t("common.tryAgain"),
       status: "error",
     });
   }
@@ -90,13 +82,13 @@ async function submit() {
     toast.add(
       isCreated
         ? {
-            title: "Kategorija spremljena",
+            title: t("categoryPage.saved"),
             description: t(categoryKey(selected.value)),
             status: "success",
           }
         : {
-            title: "Kategorija je već odabrana",
-            description: "Za ovu godinu kategorija je već spremljena.",
+            title: t("categoryPage.alreadyChosen"),
+            description: t("categoryPage.alreadyChosenText"),
             status: "warning",
           },
     );
@@ -104,8 +96,8 @@ async function submit() {
     if (next.value) await navigateTo(next.value);
   } catch {
     toast.add({
-      title: "Spremanje nije uspjelo",
-      description: "Došlo je do greške. Pokušaj ponovno.",
+      title: t("categoryPage.saveFailed"),
+      description: t("categoryPage.saveFailedText"),
       status: "error",
     });
   } finally {
@@ -116,30 +108,32 @@ async function submit() {
 
 <template>
   <AppPage>
-    <h1 class="title">Kategorija</h1>
+    <h1 class="title">{{ t("categoryPage.title") }}</h1>
 
     <ClientOnly>
       <div
         v-if="!isReady || (user && category === undefined && !hasLoadError)"
         class="state"
       >
-        <UiSpinner label="Učitavanje" class="spinner" />
+        <UiSpinner :label="t('common.loading')" class="spinner" />
       </div>
 
       <div v-else-if="!user" class="state">
-        <h2>Prijavi se</h2>
-        <p>Za odabir kategorije prijavi se preko Kontestisa.</p>
-        <UiButton @click="login">Prijava</UiButton>
+        <h2>{{ t("categoryPage.signInTitle") }}</h2>
+        <p>{{ t("categoryPage.signInText") }}</p>
+        <UiButton @click="login">{{ t("categoryPage.signIn") }}</UiButton>
       </div>
 
       <div v-else-if="hasLoadError" class="state" role="alert">
-        <h2>Kategorija se nije učitala</h2>
-        <p>Došlo je do greške. Pokušaj ponovno.</p>
-        <UiButton variant="outline" @click="load">Pokušaj ponovno</UiButton>
+        <h2>{{ t("categoryPage.loadFailed") }}</h2>
+        <p>{{ t("categoryPage.loadFailedText") }}</p>
+        <UiButton variant="outline" @click="load">{{
+          t("common.retry")
+        }}</UiButton>
       </div>
 
       <div v-else class="content">
-        <p class="name">{{ displayName ?? "Prijavljeni korisnik" }}</p>
+        <p class="name">{{ displayName ?? t("categoryPage.signedInUser") }}</p>
 
         <div v-if="category" class="locked">
           <Lock aria-hidden="true" />
@@ -147,26 +141,31 @@ async function submit() {
             <p class="locked-label">
               {{ $t(categoryKey(category)) }}
             </p>
-            <p>
-              Kategorija je konačna za ovu godinu. Za promjenu se javi na
-              <UiAnchor href="mailto:dosasce@xfer.hr">dosasce@xfer.hr</UiAnchor
-              >.
-            </p>
+            <i18n-t keypath="categoryPage.locked" tag="p">
+              <template #email>
+                <UiAnchor href="mailto:dosasce@xfer.hr"
+                  >dosasce@xfer.hr</UiAnchor
+                >
+              </template>
+            </i18n-t>
           </div>
         </div>
 
         <form v-else @submit.prevent="isConfirming = !!selected">
           <div class="warning">
             <TriangleAlert aria-hidden="true" />
-            <p>
-              Kategorija se bira jednom za {{ currentYear.year }}. godinu i
-              <strong>nakon odabira se ne može promijeniti</strong>. Na dodjeli
-              nagrada očekujemo dokaz da pripadaš odabranoj kategoriji.
-            </p>
+            <i18n-t keypath="categoryPage.warning" tag="p">
+              <template #year>{{ currentYear.year }}</template>
+              <template #final>
+                <strong>{{ t("categoryPage.warningFinal") }}</strong>
+              </template>
+            </i18n-t>
           </div>
 
           <fieldset class="options" :disabled="isSaving">
-            <legend class="visually-hidden">Natjecateljska kategorija</legend>
+            <legend class="visually-hidden">
+              {{ t("categoryPage.legend") }}
+            </legend>
             <label v-for="c in currentYear.categories" :key="c" class="option">
               <input
                 v-model="selected"
@@ -177,7 +176,9 @@ async function submit() {
               />
               <span>
                 <span class="option-label">{{ $t(categoryKey(c)) }}</span>
-                <span class="option-description">{{ descriptions[c] }}</span>
+                <span class="option-description">{{
+                  t(`categoryPage.descriptions.${c}`)
+                }}</span>
               </span>
             </label>
           </fieldset>
@@ -185,30 +186,36 @@ async function submit() {
           <AlertDialogRoot v-model:open="isConfirming">
             <div class="actions">
               <AlertDialogTrigger as-child>
-                <UiButton :disabled="!selected" :loading="isSaving"
-                  >Spremi kategoriju</UiButton
-                >
+                <UiButton :disabled="!selected" :loading="isSaving">{{
+                  t("categoryPage.save")
+                }}</UiButton>
               </AlertDialogTrigger>
             </div>
             <AlertDialogPortal>
               <AlertDialogOverlay class="category-dialog-overlay" />
               <AlertDialogContent class="category-dialog">
-                <AlertDialogTitle class="category-dialog-title"
-                  >Potvrdi kategoriju</AlertDialogTitle
-                >
+                <AlertDialogTitle class="category-dialog-title">{{
+                  t("categoryPage.confirmTitle")
+                }}</AlertDialogTitle>
                 <AlertDialogDescription class="category-dialog-description">
-                  Odabrana kategorija:
-                  <strong>{{ selected && $t(categoryKey(selected)) }}</strong>.
-                  Ovo se ne može poništiti.
+                  <i18n-t keypath="categoryPage.confirmText">
+                    <template #category>
+                      <strong>{{
+                        selected && t(categoryKey(selected))
+                      }}</strong>
+                    </template>
+                  </i18n-t>
                 </AlertDialogDescription>
                 <div class="category-dialog-actions">
                   <AlertDialogCancel as-child>
-                    <UiButton variant="ghost">Odustani</UiButton>
+                    <UiButton variant="ghost">{{
+                      t("categoryPage.cancel")
+                    }}</UiButton>
                   </AlertDialogCancel>
                   <AlertDialogAction as-child>
-                    <UiButton variant="primary" @click="submit"
-                      >Potvrdi</UiButton
-                    >
+                    <UiButton variant="primary" @click="submit">{{
+                      t("categoryPage.confirm")
+                    }}</UiButton>
                   </AlertDialogAction>
                 </div>
               </AlertDialogContent>
@@ -219,7 +226,7 @@ async function submit() {
 
       <template #fallback>
         <div class="state">
-          <UiSpinner label="Učitavanje" class="spinner" />
+          <UiSpinner :label="t('common.loading')" class="spinner" />
         </div>
       </template>
     </ClientOnly>
