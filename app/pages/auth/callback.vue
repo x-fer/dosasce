@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ i18n: false });
 
-const { $supabase: supabase, $i18n } = useNuxtApp();
+const { $supabase, $i18n } = useNuxtApp();
 const { refreshCategory } = useAuth();
 const route = useRoute();
 const { locales, t: translate } = useI18n();
@@ -35,6 +35,7 @@ onMounted(async () => {
       return;
     }
 
+    const supabase = await $supabase;
     const { error: initError } = await supabase.auth.initialize();
 
     if (initError) throw initError;

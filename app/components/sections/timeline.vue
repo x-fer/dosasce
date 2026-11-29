@@ -12,7 +12,10 @@ const images = [
 </script>
 
 <template>
-  <section id="timeline" class="timeline" :aria-label="t('timeline.label')">
+  <section id="timeline" class="timeline" aria-labelledby="timeline-title">
+    <h2 id="timeline-title" class="visually-hidden">
+      {{ t("timeline.label") }}
+    </h2>
     <SectionsTimelineCard
       v-for="(task, i) in currentYear.tasks"
       :key="task.num"
