@@ -1,0 +1,267 @@
+{
+  "category": {
+    "skola": "Schule",
+    "preddiplomski": "Bachelor",
+    "diplomski": "Master",
+    "otvorena": "Offen"
+  },
+  "common": {
+    "loading": "Wird geladen",
+    "retry": "Erneut versuchen",
+    "tryAgain": "Bitte versuche es erneut.",
+    "genericError": "Etwas ist schiefgelaufen",
+    "newTab": "(öffnet in einem neuen Tab)",
+    "close": "Schließen",
+    "notifications": "Benachrichtigungen ({hotkey})",
+    "task": "Aufgabe",
+    "rank": "Rangliste",
+    "anonymous": "Anonym"
+  },
+  "seo": {
+    "description": "Ein weihnachtlicher Programmierwettbewerb.",
+    "homeTitle": "došašće++ {'|'} Weihnachtlicher Programmierwettbewerb",
+    "home": "Weihnachtlicher Programmierwettbewerb nach dem Vorbild von Advent of Code: jede Woche ein neues NP-schweres Optimierungsproblem. Für alle.",
+    "ogImageAlt": "došašće++, ein weihnachtlicher Programmierwettbewerb"
+  },
+  "header": {
+    "tasks": "Aufgaben {year}",
+    "firstTask": "Erste Aufgabe am {date}",
+    "firstTaskOpens": "Die erste Aufgabe startet am {date}",
+    "archive": "Archiv",
+    "language": "Sprache:",
+    "switchLanguage": "Sprache: {current}. Wechseln zu {next}",
+    "category": "Kategorie",
+    "choose": "Wählen",
+    "signIn": "Anmelden",
+    "signOut": "Abmelden",
+    "account": "Mein Konto",
+    "mainNav": "Hauptmenü",
+    "nav": "Menü",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen"
+  },
+  "hero": {
+    "imageAlt": "Der Weihnachtsmann",
+    "subtitle": "Ein weihnachtlicher Programmierwettbewerb",
+    "scroll": "Zur Zeitleiste scrollen"
+  },
+  "timeline": {
+    "label": "Zeitleiste",
+    "open": "Zur Aufgabe",
+    "from": "ab {date}",
+    "to": "bis {date}",
+    "awards": "Verleihung",
+    "soon": "demnächst"
+  },
+  "about": {
+    "title": "ÜBER DEN WETTBEWERB",
+    "intro": "{brand} ist ein weihnachtlicher Online-Wettbewerb, inspiriert vom beliebten {aoc}. Die Aufgaben sind NP-hard Optimierungsprobleme im Weihnachtsgewand: Die beste Lösung existiert theoretisch, ist in der Praxis aber unmöglich zu finden, sodass nicht einmal wir sie kennen. Jede gültige Lösung bringt Punkte, bessere Lösungen bringen mehr, also ist das Ziel, einen Algorithmus zu entwickeln, der dem Optimum möglichst nahe kommt. Jede Woche wird eine neue Aufgabe freigeschaltet, und alle Aufgaben bleiben bis zum Ende des Wettbewerbs offen.",
+    "schedule": "Der Wettbewerb startet am {start} und läuft bis zum {end}, einsteigen kannst du jederzeit. Jede Aufgabe wird am Tag ihrer Freischaltung um {openTime} Uhr geöffnet, und alle schließen am letzten Tag um {closeTime} Uhr.",
+    "categories": "Du trittst in einer von vier Kategorien an: {school} (Schüler:innen von Grund- und weiterführenden Schulen), {undergrad} (Bachelorstudierende), {grad} (Masterstudierende) und {open}, die alle anderen umfasst, die zu keiner der vorherigen Kategorien gehören, aber mitmachen möchten.",
+    "signin": "Du meldest dich auf der Plattform {kontestis} mit einem AAI{'@'}EduHr-Konto (für kroatische Bildungseinrichtungen) oder einem Google-Konto an und reichst dort deine Lösungen ein.",
+    "prizes": "Die Preise sind bescheiden und weihnachtlich, Kekse, Schokolade, T-Shirts und Ähnliches, und gehen an die Besten jeder Kategorie außer der offenen. Die feierliche Preisverleihung mit gemütlichem Beisammensein findet {awards} statt, wo wir hören, wie die Besten an die Aufgaben herangegangen sind, und danach zusammensitzen und diskutieren, denn schließlich sind wir alle Programmier- und Technikbegeisterte, und wie könnte man Weihnachten besser begrüßen als mit Keksen und einer Diskussion über Heuristiken? :D",
+    "school": "Schule",
+    "undergrad": "Bachelor",
+    "grad": "Master",
+    "open": "Offen",
+    "awardsOn": "am {date} an der FER",
+    "awardsAtFer": "an der FER"
+  },
+  "organizers": {
+    "title": "VERANSTALTER",
+    "xfer": "{name} ist ein Studierendenverein an der Fakultät für Elektrotechnik und Informatik (FER) in Zagreb, 2009 gegründet, um die Lehrveranstaltung Wettbewerbsprogrammierung durchzuführen. Heute beschäftigen wir uns mit Algorithmen, Cybersicherheit, Robotik und vielem mehr und organisieren das ganze Jahr über Workshops und Wettbewerbe wie NAP!, den AlgoTrade-Hackathon und natürlich došašće++. Unsere Mitglieder sind ehemalige Wettbewerbs- und Olympiadeteilnehmende, und unsere Mission ist es, Studierende zusammenzubringen, die sich für diese Bereiche interessieren, und eine offene Gemeinschaft aufzubauen, in der wir voneinander lernen. Mehr über uns erfährst du auf {site}."
+  },
+  "sponsors": {
+    "title": "SPONSOREN"
+  },
+  "contact": {
+    "title": "KONTAKT",
+    "lead": "Du hast Fragen? Melde dich gerne bei uns!",
+    "email": "E-Mail:"
+  },
+  "faq": {
+    "title": "HÄUFIG GESTELLTE FRAGEN",
+    "vrijeme": {
+      "q": "In welcher Zeitzone sind die Zeiten angegeben?",
+      "a": "Alle Zeiten auf der Seite sind in Zagreber Zeit angegeben (MEZ, UTC+1)."
+    },
+    "tko": {
+      "q": "Wer darf teilnehmen?",
+      "a": "Alle, unabhängig von Alter und Erfahrung. Der Wettbewerb ist ein Einzelwettbewerb, Teams sind nicht erlaubt."
+    },
+    "zagreb": {
+      "q": "Ich bin nicht aus Zagreb. Kann ich trotzdem mitmachen?",
+      "a": "Klar! Der Wettbewerb findet komplett online statt. Die Preisverleihung ist vor Ort in Zagreb, aber wenn du einen Preis gewinnst und nicht kommen kannst, finden wir nachträglich eine Lösung, wie er zu dir kommt."
+    },
+    "pocetak": {
+      "q": "Ich weiß nicht, wie ich mit einer Aufgabe anfangen soll. Habt ihr Tipps?",
+      "a": "Reiche zuerst irgendeine gültige Lösung ein und verbessere sie dann Schritt für Schritt. Schau dir die Struktur der Eingabe genau an, probier verschiedene Ideen aus und vergleiche sie. Die größten Sprünge kommen meist von einer neuen Idee, nicht davon, das Programm länger laufen zu lassen."
+    },
+    "odabir": {
+      "q": "Wie wähle ich meine Kategorie?",
+      "a": "Nach der Anmeldung wählst du deine Kategorie auf der Seite {link}. Die Kategorie wird einmal pro Jahr gewählt und kann danach nicht mehr geändert werden, außer in Ausnahmefällen, wenn du dich bei uns meldest. Wer keine Kategorie gewählt hat, erscheint nicht in den Ranglisten.",
+      "link": "Kategorie"
+    },
+    "provjera": {
+      "q": "Wie stellt ihr sicher, dass alle in der richtigen Kategorie antreten?",
+      "a": "Wir haben kein System, um Identität oder Schüler- bzw. Studierendenstatus zu prüfen. Bei der Preisverleihung bitten wir um einen Nachweis, dass du zur Kategorie gehörst, in der du angetreten bist. Wenn du in einer Kategorie antrittst, zu der du nicht gehörst, bist du nicht cool! Wenn du aus Versehen die falsche Kategorie gewählt hast, schreib uns an {email}, dann setzen wir sie für dich zurück."
+    },
+    "zadaci": {
+      "q": "Was für Aufgaben erwarten mich?",
+      "a": "Aufgaben aus den Vorjahren findest du in unserem {link}.",
+      "link": "Archiv"
+    },
+    "ml": {
+      "q": "Muss ich mich mit Machine Learning auskennen?",
+      "a": "Nein. Du schreibst clevere Suchalgorithmen, keine Modelle zum Trainieren. Für den Einstieg reichen Programmiergrundlagen und eine Portion Neugier."
+    },
+    "jezici": {
+      "q": "Welche Programmiersprachen oder Technologien darf ich verwenden?",
+      "a": "Du kannst jede Programmiersprache oder auch einen anderen Lösungsweg nutzen, je nach Aufgabe. Geprüft wird nur die Ausgabe deiner Lösung, also nimm einfach das Werkzeug, mit dem du zu einem gültigen Ergebnis kommst."
+    },
+    "ai": {
+      "q": "Darf ich KI-Tools verwenden?",
+      "a": "Ja, du darfst jedes beliebige KI-Tool verwenden."
+    },
+    "bodovanje": {
+      "q": "Wie wird eine Lösung bewertet?",
+      "a": "Jede Aufgabe hat eine öffentliche Bewertungsformel und einen Checker, den du lokal ausführen kannst. Eine gültige Lösung bringt zwischen 1 und 100.000 Punkte. Eine ungültige Lösung (falsches Format oder verletzte Regel) bringt 0 Punkte."
+    },
+    "najbolje": {
+      "q": "Zählt die letzte oder die beste Einreichung?",
+      "a": "Es zählt deine beste Einreichung pro Aufgabe – ein schlechterer neuer Versuch kann dir also nie schaden."
+    },
+    "izjednaceni": {
+      "q": "Was passiert bei Punktgleichheit?",
+      "a": "Wer die Punktzahl früher eingereicht hat, liegt vorne."
+    },
+    "rang": {
+      "q": "Was wird in der Rangliste angezeigt?",
+      "a": "Vor- und Nachname, die Punktzahl und der Zeitpunkt, zu dem du deine beste Lösung eingereicht hast. Sonst veröffentlichen wir nichts."
+    },
+    "nagrade": {
+      "q": "Wer kann einen Preis gewinnen?",
+      "a": "Preise gibt es für Teilnehmende in den Kategorien {school}, {undergrad} und {grad}. In der Kategorie {open} kannst du mitmachen, aber keinen Preis gewinnen.",
+      "school": "Schule",
+      "undergrad": "Bachelor",
+      "grad": "Master",
+      "open": "Offen"
+    },
+    "pomoc": {
+      "q": "Ich habe eine Idee für eine Aufgabe / Ich möchte bei der Organisation helfen",
+      "a": "Wir freuen uns immer über Begeisterung! Wenn du eine Idee für eine Aufgabe hast, schau dir bitte die Anleitung {link} an. Wenn du bei der Organisation helfen möchtest, schreib uns einfach an {email}. Den Quellcode von došašće++ findest du übrigens auch auf GitHub: {github}.",
+      "link": "hier"
+    }
+  },
+  "task": {
+    "eyebrow": "{year} · Aufgabe {num}",
+    "placeholder": "Aufgabe {num}",
+    "author": "Erstellt von {name}",
+    "notFound": "Aufgabe nicht gefunden",
+    "joinCode": "Beitrittscode für Kontestis:",
+    "joinText": "Tritt vor dem Einreichen dem Wettbewerb auf {link} bei (Contests → Join contest). Einreichungen ohne Beitritt werden nicht gewertet.",
+    "submit": "Auf Kontestis einreichen",
+    "input": "Eingabedaten",
+    "tester": "Checker"
+  },
+  "tasks": {
+    "y2026t1": "Aufgabe 1",
+    "y2026t2": "Aufgabe 2",
+    "y2026t3": "Aufgabe 3",
+    "y2025t1": "Das große Weihnachtswichtel-Foto",
+    "y2025t2": "Die Schlitten des Weihnachtsmanns",
+    "y2025t3": "Die Geschenkzustellung des Weihnachtsmanns",
+    "y2024t1": "Priorisierte Wunschlisten",
+    "y2024t2": "Advent in Zagreb",
+    "y2023t1": "Sarma",
+    "y2023t2": "Weihnachtsbriefe",
+    "y2023t3": "Wichtel"
+  },
+  "rank": {
+    "all": "Gesamt",
+    "title": "Rangliste",
+    "notFound": "Rangliste nicht gefunden",
+    "seoTitle": "Rangliste - Aufgabe {num} ({year})",
+    "seoDescription": "Rangliste für Aufgabe {num}: {title}.",
+    "noCategory": "Du hast noch keine Kategorie gewählt und erscheinst deshalb nicht in der Rangliste.",
+    "chooseCategory": "Kategorie wählen",
+    "updated": "Aktualisiert:",
+    "caption": "Rangliste für Aufgabe {num} ({year})",
+    "name": "Name",
+    "score": "Punkte",
+    "time": "Zeit",
+    "unavailableTitle": "Rangliste nicht verfügbar",
+    "unavailableText": "Die Ergebnisse für diese Aufgabe sind noch nicht im Archiv.",
+    "emptyTitle": "Noch keine Ergebnisse",
+    "emptyText": "Die Rangliste wird jede Minute mit Kontestis abgeglichen."
+  },
+  "archive": {
+    "title": "Archiv",
+    "description": "Aufgaben und Ranglisten der vergangenen Jahre von došašće++.",
+    "year": "{year}",
+    "empty": "Das Archiv ist noch leer."
+  },
+  "categoryPage": {
+    "title": "Kategorie",
+    "description": "Wähle deine Wettbewerbskategorie.",
+    "descriptions": {
+      "skola": "Schülerinnen und Schüler von Grund- und weiterführenden Schulen",
+      "preddiplomski": "Bachelorstudierende",
+      "diplomski": "Master- und Diplomstudierende",
+      "otvorena": "Alle anderen: Berufstätige und alle, die derzeit weder zur Schule gehen noch studieren"
+    },
+    "signInFailed": "Anmeldung fehlgeschlagen",
+    "saved": "Kategorie gespeichert",
+    "alreadyChosen": "Kategorie bereits gewählt",
+    "alreadyChosenText": "Deine Kategorie für dieses Jahr ist bereits gespeichert.",
+    "saveFailed": "Speichern fehlgeschlagen",
+    "saveFailedText": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "signInTitle": "Melde dich an",
+    "signInText": "Melde dich über Kontestis an, um deine Kategorie zu wählen.",
+    "signIn": "Anmelden",
+    "loadFailed": "Kategorie konnte nicht geladen werden",
+    "loadFailedText": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "signedInUser": "Angemeldetes Konto",
+    "locked": "Deine Kategorie für dieses Jahr steht fest. Für eine Änderung schreib an {email}.",
+    "warning": "Die Kategorie wird einmal für {year} gewählt und {final}. Bei der Preisverleihung bitten wir um einen Nachweis, dass du zur gewählten Kategorie gehörst.",
+    "warningFinal": "kann danach nicht mehr geändert werden",
+    "legend": "Wettbewerbskategorie",
+    "save": "Kategorie speichern",
+    "confirmTitle": "Kategorie bestätigen",
+    "confirmText": "Gewählte Kategorie: {category}. Das kann nicht rückgängig gemacht werden.",
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen",
+    "terms": "Ich habe die {terms} und die {privacy} gelesen und akzeptiere die Regeln. Ich bin mindestens 16 Jahre alt oder mein Elternteil bzw. sonstiger gesetzlicher Vertreter hat die Regeln gelesen und akzeptiert und die Datenschutzerklärung zur Kenntnis genommen.",
+    "termsLink": "Wettbewerbsregeln",
+    "privacyLink": "Datenschutzerklärung"
+  },
+  "auth": {
+    "title": "Anmelden",
+    "description": "Anmeldung über Kontestis.",
+    "cancelled": "Die Anmeldung wurde abgebrochen.",
+    "rejected": "Kontestis hat die Anmeldung abgelehnt. Bitte versuche es erneut.",
+    "noSession": "Keine Sitzung gefunden. Bitte versuche es erneut.",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "failed": "Anmeldung fehlgeschlagen",
+    "inProgress": "Anmeldung läuft",
+    "inProgressText": "Du wirst angemeldet…"
+  },
+  "error": {
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundHeading": "Die Wichtel haben diese Seite verlegt",
+    "notFoundText": "Sie haben die ganze Werkstatt durchsucht, aber sie ist nicht da. Vielleicht ist sie unter dem Baum gelandet.",
+    "title": "Fehler",
+    "heading": "Etwas ist schiefgelaufen",
+    "text": "Die Helfer des Weihnachtsmanns arbeiten schon an einer Lösung. Versuche es später noch einmal.",
+    "home": "← Zurück zur Startseite"
+  },
+  "footer": {
+    "terms": "Regeln",
+    "privacy": "Datenschutz",
+    "sitemap": "Sitemap"
+  },
+  "legal": {
+    "version": "Version {version}, gültig ab {date}.",
+    "period": "vom {start}, {startTime} Uhr, bis zum {end}, {endTime} Uhr (Zagreber Zeit)"
+  }
+}

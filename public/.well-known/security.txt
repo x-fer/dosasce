@@ -1,0 +1,4 @@
+Contact: mailto:dosasce@xfer.hr
+Expires: 2027-11-30T00:00:00.000Z
+Preferred-Languages: hr, en
+Canonical: https://dosasce.xfer.hr/.well-known/security.txt

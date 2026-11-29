@@ -1,6 +1,4 @@
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
-  - unrs-resolver
-  - workerd
+allowBuilds:
+  esbuild: false
+  workerd: true
 trustPolicy: no-downgrade

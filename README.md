@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# došašće++
 
-## Getting Started
+Static Nuxt 4 site. Login via Kontestis (Supabase custom OAuth), submissions on Kontestis. Plans: `docs/` on master.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+mise install          # Node + pnpm from mise.toml
+cp .env.example .env  # fill NUXT_PUBLIC_SUPABASE_URL / NUXT_PUBLIC_SUPABASE_KEY (publishable key)
+pnpm install
+pnpm dev              # http://localhost:3000
+pnpm typecheck
+pnpm lint             # eslint; pnpm lint:fix to autofix
+pnpm format           # prettier --check; pnpm format:fix to write
+pnpm generate         # static build → .output/public
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Env vars are baked in at `pnpm generate`, so set them in Workers Builds variables too.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Conventions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Enforced by `pnpm lint` unless noted. Formatting is Prettier only (defaults).
 
-## Learn More
+- `type`, never `interface`; no `enum`, no `as unknown as X`.
+- `as const` objects and exported lookup maps are `UPPER_SNAKE_CASE` (`CATEGORIES = [...] as const`).
+- Files kebab-case (`app-header.vue` is still `<AppHeader>`; `[year]` route names fine). Named exports only in `utils/`, `composables/`, `config/`, `types/`.
+- Booleans prefixed `is/has/can/should/show`. Lint only sees plain `boolean`, not `Ref<boolean>`/`ComputedRef<boolean>`: prefix those by hand (`isOpen = ref(false)`).
+- `import { type X }`; imports sorted, no duplicates or cycles. No `any`, no deprecated APIs; unused only with `_` prefix; exhaustive switches; promises awaited or `void`ed.
+- Not linted: ids from outside systems are branded (`KontestisId`, `SupabaseUserId` in `app/utils/brand.ts`); cast with `toKontestisId` / `toSupabaseUserId` only where the id enters the app.
 
-To learn more about Next.js, take a look at the following resources:
+## Try the auth flow
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Needs the Supabase setup from [`supabase/README.md`](./supabase/README.md) done first.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. `pnpm dev` → open menu → **Prijava**.
+2. Kontestis login + consent → back on `/auth/callback` → redirected to `/category` (first time).
+3. Pick a category → **Spremi kategoriju** → **Potvrdi**. Page now shows it locked.
+4. Reload: still logged in, menu shows your name, **Kategorija**, **Odjava**.
+5. Check in Supabase SQL editor:
+   ```sql
+   select provider, provider_id, identity_data from auth.identities order by created_at desc limit 5;
+   select * from public.profiles;
+   ```
+   `profiles.kontestis_id` must equal the identity's `provider_id`.
+6. Reset your test user: `delete from public.profiles where kontestis_id = '<id>';`
 
-## Deploy on Vercel
+Errors on the callback page show the Supabase message. `provider_email_needs_verification` → "Confirm email" is still ON.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Rank lists
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Public data is only name + surname + score. Names that are empty or look like an email show as `Anonimni`.
