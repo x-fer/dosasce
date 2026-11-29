@@ -18,7 +18,7 @@
     "anonymous": "Anonimni"
   },
   "seo": {
-    "description": "Božićno optimizacijsko natjecanje.",
+    "description": "Božićno natjecanje u programiranju.",
     "homeTitle": "došašće++ {'|'} Božićno natjecanje u programiranju",
     "home": "Božićno natjecanje u programiranju po uzoru na Advent of Code: svaki tjedan novi NP-hard optimizacijski zadatak. Za učenike, studente i sve ostale.",
     "ogImageAlt": "došašće++, božićno natjecanje u programiranju"
@@ -42,7 +42,7 @@
   },
   "hero": {
     "imageAlt": "Slika djeda božićnjaka",
-    "subtitle": "Božićno optimizacijsko natjecanje",
+    "subtitle": "Božićno natjecanje u programiranju",
     "scroll": "Pomakni se na vremensku crtu"
   },
   "timeline": {

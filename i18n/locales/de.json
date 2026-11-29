@@ -18,7 +18,7 @@
     "anonymous": "Anonym"
   },
   "seo": {
-    "description": "Ein weihnachtlicher Optimierungswettbewerb.",
+    "description": "Ein weihnachtlicher Programmierwettbewerb.",
     "homeTitle": "došašće++ {'|'} Weihnachtlicher Programmierwettbewerb",
     "home": "Weihnachtlicher Programmierwettbewerb nach dem Vorbild von Advent of Code: jede Woche ein neues NP-schweres Optimierungsproblem. Für alle.",
     "ogImageAlt": "došašće++, ein weihnachtlicher Programmierwettbewerb"
@@ -42,7 +42,7 @@
   },
   "hero": {
     "imageAlt": "Der Weihnachtsmann",
-    "subtitle": "Ein weihnachtlicher Optimierungswettbewerb",
+    "subtitle": "Ein weihnachtlicher Programmierwettbewerb",
     "scroll": "Zur Zeitleiste scrollen"
   },
   "timeline": {

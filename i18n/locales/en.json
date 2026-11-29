@@ -18,7 +18,7 @@
     "anonymous": "Anonymous"
   },
   "seo": {
-    "description": "A Christmas optimisation competition.",
+    "description": "A Christmas coding competition.",
     "homeTitle": "došašće++ {'|'} Christmas coding competition",
     "home": "Christmas coding competition inspired by Advent of Code: a new NP-hard optimisation problem every week. For pupils, students and everyone else.",
     "ogImageAlt": "došašće++, a Christmas coding competition"
@@ -42,7 +42,7 @@
   },
   "hero": {
     "imageAlt": "Santa Claus",
-    "subtitle": "A Christmas optimisation competition",
+    "subtitle": "A Christmas coding competition",
     "scroll": "Scroll to the timeline"
   },
   "timeline": {
