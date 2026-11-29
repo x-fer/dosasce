@@ -26,7 +26,7 @@ Ne koristimo kolačiće ni alate za analitiku. Podatke o prijavi pohranjujemo sa
 
 Podatke koristimo za provođenje natjecanja, objavu rang-lista, arhivu rezultata i dodjelu nagrada.
 
-Pravna osnova je legitimni interes (čl. 6. st. 1. t. (f) Opće uredbe o zaštiti podataka). Naš je legitimni interes provesti natjecanje, javno i provjerljivo objaviti poredak, dodijeliti nagrade te sačuvati povijesni zapis natjecanja. Pri odvagivanju smo uzeli u obzir da među natjecateljima ima i maloljetnika. Zato objavljujemo samo ime i prezime i rezultat (bez škole, dobi ili adrese e-pošte), arhive prethodnih godina nisu indeksirane u tražilicama, a prigovor možete uložiti u svakom trenutku.
+Pravna osnova je legitimni interes (čl. 6. st. 1. t. (f) Opće uredbe o zaštiti podataka). Naš je legitimni interes provesti natjecanje, javno i provjerljivo objaviti poredak, dodijeliti nagrade te sačuvati povijesni zapis natjecanja. Pri odvagivanju smo uzeli u obzir da među natjecateljima ima i maloljetnika. Zato objavljujemo samo ime i prezime i rezultat (bez škole, dobi ili adrese e-pošte), rang-liste prethodnih godina nisu indeksirane u tražilicama, a prigovor možete uložiti u svakom trenutku.
 
 Ne donosimo odluke isključivo automatiziranom obradom koje proizvode pravne ili slične značajne učinke (čl. 22. Opće uredbe o zaštiti podataka).
 

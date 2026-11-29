@@ -14,7 +14,7 @@
     "close": "Zatvori",
     "notifications": "Obavijesti ({hotkey})",
     "task": "Zadatak",
-    "rank": "Ljestvica",
+    "leaderboard": "Ljestvica",
     "anonymous": "Anonimni"
   },
   "seo": {
@@ -177,7 +177,7 @@
     "y2023t2": "Božićna pisma",
     "y2023t3": "Vilenjaci"
   },
-  "rank": {
+  "leaderboard": {
     "all": "Ukupno",
     "title": "Ljestvica",
     "notFound": "Ljestvica ne postoji",

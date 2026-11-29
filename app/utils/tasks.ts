@@ -8,8 +8,8 @@ export function taskPath(year: number, num: number) {
   return `/${year}/${num}`;
 }
 
-export function rankPath(year: number, num: number) {
-  return `/${year}/${num}/rank`;
+export function leaderboardPath(year: number, num: number) {
+  return `/${year}/${num}/leaderboard`;
 }
 
 const ZONE = "Europe/Zagreb";
