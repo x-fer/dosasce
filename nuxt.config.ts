@@ -216,6 +216,8 @@ export default defineNuxtConfig({
     routes: [...localized(["", ...pagePaths, "/404.html"]), "/auth/callback"],
   },
   nitro: {
+    // Static only, even when Workers Builds runs `nuxt build` (it would otherwise pick cloudflare-module).
+    preset: "static",
     prerender: { failOnError: true },
     ignore: ["**/.DS_Store"],
   },
