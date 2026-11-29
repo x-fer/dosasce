@@ -72,7 +72,9 @@ const sitemapPaths = localized([
   "/terms",
   "/privacy",
   ...taskRoutes.filter(
-    (p) => !YEARS.find((y) => y.year === Number(p.split("/")[1]))?.archived,
+    (p) =>
+      !p.endsWith("/rank") ||
+      !YEARS.find((y) => y.year === Number(p.split("/")[1]))?.archived,
   ),
 ]);
 

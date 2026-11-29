@@ -35,9 +35,6 @@ usePageSeo({
   image: page.value.cover,
   imageAlt: page.value.coverAlt,
 });
-if (YEARS.find((y) => y.year === year)?.archived) {
-  useSeoMeta({ robots: "noindex" });
-}
 </script>
 
 <template>
