@@ -25,6 +25,14 @@ export function safeNext(value: unknown): string | undefined {
 }
 
 let latestCategoryRequest = 0;
+// Each signInWithOAuth call overwrites the PKCE verifier, so repeat clicks before the redirect break the exchange.
+let isSigningIn = false;
+
+if (import.meta.client) {
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) isSigningIn = false;
+  });
+}
 
 export function useAuth() {
   const { $supabase: supabase } = useNuxtApp();
@@ -74,14 +82,22 @@ export function useAuth() {
   }
 
   async function signIn(next = location.pathname + location.search) {
-    const target = safeNext(next);
-    const redirectTo = `${location.origin}/auth/callback?next=${encodeURIComponent(target && !target.startsWith("/auth/") ? target : "/")}`;
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "custom:kontestis",
-      options: { redirectTo },
-    });
+    if (isSigningIn) return;
+    isSigningIn = true;
 
-    if (error) throw error;
+    try {
+      const target = safeNext(next);
+      const redirectTo = `${location.origin}/auth/callback?next=${encodeURIComponent(target && !target.startsWith("/auth/") ? target : "/")}`;
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "custom:kontestis",
+        options: { redirectTo },
+      });
+
+      if (error) throw error;
+    } catch (error) {
+      isSigningIn = false;
+      throw error;
+    }
   }
 
   async function signOut() {
