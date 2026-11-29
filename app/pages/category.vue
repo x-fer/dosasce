@@ -347,7 +347,7 @@ async function submit() {
 
 .option {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-3);
   padding: var(--space-4);
   border: 2px solid var(--color-border-strong);
@@ -375,7 +375,7 @@ async function submit() {
     flex-shrink: 0;
     width: 1em;
     height: 1em;
-    margin: calc((1lh - 1em) / 2) 0 0;
+    margin: 0;
     accent-color: var(--color-red);
   }
 }
@@ -397,7 +397,7 @@ async function submit() {
 
 .terms {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-3);
   margin-top: var(--space-4);
   font-size: var(--text-sm);
@@ -407,7 +407,7 @@ async function submit() {
     flex-shrink: 0;
     width: 1em;
     height: 1em;
-    margin: calc((1lh - 1em) / 2) 0 0;
+    margin: 0;
     accent-color: var(--color-red);
   }
 
