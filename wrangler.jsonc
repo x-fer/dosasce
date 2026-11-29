@@ -1,9 +1,15 @@
 {
   "name": "dosasce",
-  "compatibility_date": "2026-11-27",
+  "compatibility_date": "2026-11-28",
   "vars": {
     "NODE_VERSION": "26.13.1",
     "PNPM_VERSION": "12.23.0",
+  },
+  "previews": {
+    "vars": {
+      "NODE_VERSION": "26.13.1",
+      "PNPM_VERSION": "12.23.0",
+    },
   },
   "assets": {
     "directory": "./.output/public",
