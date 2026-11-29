@@ -70,7 +70,7 @@ const updatedAt = ref<string>();
 const rows = computed(() => (isLive ? liveRows.value : archiveRows.value));
 
 async function loadLive() {
-  const supabase = await useNuxtApp().$supabase;
+  const supabase = await useNuxtApp().$supabase();
   const { data, error } = await supabase
     .from("leaderboard")
     .select("name,category,score,updated_at")

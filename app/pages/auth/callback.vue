@@ -35,7 +35,7 @@ onMounted(async () => {
       return;
     }
 
-    const supabase = await $supabase;
+    const supabase = await $supabase();
     const { error: initError } = await supabase.auth.initialize();
 
     if (initError) throw initError;

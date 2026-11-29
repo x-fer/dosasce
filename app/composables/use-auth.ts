@@ -60,7 +60,7 @@ export function useAuth() {
 
   async function refreshCategory() {
     const request = ++latestCategoryRequest;
-    const supabase = await $supabase;
+    const supabase = await $supabase();
     const {
       data: { session: current },
     } = await supabase.auth.getSession();
@@ -90,7 +90,7 @@ export function useAuth() {
       const target = safeNext(next);
       const redirectTo = `${location.origin}/auth/callback?next=${encodeURIComponent(target && !target.startsWith("/auth/") ? target : "/")}`;
       const { error } = await (
-        await $supabase
+        await $supabase()
       ).auth.signInWithOAuth({
         provider: "custom:kontestis",
         options: { redirectTo },
@@ -104,14 +104,14 @@ export function useAuth() {
   }
 
   async function signOut() {
-    const { error } = await (await $supabase).auth.signOut();
+    const { error } = await (await $supabase()).auth.signOut();
 
     if (error) throw error;
   }
 
   /** Resolves to `false` if a category was already chosen for this year. */
   async function setCategory(value: Category) {
-    const { error } = await (await $supabase).from("profiles").insert({
+    const { error } = await (await $supabase()).from("profiles").insert({
       year: currentYear.year,
       category: value,
       terms_version: LEGAL_VERSION,
