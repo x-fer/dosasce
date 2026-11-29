@@ -74,11 +74,7 @@ const sitemapPaths = localized([
   "/how-to-create-a-problem",
   "/terms",
   "/privacy",
-  ...taskRoutes.filter(
-    (p) =>
-      !p.endsWith("/leaderboard") ||
-      !YEARS.find((y) => y.year === Number(p.split("/")[1]))?.archived,
-  ),
+  ...taskRoutes.filter((p) => !p.endsWith("/leaderboard")),
 ]);
 
 const git = (...args: string[]) =>
