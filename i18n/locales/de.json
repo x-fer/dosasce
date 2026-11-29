@@ -19,7 +19,9 @@
   },
   "seo": {
     "description": "Ein weihnachtlicher Optimierungswettbewerb.",
-    "home": "došašće++ ist ein weihnachtlicher Online-Optimierungswettbewerb, inspiriert von Advent of Code."
+    "homeTitle": "došašće++ {'|'} Weihnachtlicher Programmierwettbewerb",
+    "home": "Weihnachtlicher Programmierwettbewerb nach dem Vorbild von Advent of Code: jede Woche ein neues NP-schweres Optimierungsproblem. Für alle.",
+    "ogImageAlt": "došašće++, ein weihnachtlicher Programmierwettbewerb"
   },
   "header": {
     "tasks": "Aufgaben {year}",
@@ -179,7 +181,7 @@
     "all": "Gesamt",
     "title": "Rangliste",
     "notFound": "Rangliste nicht gefunden",
-    "seoTitle": "Rangliste · Aufgabe {num} ({year})",
+    "seoTitle": "Rangliste - Aufgabe {num} ({year})",
     "seoDescription": "Rangliste für Aufgabe {num}: {title}.",
     "noCategory": "Du hast noch keine Kategorie gewählt und erscheinst deshalb nicht in der Rangliste.",
     "chooseCategory": "Kategorie wählen",
@@ -228,7 +230,10 @@
     "confirmTitle": "Kategorie bestätigen",
     "confirmText": "Gewählte Kategorie: {category}. Das kann nicht rückgängig gemacht werden.",
     "cancel": "Abbrechen",
-    "confirm": "Bestätigen"
+    "confirm": "Bestätigen",
+    "terms": "Ich habe die {terms} und die {privacy} gelesen und akzeptiere die Regeln. Ich bin mindestens 16 Jahre alt oder mein Elternteil bzw. sonstiger gesetzlicher Vertreter hat die Regeln gelesen und akzeptiert und die Datenschutzerklärung zur Kenntnis genommen.",
+    "termsLink": "Wettbewerbsregeln",
+    "privacyLink": "Datenschutzerklärung"
   },
   "auth": {
     "title": "Anmelden",
@@ -249,5 +254,14 @@
     "heading": "Etwas ist schiefgelaufen",
     "text": "Die Helfer des Weihnachtsmanns arbeiten schon an einer Lösung. Versuche es später noch einmal.",
     "home": "← Zurück zur Startseite"
+  },
+  "footer": {
+    "terms": "Regeln",
+    "privacy": "Datenschutz",
+    "sitemap": "Sitemap"
+  },
+  "legal": {
+    "version": "Version {version}, gültig ab {date}.",
+    "period": "vom {start}, {startTime} Uhr, bis zum {end}, {endTime} Uhr (Zagreber Zeit)"
   }
 }

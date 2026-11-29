@@ -2,8 +2,36 @@
 import { currentYear } from "~/config/years";
 
 const { t } = useI18n();
+const siteUrl = useRuntimeConfig().public.siteUrl;
+const title = t("seo.homeTitle");
+const description = t("seo.home");
 
-useSeoMeta({ description: t("seo.home") });
+useSeoMeta({
+  title,
+  titleTemplate: null,
+  description,
+  ogTitle: title,
+  ogDescription: description,
+});
+useHead({
+  script: [
+    {
+      type: "application/ld+json",
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "došašće++",
+        alternateName: "dosasce++",
+        url: `${siteUrl}/`,
+        publisher: {
+          "@type": "Organization",
+          name: "X.FER",
+          url: "https://xfer.hr/",
+        },
+      }),
+    },
+  ],
+});
 </script>
 
 <template>

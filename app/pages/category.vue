@@ -37,6 +37,7 @@ const localePath = useLocalePath();
 const next = computed(() => safeNext(route.query.next));
 
 const selected = ref<Category>();
+const accepted = ref(false);
 const isConfirming = ref(false);
 const isSaving = ref(false);
 const hasLoadError = ref(false);
@@ -151,7 +152,7 @@ async function submit() {
           </div>
         </div>
 
-        <form v-else @submit.prevent="isConfirming = !!selected">
+        <form v-else @submit.prevent="isConfirming = !!selected && accepted">
           <div class="warning">
             <TriangleAlert aria-hidden="true" />
             <i18n-t keypath="categoryPage.warning" tag="p">
@@ -183,12 +184,35 @@ async function submit() {
             </label>
           </fieldset>
 
+          <label class="terms">
+            <input
+              v-model="accepted"
+              type="checkbox"
+              required
+              :disabled="isSaving"
+            />
+            <i18n-t keypath="categoryPage.terms" tag="span">
+              <template #terms>
+                <NuxtLinkLocale to="/terms" target="_blank">{{
+                  t("categoryPage.termsLink")
+                }}</NuxtLinkLocale>
+              </template>
+              <template #privacy>
+                <NuxtLinkLocale to="/privacy" target="_blank">{{
+                  t("categoryPage.privacyLink")
+                }}</NuxtLinkLocale>
+              </template>
+            </i18n-t>
+          </label>
+
           <AlertDialogRoot v-model:open="isConfirming">
             <div class="actions">
               <AlertDialogTrigger as-child>
-                <UiButton :disabled="!selected" :loading="isSaving">{{
-                  t("categoryPage.save")
-                }}</UiButton>
+                <UiButton
+                  :disabled="!selected || !accepted"
+                  :loading="isSaving"
+                  >{{ t("categoryPage.save") }}</UiButton
+                >
               </AlertDialogTrigger>
             </div>
             <AlertDialogPortal>
@@ -365,6 +389,26 @@ async function submit() {
   display: block;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+}
+
+.terms {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  cursor: pointer;
+
+  input {
+    margin-top: 0.2em;
+    accent-color: var(--color-red);
+  }
+
+  a {
+    color: var(--color-red);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
 }
 
 .actions {

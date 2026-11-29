@@ -1,7 +1,16 @@
 <script setup lang="ts">
 import { ToastProvider } from "reka-ui";
 
-useHead({ titleTemplate: (t) => (t ? `${t} · došašće++` : "došašće++") });
+const { t, locale } = useI18n();
+const siteUrl = useRuntimeConfig().public.siteUrl;
+
+useHead({ titleTemplate: brandTitle });
+useSeoMeta({
+  ogSiteName: "došašće++",
+  ogType: "website",
+  ogImage: () => `${siteUrl}/og/${locale.value}.jpg`,
+  ogImageAlt: () => t("seo.ogImageAlt"),
+});
 </script>
 
 <template>

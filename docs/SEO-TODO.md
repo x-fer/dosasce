@@ -1,8 +1,10 @@
 # SEO (later)
 
-- Home page uses `useSeoMeta` instead of `usePageSeo`: no `og:title`, `og:url`, canonical. Switch to `usePageSeo`.
-- No `og:image` / `twitter:card` anywhere. Task pages: task cover as absolute URL; elsewhere a site default image. Add `twitter:card` (`summary_large_image`).
-- Sitemap has no `lastmod` (optional).
+- After deploy, verify the `_ipx` Content-Type overrides in `public/_headers` work. Expect `image/avif` (not `image/jpeg` or a comma-joined value):
+
+  ```sh
+  curl -sI "https://dosasce.xfer.hr/_ipx/f_avif&q_80&s_1024x300/problem-assets/2023/2/cover.jpg" | grep -i content-type
+  ```
 
 ## Task publishing (later)
 

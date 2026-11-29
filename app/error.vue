@@ -10,6 +10,7 @@ const { t } = useI18n();
 
 useSeoMeta({
   title: () => t(isNotFound.value ? "error.notFoundTitle" : "error.title"),
+  titleTemplate: brandTitle,
   robots: "noindex",
 });
 </script>

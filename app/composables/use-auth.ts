@@ -1,6 +1,7 @@
 import type { Session } from "@supabase/supabase-js";
 
 import { type Category, isCategory } from "~/config/categories";
+import { LEGAL_VERSION } from "~/config/legal";
 import { currentYear } from "~/config/years";
 
 const SAFE_NEXT_BASE = "https://x.invalid";
@@ -91,9 +92,11 @@ export function useAuth() {
 
   /** Resolves to `false` if a category was already chosen for this year. */
   async function setCategory(value: Category) {
-    const { error } = await supabase
-      .from("profiles")
-      .insert({ year: currentYear.year, category: value });
+    const { error } = await supabase.from("profiles").insert({
+      year: currentYear.year,
+      category: value,
+      terms_version: LEGAL_VERSION,
+    });
 
     if (error && error.code !== "23505") throw error;
 

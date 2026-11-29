@@ -19,7 +19,9 @@
   },
   "seo": {
     "description": "Božićno optimizacijsko natjecanje.",
-    "home": "došašće++ je online božićno optimizacijsko natjecanje inspirirano natjecanjem Advent of Code."
+    "homeTitle": "došašće++ {'|'} Božićno natjecanje u programiranju",
+    "home": "Božićno natjecanje u programiranju po uzoru na Advent of Code: svaki tjedan novi NP-hard optimizacijski zadatak. Za učenike, studente i sve ostale.",
+    "ogImageAlt": "došašće++, božićno natjecanje u programiranju"
   },
   "header": {
     "tasks": "Zadaci {year}.",
@@ -179,7 +181,7 @@
     "all": "Ukupno",
     "title": "Ljestvica",
     "notFound": "Ljestvica ne postoji",
-    "seoTitle": "Ljestvica · Zadatak {num} ({year}.)",
+    "seoTitle": "Ljestvica - Zadatak {num} ({year}.)",
     "seoDescription": "Ljestvica za zadatak {num}: {title}.",
     "noCategory": "Kategorija nije odabrana pa se ne prikazuješ na ljestvici.",
     "chooseCategory": "Odaberi kategoriju",
@@ -228,7 +230,10 @@
     "confirmTitle": "Potvrdi kategoriju",
     "confirmText": "Odabrana kategorija: {category}. Ovo se ne može poništiti.",
     "cancel": "Odustani",
-    "confirm": "Potvrdi"
+    "confirm": "Potvrdi",
+    "terms": "Pročitao/la sam {terms} i {privacy} te prihvaćam Pravila. Imam najmanje 16 godina ili je moj roditelj ili drugi zakonski zastupnik pročitao i prihvatio Pravila te se upoznao s Izjavom o privatnosti.",
+    "termsLink": "Pravila natjecanja",
+    "privacyLink": "Izjavu o privatnosti"
   },
   "auth": {
     "title": "Prijava",
@@ -249,5 +254,14 @@
     "heading": "Nešto je pošlo po zlu",
     "text": "Djedovi pomoćnici već rade na popravku. Pokušaj ponovno kasnije.",
     "home": "← Vrati se na početnu stranicu"
+  },
+  "footer": {
+    "terms": "Pravila",
+    "privacy": "Privatnost",
+    "sitemap": "Sitemapa"
+  },
+  "legal": {
+    "version": "Verzija {version}, na snazi od {date}",
+    "period": "od {start} u {startTime} do {end} u {endTime} (po zagrebačkom vremenu)"
   }
 }

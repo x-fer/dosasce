@@ -5,7 +5,7 @@
 | File                                                     | What                                                                                                  |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | [`00-base.sql`](./00-base.sql)                           | `private` schema, default privileges                                                                  |
-| [`10-profiles.sql`](./10-profiles.sql)                   | `profiles` table, category CHECK + migration                                                          |
+| [`10-profiles.sql`](./10-profiles.sql)                   | `profiles` table, category CHECK + migrations, terms acceptance columns                               |
 | [`11-profiles-identity.sql`](./11-profiles-identity.sql) | trigger forcing `user_id` / `kontestis_id` (Kontestis-only accounts)                                  |
 | [`12-profiles-access.sql`](./12-profiles-access.sql)     | RLS: insert (registration window) + own-row select, column grants                                     |
 | [`20-leaderboard.sql`](./20-leaderboard.sql)             | http + pg_cron refresh into the public read-only `leaderboard` table (see [`DESIGN.md`](./DESIGN.md)) |

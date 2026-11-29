@@ -2,7 +2,7 @@
 -- Safe to re-run (policies and grants are replaced). Depends on 10-profiles.sql.
 --
 -- Client contract (always name columns, never select=*: user_id/kontestis_id/created_at are not readable):
---   insert:     supabase.from('profiles').insert({ year, category })                    (no .select())
+--   insert:     supabase.from('profiles').insert({ year, category, terms_version })     (no .select())
 --   own check:  supabase.from('profiles').select('category').eq('year', y).maybeSingle()
 
 -- RLS -----------------------------------------------------------------------
@@ -33,11 +33,11 @@ CREATE POLICY profiles_insert_own ON public.profiles
 -- No UPDATE / DELETE policies: category is locked. Admins change it via SQL.
 
 -- Grants --------------------------------------------------------------------
--- Only year + category. Never user_id / kontestis_id: that would expose the
+-- Only year + category (+ terms_version on insert; terms_accepted_at is server-set). Never user_id / kontestis_id: that would expose the
 -- user <-> Kontestis mapping (filtering on them is refused too).
 
 REVOKE ALL ON public.profiles FROM PUBLIC, anon, authenticated;
-GRANT INSERT (year, category) ON public.profiles TO authenticated;
+GRANT INSERT (year, category, terms_version) ON public.profiles TO authenticated;
 GRANT SELECT (year, category) ON public.profiles TO authenticated;
 
 -- Replaced by the own-row select above: no SECURITY DEFINER function callable by clients.

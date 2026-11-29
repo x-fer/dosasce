@@ -1,7 +1,19 @@
-export function usePageSeo(meta: { title?: string; description?: string }) {
+/** Appends the brand unless the title already contains it. */
+export const brandTitle = (title?: string) =>
+  !title
+    ? "došašće++"
+    : title.includes("došašće++")
+      ? title
+      : `${title} | došašće++`;
+
+export function usePageSeo(meta: {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+}) {
   const siteUrl = useRuntimeConfig().public.siteUrl;
-  const url = siteUrl + useRoute().path;
-  const title = meta.title ? `${meta.title} · došašće++` : "došašće++";
+  const title = brandTitle(meta.title);
   const description =
     meta.description ?? useNuxtApp().$i18n.t("seo.description");
 
@@ -10,8 +22,9 @@ export function usePageSeo(meta: { title?: string; description?: string }) {
     description,
     ogTitle: title,
     ogDescription: description,
-    ogUrl: url,
-    ogType: "website",
-    ogSiteName: "došašće++",
+    ...(meta.image && {
+      ogImage: siteUrl + meta.image,
+      ogImageAlt: meta.imageAlt ?? meta.title,
+    }),
   });
 }

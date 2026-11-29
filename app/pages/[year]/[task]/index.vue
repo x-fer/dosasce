@@ -29,7 +29,15 @@ if (!page.value) {
   });
 }
 
-usePageSeo({ title: page.value.title, description: page.value.description });
+usePageSeo({
+  title: page.value.title,
+  description: page.value.description,
+  image: page.value.cover,
+  imageAlt: page.value.coverAlt,
+});
+if (YEARS.find((y) => y.year === year)?.archived) {
+  useSeoMeta({ robots: "noindex" });
+}
 </script>
 
 <template>

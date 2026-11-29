@@ -58,6 +58,16 @@ export function formatDate(iso: string): string {
   return `${Number(parts.day)}. ${Number(parts.month)}. ${parts.year}.`;
 }
 
+/** "29. studenoga 2026." / "29 November 2026" / "29. November 2026", in Zagreb time. */
+export function formatLongDate(iso: string): string {
+  return new Intl.DateTimeFormat(currentLanguage(), {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: ZONE,
+  }).format(new Date(iso));
+}
+
 export function formatTime(iso: string): string {
   return formatter(currentLanguage(), "time").format(new Date(iso));
 }

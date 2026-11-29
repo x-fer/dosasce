@@ -19,7 +19,9 @@
   },
   "seo": {
     "description": "A Christmas optimisation competition.",
-    "home": "došašće++ is an online Christmas optimisation competition inspired by Advent of Code."
+    "homeTitle": "došašće++ {'|'} Christmas coding competition",
+    "home": "Christmas coding competition inspired by Advent of Code: a new NP-hard optimisation problem every week. For pupils, students and everyone else.",
+    "ogImageAlt": "došašće++, a Christmas coding competition"
   },
   "header": {
     "tasks": "{year} tasks",
@@ -179,7 +181,7 @@
     "all": "Overall",
     "title": "Leaderboard",
     "notFound": "Leaderboard not found",
-    "seoTitle": "Leaderboard · Task {num} ({year})",
+    "seoTitle": "Leaderboard - Task {num} ({year})",
     "seoDescription": "Leaderboard for task {num}: {title}.",
     "noCategory": "You haven't chosen a category, so you don't appear on the leaderboard.",
     "chooseCategory": "Choose a category",
@@ -228,7 +230,10 @@
     "confirmTitle": "Confirm category",
     "confirmText": "Selected category: {category}. This can't be undone.",
     "cancel": "Cancel",
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+    "terms": "I have read the {terms} and the {privacy} and accept the Rules. I am at least 16, or my parent or other legal representative has read and accepted the Rules and read the Privacy Notice.",
+    "termsLink": "Competition Rules",
+    "privacyLink": "Privacy Notice"
   },
   "auth": {
     "title": "Sign in",
@@ -249,5 +254,14 @@
     "heading": "Something went wrong",
     "text": "Santa's helpers are already fixing it. Please try again later.",
     "home": "← Back to the home page"
+  },
+  "footer": {
+    "terms": "Rules",
+    "privacy": "Privacy",
+    "sitemap": "Sitemap"
+  },
+  "legal": {
+    "version": "Version {version}, effective {date}.",
+    "period": "from {start} at {startTime} until {end} at {endTime} (Zagreb time)"
   }
 }

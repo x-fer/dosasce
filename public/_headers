@@ -7,3 +7,19 @@
 
 /auth/*
   X-Robots-Tag: noindex
+
+/200.html
+  X-Robots-Tag: noindex
+
+/200
+  X-Robots-Tag: noindex
+
+# Nuxt Image keeps the source extension, so set the real type of converted images.
+/_ipx/f_avif*
+  Content-Type: image/avif
+
+/_ipx/f_webp*
+  Content-Type: image/webp
+
+/_ipx/f_jpeg*
+  Content-Type: image/jpeg
