@@ -1,4 +1,4 @@
-"""Bor od žaruljica - tester.
+"""Zapetljane božićne lampice - tester.
 
 Kontestis: stdin = sep, input, expected, output, sep -> prints custom:partial:<p> or wa.
 Local:     python3 tester.py input.txt answer.txt [-v] -> prints score (2 decimals) or INVALID + exit 1.
