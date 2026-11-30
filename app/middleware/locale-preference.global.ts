@@ -3,7 +3,8 @@
 export default defineNuxtRouteMiddleware((to) => {
   if (import.meta.server || to.path !== "/") return;
 
-  const { locales, defaultLocale } = useNuxtApp().$i18n;
+  const nuxtApp = useNuxtApp();
+  const { locales, defaultLocale } = nuxtApp.$i18n;
   const preferred = getLocalePreference();
 
   if (
@@ -11,6 +12,16 @@ export default defineNuxtRouteMiddleware((to) => {
     preferred !== defaultLocale &&
     locales.value.some((l) => l.code === preferred)
   ) {
-    return navigateTo(`/${preferred}`, { replace: true });
+    const target = `/${preferred}`;
+
+    // Redirecting mid-hydration renders /en over the prerendered Croatian HTML (hydration mismatch).
+    if (nuxtApp.isHydrating) {
+      nuxtApp.hooks.hookOnce("app:suspense:resolve", async () => {
+        await navigateTo(target, { replace: true });
+      });
+      return;
+    }
+
+    return navigateTo(target, { replace: true });
   }
 });
