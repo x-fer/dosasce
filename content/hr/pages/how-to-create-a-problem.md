@@ -11,7 +11,7 @@ Svaki zadatak mora poštovati osam pravila. Savjeti ispod njih su neobavezni. Na
 
 ## Kako izgleda zadatak
 
-Svi natjecatelji dobiju istu ulaznu datoteku i do kraja natjecanja šalju odgovor kao tekst. Javna formula pretvara odgovor u bodove, od 1 do 100 000. Gleda se samo odgovor, pa je dopušten bilo koji jezik i alat. Može i olovka i papir.
+Svi natjecatelji dobiju istu ulaznu datoteku i do kraja natjecanja šalju odgovor kao tekst. Javna formula pretvara odgovor u bodove, od 1 do 100000. Gleda se samo odgovor, pa je dopušten bilo koji jezik i alat. Može i olovka i papir.
 
 ## Osam pravila
 
@@ -44,7 +44,7 @@ Zbrajanje, množenje, najveći i najmanji broj. Decimalni brojevi su u redu ako 
 ::
 
 ::advent-rule{n="8" title="Uvijek ima mjesta za bolje"}
-Tvoj najbolji odgovor daleko je od 100 000 bodova, a svaki malo bolji odgovor donosi malo više bodova. Tako se rang-lista miče do zadnjeg dana.
+Tvoj najbolji odgovor daleko je od 100000 bodova, a svaki malo bolji odgovor donosi malo više bodova. Tako se rang-lista miče do zadnjeg dana.
 ::
 
 ## Savjeti
@@ -91,4 +91,4 @@ Postupak:
 4. Napiši tekst i daj ga svježim očima.
 5. Pošalji sve na [dosasce@xfer.hr](mailto:dosasce@xfer.hr).
 
-Jedva čekamo tvoju ideju. Vilenjaci već kuhaju čaj za čitanje. 🎄
+Jedva čekamo tvoju ideju. Vilenjaci su već skuhali čaj i čekaju tvoj mail. 🎄

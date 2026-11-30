@@ -11,7 +11,7 @@ Every problem must follow the eight rules. The tips below them are optional. Our
 
 ## What a problem looks like
 
-Everyone gets the same input file and sends back an answer as text until the competition ends. A public formula turns the answer into points, from 1 to 100,000. Only the answer is checked, so any language or tool is allowed. Pen and paper too.
+Everyone gets the same input file and sends back an answer as text until the competition ends. A public formula turns the answer into points, from 1 to 100000. Only the answer is checked, so any language or tool is allowed. Pen and paper too.
 
 ## Eight rules
 
@@ -44,7 +44,7 @@ Addition, multiplication, largest and smallest. Decimals are fine if the stateme
 ::
 
 ::advent-rule{n="8" title="Always room to improve"}
-Your best answer is far from 100,000 points, and every slightly better answer earns slightly more. That keeps the leaderboard moving until the last day.
+Your best answer is far from 100000 points, and every slightly better answer earns slightly more. That keeps the leaderboard moving until the last day.
 ::
 
 ## Tips
@@ -60,7 +60,7 @@ Your best answer is far from 100,000 points, and every slightly better answer ea
 What worked well:
 
 - [Priority Wish Lists (2024)](/en/2024/1). The most common letter at each position gives good points right away, and the worst-served list stayed a challenge until the end.
-- [The Great Christmas Elf Photo (2025)](/en/2025/1). Every arrangement is valid and swapping two elves is fast, and the unhappiest pair was hard to rescue.
+- [The Great Christmas Elf Photo (2025)](/en/2025/1). Every arrangement is valid and swapping two elves is fast, but the unhappiest pair was hard to rescue.
 
 What we would do differently today:
 

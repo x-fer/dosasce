@@ -11,7 +11,7 @@ Jede Aufgabe muss die acht Regeln einhalten. Die Tipps darunter sind freiwillig.
 
 ## So sieht eine Aufgabe aus
 
-Alle bekommen dieselbe Eingabedatei und schicken bis zum Ende des Wettbewerbs eine Antwort als Text. Eine öffentliche Formel macht aus der Antwort Punkte, von 1 bis 100.000. Geprüft wird nur die Antwort, also ist jede Sprache und jedes Werkzeug erlaubt. Auch Stift und Papier.
+Alle bekommen dieselbe Eingabedatei und schicken bis zum Ende des Wettbewerbs eine Antwort als Text. Eine öffentliche Formel macht aus der Antwort Punkte, von 1 bis 100000. Geprüft wird nur die Antwort, also ist jede Sprache und jedes Werkzeug erlaubt. Auch Stift und Papier.
 
 ## Acht Regeln
 
@@ -44,7 +44,7 @@ Addieren, Multiplizieren, größte und kleinste Zahl. Dezimalzahlen sind in Ordn
 ::
 
 ::advent-rule{n="8" title="Es geht immer besser"}
-Deine beste Antwort ist weit von 100.000 Punkten entfernt, und jede etwas bessere Antwort bringt etwas mehr Punkte. So bleibt die Rangliste bis zum letzten Tag in Bewegung.
+Deine beste Antwort ist weit von 100000 Punkten entfernt, und jede etwas bessere Antwort bringt etwas mehr Punkte. So bleibt die Rangliste bis zum letzten Tag in Bewegung.
 ::
 
 ## Tipps
@@ -60,7 +60,7 @@ Deine beste Antwort ist weit von 100.000 Punkten entfernt, und jede etwas besser
 Was gut funktioniert hat:
 
 - [Priorisierte Wunschlisten (2024)](/de/2024/1). Der häufigste Buchstabe an jeder Stelle bringt sofort gute Punkte, und die am schlechtesten bediente Liste blieb bis zum Ende eine Herausforderung.
-- [Das große Weihnachtswichtel-Foto (2025)](/de/2025/1). Jede Aufstellung ist gültig und ein Tausch ist schnell, und das unglücklichste Paar war schwer zu retten.
+- [Das große Weihnachtswichtel-Foto (2025)](/de/2025/1). Jede Aufstellung ist gültig und ein Tausch geht schnell, aber das unglücklichste Paar war schwer zu retten.
 
 Was wir heute anders machen würden:
 
@@ -91,4 +91,4 @@ Zubereitung:
 4. Schreib die Aufgabe und zeig sie frischen Augen.
 5. Schick alles an [dosasce@xfer.hr](mailto:dosasce@xfer.hr).
 
-Wir freuen uns auf deine Idee. Die Wichtel kochen schon Tee zum Lesen. 🎄
+Wir freuen uns auf deine Idee. Die Wichtel haben schon Tee gekocht und warten auf deine Mail. 🎄
