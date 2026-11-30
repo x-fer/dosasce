@@ -53,7 +53,7 @@ const ladder = (path) =>
       : path.startsWith("/sponsors/")
         ? { heights: [80, 160], ...LOGO }
         : COVER.test(path)
-          ? { widths: [640, 960, 1280, 1600], hasOg: true, ...PHOTO }
+          ? { widths: [640, 800, 960, 1080, 1280, 1600], hasOg: true, ...PHOTO }
           : { widths: [480, 960, 1440], ...DIAGRAM };
 
 const walk = (dir, filter = RASTER) =>

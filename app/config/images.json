@@ -59,14 +59,16 @@
     "height": 697,
     "widths": [
       640,
+      800,
       960,
+      1080,
       1280,
       1600
     ],
     "variant": "/problem-assets/2023/1/cover-{w}.{format}",
     "og": "/problem-assets/2023/1/cover-og.jpg",
     "hash": "9899f46ff697ca7849d560f84ea9fd1441129b41ba47de74f7bb246001bfa508",
-    "settings": "121afbafc948e646"
+    "settings": "ddbb9784942238c2"
   },
   "/problem-assets/2023/1/geogebra_sarme.png": {
     "width": 1676,
@@ -85,14 +87,16 @@
     "height": 677,
     "widths": [
       640,
+      800,
       960,
+      1080,
       1280,
       1440
     ],
     "variant": "/problem-assets/2023/2/cover-{w}.{format}",
     "og": "/problem-assets/2023/2/cover-og.jpg",
     "hash": "461be68636985a7eeef282e9fb8a262590fe2895dd8118ea39bb6ca4ea94cbed",
-    "settings": "121afbafc948e646"
+    "settings": "ddbb9784942238c2"
   },
   "/problem-assets/2023/3/cover.jpg": {
     "width": 768,
@@ -104,7 +108,7 @@
     "variant": "/problem-assets/2023/3/cover-{w}.{format}",
     "og": "/problem-assets/2023/3/cover-og.jpg",
     "hash": "b1c518fff8de22e37d409f235d5d144376f17a869c380fa74583f4d495e2d76b",
-    "settings": "121afbafc948e646"
+    "settings": "ddbb9784942238c2"
   },
   "/problem-assets/2023/3/vilenjac_graf.png": {
     "width": 904,
@@ -127,74 +131,83 @@
     "variant": "/problem-assets/2024/1/cover-{w}.{format}",
     "og": "/problem-assets/2024/1/cover-og.jpg",
     "hash": "b1c518fff8de22e37d409f235d5d144376f17a869c380fa74583f4d495e2d76b",
-    "settings": "121afbafc948e646"
+    "settings": "ddbb9784942238c2"
   },
   "/problem-assets/2024/2/cover.jpg": {
     "width": 1024,
     "height": 678,
     "widths": [
       640,
+      800,
       1024
     ],
     "variant": "/problem-assets/2024/2/cover-{w}.{format}",
     "og": "/problem-assets/2024/2/cover-og.jpg",
     "hash": "50cfdd08183fb1307adf198c0629cae3b604f6b900ffab55d07a1e597682578c",
-    "settings": "121afbafc948e646"
+    "settings": "ddbb9784942238c2"
   },
   "/problem-assets/2025/1/cover.jpg": {
     "width": 1600,
     "height": 678,
     "widths": [
       640,
+      800,
       960,
+      1080,
       1280,
       1600
     ],
     "variant": "/problem-assets/2025/1/cover-{w}.{format}",
     "og": "/problem-assets/2025/1/cover-og.jpg",
     "hash": "107fef08b156e395ddd7fc1058acce9dd77f1fa086f5cef5d787cc84df0f09de",
-    "settings": "121afbafc948e646"
+    "settings": "ddbb9784942238c2"
   },
   "/problem-assets/2025/2/cover.jpg": {
     "width": 1600,
     "height": 678,
     "widths": [
       640,
+      800,
       960,
+      1080,
       1280,
       1600
     ],
     "variant": "/problem-assets/2025/2/cover-{w}.{format}",
     "og": "/problem-assets/2025/2/cover-og.jpg",
     "hash": "968e3fc47dd46f12124c1896aac427b806fc48fc88411a31f516a184b05a17ba",
-    "settings": "121afbafc948e646"
+    "settings": "ddbb9784942238c2"
   },
   "/problem-assets/2025/3/cover.jpg": {
     "width": 1600,
     "height": 528,
     "widths": [
       640,
+      800,
       960,
+      1080,
       1280,
       1600
     ],
     "variant": "/problem-assets/2025/3/cover-{w}.{format}",
     "og": "/problem-assets/2025/3/cover-og.jpg",
     "hash": "4a19542cf9ebe0c081cf628ef925370f235462c910d371cdd2d8f69328742007",
-    "settings": "121afbafc948e646"
+    "settings": "ddbb9784942238c2"
   },
   "/problem-assets/2026/1/cover.jpg": {
     "width": 1600,
     "height": 678,
     "widths": [
       640,
+      800,
       960,
+      1080,
       1280,
       1600
     ],
     "variant": "/problem-assets/2026/1/cover-{w}.{format}",
     "og": "/problem-assets/2026/1/cover-og.jpg",
     "hash": "5a2e01346ac553072ca8d2a487422be0a5ab2c99fcafe26fe64673a7b4c00fe5",
-    "settings": "121afbafc948e646"
+    "settings": "ddbb9784942238c2"
   }
 }
