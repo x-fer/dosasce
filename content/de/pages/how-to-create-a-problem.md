@@ -3,7 +3,9 @@ title: "So erstellst du eine Aufgabe für došašće++"
 description: "Acht Regeln, ein paar Tipps und ein Rezept für deine eigene weihnachtliche Optimierungsaufgabe."
 ---
 
-Eine gute došašće++-Aufgabe ist leicht zu erklären, und die ersten Punkte sind schnell geholt. Die perfekte Lösung kennt niemand, auch der Autor nicht.
+Beim Weihnachtsmann geht jedes Jahr etwas schief. Mal sind die Schlitten überladen, mal sind die Lichterketten verheddert. Aus diesen Pannen werden die Aufgaben für došašće++, und wenn du noch eine kennst, hilf uns, eine Aufgabe daraus zu machen.
+
+Eine gute Aufgabe ist leicht zu erklären, und die ersten Punkte sind schnell geholt. Die perfekte Lösung kennt niemand, auch der Autor nicht.
 
 Jede Aufgabe muss die acht Regeln einhalten. Die Tipps darunter sind freiwillig. Unsere besten Aufgaben haben fast alle befolgt.
 
@@ -18,22 +20,22 @@ Weihnachtsmann, Wichtel, Advent in Zagreb, Lichterketten, Sarma, Fritule. Die Ge
 ::
 
 ::advent-rule{n="2" title="Niemand kennt die beste Antwort"}
-Es gibt zu viele mögliche Antworten, um alle auszuprobieren, und fertige Solver dürfen die perfekte nicht finden. Wenn du deine Aufgabe an einem Abend komplett löst, schaffen das auch alle anderen.
+Es gibt zu viele mögliche Antworten, um alle auszuprobieren, und fertige Solver dürfen nicht schnell ein Ergebnis erreichen, das sich nicht mehr verbessert. Wenn du deine Aufgabe an einem Abend komplett löst, schaffen das auch alle anderen.
 ::
 
 ::advent-rule{n="3" title="Jede saubere Antwort zählt"}
 Eine Antwort im richtigen Format bringt immer Punkte. Statt harter Grenzen gibt es Strafen, die die Punkte senken.
 ::
 
-::advent-rule{n="4" title="Ein genaues Format"}
-Ein- und Ausgabe sind bis zum letzten Leerzeichen beschrieben. Die Aufgabe sagt, wie viele Zeilen es gibt, was in jeder steht und in welchem Bereich die Zahlen liegen. Anfänger lesen und schreiben sie in ein paar Zeilen Code.
+::advent-rule{n="4" title="Ein einfaches, klares Format"}
+Eingabe und Antwort sind einfacher Text mit klar getrennten Werten. Die Aufgabe sagt, wie viele Zeilen und Spalten es gibt, was was ist und in welchem Bereich die Zahlen liegen, ohne unnötige Sonderregeln. Anfänger lesen und schreiben sie in ein paar Zeilen Code.
 ::
 
 ::advent-rule{n="5" title="Öffentliche Formel und Tester"}
 Die Punkteformel steht in der Aufgabe. Dazu gibt es einen Tester, mit dem jeder bei sich sieht, was die eigene Antwort wert ist, bevor er sie abgibt.
 ::
 
-::advent-rule{n="6" title="Erste Punkte in 10 Minuten"}
+::advent-rule{n="6" title="Erste Punkte in einer Minute"}
 Schon die einfachste Antwort, etwa alles Nullen oder Zahlen der Reihe nach, bringt echte Punkte.
 ::
 
@@ -47,55 +49,46 @@ Deine beste Antwort ist weit von 100.000 Punkten entfernt, und jede etwas besser
 
 ## Tipps
 
-- Zwei Ziele, die sich streiten. Am besten funktioniert eine Summe plus der schlimmste Fall, z. B. das Glück aller Wichtel zusammen und das Glück des unglücklichsten Paars. Die Summe ist leicht zu verbessern. Gleichzeitig das unglücklichste Paar zu retten ist viel schwerer.
-- Kleine Änderung, schnelle Bewertung. Wenn ein Tausch zweier Wichtel nur ihre Nachbarn betrifft, kann ein Programm Millionen Änderungen pro Sekunde ausprobieren.
-- Eine Antwort in einer Zeile. Eine Buchstabenfolge oder eine Zahlenliste. Weniger Verschachtelung heißt weniger Fehler.
-- Eine kleine Eingabedatei. Bis etwa 300 KB.
+- Ziele, die in entgegengesetzte Richtungen ziehen. Es können zwei oder mehr sein. Verbessert man eines, leidet meist ein anderes. Das können eine Summe und der schlimmste Fall sein oder Qualität und Kosten. Alle gleichzeitig gut zu halten ist schwer.
+- Eine kleine Eingabedatei. Höchstens ein paar MB, kleiner ist noch besser.
 - Kurze Geschichte, kleines Beispiel. Höchstens 150 Wörter Geschichte und ein winziges, vollständig durchgerechnetes Beispiel.
 - Frische Augen. Gib die Aufgabe jemandem, der sie nicht kennt. Wenn er allein aus dem Text eine gültige Antwort baut, ist der Text gut.
-- Versuch, sie zu knacken. Greif die Aufgabe einen Abend lang mit fertigen Werkzeugen wie CP-SAT, Gurobi und LKH an. Kommen sie nah ans Perfekte, ändere die Aufgabe.
+- Versuch, sie zu knacken. Greif die Aufgabe einen Abend lang mit fertigen Werkzeugen wie CP-SAT, Gurobi und LKH an. Erreichen sie schnell ein Ergebnis, das sich nicht mehr verbessert, ist die Aufgabe praktisch gelöst und muss geändert werden.
 
 ## Aus dem Archiv
 
-Diese haben funktioniert:
+Was gut funktioniert hat:
 
-- [Priorisierte Wunschlisten (2024)](/de/2024/1). Der häufigste Buchstabe an jeder Stelle bringt sofort gute Punkte. Die am schlechtesten bediente Liste blieb bis zum Ende schwer.
-- [Das große Weihnachtswichtel-Foto (2025)](/de/2025/1). Jede Aufstellung ist gültig, und ein Tausch ist schnell. Das unglücklichste Paar war schwer zu retten.
+- [Priorisierte Wunschlisten (2024)](/de/2024/1). Der häufigste Buchstabe an jeder Stelle bringt sofort gute Punkte, und die am schlechtesten bediente Liste blieb bis zum Ende eine Herausforderung.
+- [Das große Weihnachtswichtel-Foto (2025)](/de/2025/1). Jede Aufstellung ist gültig und ein Tausch ist schnell, und das unglücklichste Paar war schwer zu retten.
 
-Diese nicht:
+Was wir heute anders machen würden:
 
-- [Die Schlitten des Weihnachtsmanns (2025)](/de/2025/2). Ein Ziel, und eine einfache Suche kam in Sekunden fast ans Perfekte. Die Nachkommastellen entschieden die Rangliste.
-- [Wichtel (2023)](/de/2023/3). Die beste Strategie war fast eine Formel, die ersten drei lagen nahezu gleichauf.
-- [Die Geschenkzustellung des Weihnachtsmanns (2025)](/de/2025/3). Die Antwort war verschachtelt, das zweite Ziel gab es gratis, und ein überladener Schlitten brachte 0.
-- [Advent in Zagreb (2024)](/de/2024/2). Es gab keine öffentliche Formel und keinen Tester. Nur 11 Teilnehmende kamen ins Ziel.
+- [Die Schlitten des Weihnachtsmanns (2025)](/de/2025/2). Mit einem Ziel kam die Suche schnell nah ans beste Ergebnis, also entschieden die Nachkommastellen die Rangliste. Ein zweites Ziel hätte die Teilnehmenden stärker getrennt.
+- [Wichtel (2023)](/de/2023/3). Die beste Strategie war nah an einer Formel, deshalb war die Spitze der Rangliste sehr eng.
+- [Die Geschenkzustellung des Weihnachtsmanns (2025)](/de/2025/3). Ein einfacheres Antwortformat und eine Strafe statt 0 Punkten für einen überladenen Schlitten hätten es den Teilnehmenden leichter gemacht.
+- [Advent in Zagreb (2024)](/de/2024/2). Mit öffentlicher Formel und Tester wären mehr Teilnehmende bis zum Ende gekommen.
 
 ## Wo du Ideen findest
 
-In vielen Situationen rund um Weihnachten steckt ein schweres Problem.
-
-- Buden am Adventsmarkt. Wer steht neben wem, wenn sich manche Nachbarn mögen und manche nicht ausstehen können.
-- Die Route des Weihnachtsmanns. Eine normale Route, nur dauert Linksabbiegen länger.
-- Ein Ofen, hundert Bestellungen. Jeder Temperaturwechsel kostet Zeit, und die Kuchen müssen pünktlich fertig sein.
-- Grüne Welle. Ampeln so takten, dass die Schlitten möglichst wenig warten.
-- Schlittenfunk. Viele Schlitten teilen sich wenige Kanäle, und Nachbarn stören sich.
-- Lebkuchenmosaik. Ein Porträt des Weihnachtsmanns aus Tausenden Lebkuchen in verschiedenen Farbtönen.
-
-Kaggle veranstaltet jedes Jahr einen Santa-Wettbewerb mit ähnlichen Aufgaben.
+Nimm ein beliebiges schweres Problem aus einem beliebigen Gebiet. Es kann aus Chemie, Biologie, Physik, Verkehr, Musik oder sonst woher kommen. Dann spiel damit und verpack es weihnachtlich. Ungewöhnliche Kombinationen ergeben oft die besten Aufgaben.
 
 ## Rezept
 
 Zutaten:
 
-- die Aufgabe auf Kroatisch (.md) mit Geschichte, Eingabe, Ausgabe, Bewertung und kleinem Beispiel
+- die Aufgabe (.md) mit Geschichte, Eingabe, Ausgabe, Bewertung und kleinem Beispiel
 - `input.txt` und der Generator, der sie erzeugt (fester Seed)
 - `tester.py`, das Eingabe und Antwort liest, alles prüft und die Punkte in unter einer Sekunde ausgibt
 - ein Titelbild
-- Notizen dazu, was du probiert hast (einfachste, gierige, beste Lösung) und wie viele Punkte es gab
+- Notizen dazu, was du probiert hast (einfachste Lösung, Greedy, beste Lösung) und wie viele Punkte es gab
 
 Zubereitung:
 
 1. Beschreib die Idee in einem Absatz. Schreib die Geschichte auf, wie eine Antwort aussieht und was bewertet wird.
-2. Bau einen Prototyp: Generator, Tester und drei Lösungen (einfachste, gierige, Simulated Annealing).
+2. Bau einen Prototyp: Generator, Tester und drei Lösungen (einfachste Lösung, Greedy, Simulated Annealing).
 3. Versuch, sie zu knacken, und stimm die Bewertung ab, bis sie fair ist.
 4. Schreib die Aufgabe und zeig sie frischen Augen.
 5. Schick alles an [dosasce@xfer.hr](mailto:dosasce@xfer.hr).
+
+Wir freuen uns auf deine Idee. Die Wichtel kochen schon Tee zum Lesen. 🎄
