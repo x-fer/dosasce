@@ -3,7 +3,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://heboaibdcgpltwypljiu.supabase.co wss://heboaibdcgpltwypljiu.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://heboaibdcgpltwypljiu.supabase.co wss://heboaibdcgpltwypljiu.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 /auth/*
   X-Robots-Tag: noindex
@@ -23,13 +23,3 @@
 
 /_nuxt/*
   X-Robots-Tag: noindex
-
-# Nuxt Image keeps the source extension, so set the real type of converted images.
-/_ipx/f_avif*
-  Content-Type: image/avif
-
-/_ipx/f_webp*
-  Content-Type: image/webp
-
-/_ipx/f_jpeg*
-  Content-Type: image/jpeg

@@ -7,6 +7,10 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "images": "node scripts/images.mjs --check",
+    "images:fix": "node scripts/images.mjs",
+    "metadata": "node scripts/metadata.mjs audit",
+    "metadata:fix": "node scripts/metadata.mjs clean",
     "deploy": "nuxt generate && wrangler deploy",
     "supabase:provider": "node --env-file=.env --env-file=.env.supabase scripts/create-kontestis-provider.mjs",
     "postinstall": "nuxt prepare",
@@ -20,7 +24,6 @@
     "@lucide/vue": "1.80.0",
     "@nuxt/content": "3.17.0",
     "@nuxt/fonts": "1.2.1",
-    "@nuxt/image": "2.2.1",
     "@nuxtjs/i18n": "10.6.0",
     "@supabase/supabase-js": "2.119.2",
     "nuxt": "^4.7.0",
@@ -38,9 +41,14 @@
     "eslint-plugin-perfectionist": "5.13.0",
     "eslint-plugin-unicorn": "79.0.0",
     "prettier": "3.10.1",
+    "sharp": "0.35.5",
     "typescript": "6.0.3",
     "vue-tsc": "3.3.14",
     "wrangler": "^4.168.0"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.23.0",
+  "optionalDependencies": {
+    "exiftool-vendored.exe": "13.64.0",
+    "exiftool-vendored.pl": "13.64.0"
+  }
 }

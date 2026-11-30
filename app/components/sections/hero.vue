@@ -9,16 +9,12 @@ const { t } = useI18n();
 <template>
   <section class="hero">
     <div class="content">
-      <NuxtImg
+      <UiPicture
         src="/images/santa-logo-full.png"
         :alt="t('hero.imageAlt')"
-        width="350"
-        height="280"
-        densities="x1 x2"
-        format="webp"
+        :width="350"
         loading="eager"
         fetchpriority="high"
-        :preload="{ fetchPriority: 'high' }"
         class="image"
       />
 
@@ -68,7 +64,7 @@ const { t } = useI18n();
   }
 }
 
-.image {
+.image :deep(img) {
   width: 300px;
   height: 240px;
   border-radius: var(--radius-2xl);

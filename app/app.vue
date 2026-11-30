@@ -10,6 +10,9 @@ useSeoMeta({
   ogType: "website",
   ogImage: () => `${siteUrl}/og/${locale.value}.jpg`,
   ogImageAlt: () => t("seo.ogImageAlt"),
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageType: "image/jpeg",
 });
 </script>
 

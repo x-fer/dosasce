@@ -9,17 +9,7 @@ defineProps<{
 
 <template>
   <div class="card" :class="{ left, awards }">
-    <NuxtImg
-      v-if="image"
-      :src="image"
-      alt=""
-      width="256"
-      height="160"
-      fit="inside"
-      format="webp"
-      loading="lazy"
-      class="image"
-    />
+    <UiPicture v-if="image" :src="image" alt="" :width="256" class="image" />
 
     <div class="spine" aria-hidden="true">
       <span class="line" />
@@ -53,6 +43,10 @@ defineProps<{
       flex-direction: row-reverse;
     }
   }
+}
+
+.image :deep(img) {
+  width: 100%;
 }
 
 .image {

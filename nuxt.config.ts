@@ -127,7 +127,11 @@ const lastmod = (path: string) => {
             "app/config/years.ts",
           ]
         : /^\/\d+\/\d+$/.test(base)
-          ? [page(base.slice(1)), `public/problem-assets${base}`]
+          ? [
+              page(base.slice(1)),
+              `public/problem-assets${base}`,
+              `images/problem-assets${base}`,
+            ]
           : /^\/[\w-]+$/.test(base)
             ? [page(`pages${base}`)]
             : [];
@@ -145,13 +149,7 @@ export default defineNuxtConfig({
   compatibilityDate: "2026-11-27",
   future: { compatibilityVersion: 5 },
   devtools: { enabled: true },
-  modules: [
-    "@nuxt/content",
-    "@nuxtjs/i18n",
-    "@nuxt/eslint",
-    "@nuxt/fonts",
-    "@nuxt/image",
-  ],
+  modules: ["@nuxt/content", "@nuxtjs/i18n", "@nuxt/eslint", "@nuxt/fonts"],
   css: ["~/assets/css/main.css"],
   runtimeConfig: {
     public: {
@@ -231,6 +229,16 @@ export default defineNuxtConfig({
         throw new Error(
           `Missing ${missing.join(", ")}. These are baked in at build time: set them in .env locally, or as build variables in Cloudflare Workers Builds (Settings → Builds → Variables).`,
         );
+      }
+
+      for (const args of [
+        ["scripts/images.mjs", "--check"],
+        ["scripts/metadata.mjs", "audit"],
+      ]) {
+        execFileSync(process.execPath, args, {
+          cwd: nuxt.options.rootDir,
+          stdio: "inherit",
+        });
       }
     },
     // Nuxt only treats root `/404.html` as an error page; keep the per-locale ones too.
@@ -319,9 +327,5 @@ export default defineNuxtConfig({
     config: {
       typescript: { strict: false, tsconfigPath: "./tsconfig.json" },
     },
-  },
-  image: {
-    format: ["avif", "webp"],
-    quality: 80,
   },
 });

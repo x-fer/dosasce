@@ -24,16 +24,18 @@ Both are gitignored. Never commit secrets.
 
 ## Scripts
 
-| Command                  | Does                                                                            |
-| :----------------------- | :------------------------------------------------------------------------------ |
-| `pnpm dev`               | dev server on http://localhost:3000                                             |
-| `pnpm generate`          | static build to `.output/public` (what gets deployed)                           |
-| `pnpm preview`           | serve the last build locally                                                    |
-| `pnpm deploy`            | `generate` + `wrangler deploy` (manual deploy, normally Workers Builds does it) |
-| `pnpm typecheck`         | `vue-tsc` over the project                                                      |
-| `pnpm lint`              | eslint; `pnpm lint:fix` to autofix                                              |
-| `pnpm format`            | prettier check; `pnpm format:fix` to write                                      |
-| `pnpm supabase:provider` | create or update the `custom:kontestis` OAuth provider in Supabase              |
+| Command                  | Does                                                                                                                                                    |
+| :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm dev`               | dev server on http://localhost:3000                                                                                                                     |
+| `pnpm generate`          | static build to `.output/public` (what gets deployed)                                                                                                   |
+| `pnpm preview`           | serve the last build locally                                                                                                                            |
+| `pnpm deploy`            | `generate` + `wrangler deploy` (manual deploy, normally Workers Builds does it)                                                                         |
+| `pnpm typecheck`         | `vue-tsc` over the project                                                                                                                              |
+| `pnpm lint`              | eslint; `pnpm lint:fix` to autofix                                                                                                                      |
+| `pnpm format`            | prettier check; `pnpm format:fix` to write                                                                                                              |
+| `pnpm images`            | check image variants (runs on every build); `pnpm images:fix` to strip source metadata and build variants from `images/` (see [Tasks](TASKS.md#images)) |
+| `pnpm metadata`          | check image metadata with ExifTool (runs on every build); `pnpm metadata:fix` to strip it, pixels untouched                                             |
+| `pnpm supabase:provider` | create or update the `custom:kontestis` OAuth provider in Supabase                                                                                      |
 
 Run `typecheck`, `lint` and `format` before a PR.
 

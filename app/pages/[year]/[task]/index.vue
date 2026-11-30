@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ExternalLink, Trophy } from "@lucide/vue";
 
+import images from "~/config/images.json";
 import { YEARS } from "~/config/years";
 
 const route = useRoute();
@@ -29,10 +30,19 @@ if (!page.value) {
   });
 }
 
+const COVERS: Record<string, { width: number; og?: string } | undefined> =
+  images;
+const ogImage = page.value.cover && COVERS[page.value.cover]?.og;
+if (page.value.cover && !ogImage) {
+  throw new Error(
+    `${page.value.cover} has no link preview image. Name it cover.jpg and run \`pnpm images:fix\`.`,
+  );
+}
+
 usePageSeo({
   title: page.value.title,
   description: page.value.description,
-  image: page.value.cover,
+  image: ogImage || undefined,
   imageAlt: page.value.coverAlt,
 });
 </script>
