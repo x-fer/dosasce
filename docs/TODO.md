@@ -12,7 +12,6 @@ Today a task goes live when its `content/<year>/<n>.md` and assets are committed
 ## Security (later)
 
 - Remove `localhost` from Supabase Auth redirect URLs (Authentication → URL Configuration) once local testing is done.
-- Switch `Content-Security-Policy-Report-Only` in `public/_headers` to enforcing `Content-Security-Policy`. No `report-to` is set, so violations only show in the browser console: click through every page (incl. sign-in, leaderboard) with DevTools open first.
 
 ## Images (later)
 
