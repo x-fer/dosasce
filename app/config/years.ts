@@ -49,9 +49,10 @@ export const YEARS: Year[] = [
     tasks: [
       {
         num: 1,
-        title: "Zadatak 1",
+        title: "Bor od žaruljica",
         opensAt: "2026-11-29T23:01:00Z", // 30.11.2026. 00:01 Zagreb
         closesAt: "2026-12-20T22:59:00Z", // 20.12.2026. 23:59 Zagreb
+        author: "Dominik Kanjuh",
         kontestisContestId: toKontestisId("649753720833183744"), // dosasce-26-1
         kontestisProblemId: toKontestisId("649754597862150144"),
         kontestisJoinCode: "643ffc40917b6fa6",

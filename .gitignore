@@ -31,3 +31,7 @@ logs
 # TypeScript / pnpm
 *.tsbuildinfo
 .pnpm-store
+
+# Python
+__pycache__/
+*.py[cod]
