@@ -25,6 +25,9 @@ export function usePageSeo(meta: {
     ...(meta.image && {
       ogImage: siteUrl + meta.image,
       ogImageAlt: meta.imageAlt ?? meta.title,
+      ogImageWidth: 1200,
+      ogImageHeight: 630,
+      ogImageType: "image/jpeg",
     }),
   });
 }

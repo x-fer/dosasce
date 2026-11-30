@@ -6,10 +6,18 @@ All years, tasks, dates and Kontestis ids live in `app/config/years.ts`. The bui
 
 1. Entry in `years.ts` under the current year: `num`, `title`, `opensAt` / `closesAt` (ISO UTC, `Z`), `author`, Kontestis contest id, problem id, join code. Set `tester: false` if there is no tester.
 2. Statement in `content/{hr,en,de}/<year>/<num>.md`.
-3. Assets in `public/problem-assets/<year>/<num>/`: `cover.jpg`, `input.txt`, `tester.py`.
-4. Commit and deploy about 1 min before `opensAt`.
+3. Cover and statement images in `images/problem-assets/<year>/<num>/` (see [Images](#images)), `input.txt` and `tester.py` in `public/problem-assets/<year>/<num>/`.
+4. Run `pnpm images:fix`, then commit and deploy about 1 min before `opensAt`.
 
 A task page is generated only once `content/hr/<year>/<num>.md` exists, so a `years.ts` entry alone stays hidden.
+
+## Images
+
+Sources go in `images/`, at the path the site uses: `images/problem-assets/2026/2/cover.jpg` is `cover: "/problem-assets/2026/2/cover.jpg"` in the statement, and a diagram is `![...](/problem-assets/2026/2/graf.png)`. Use lowercase `.jpg`, `.jpeg` or `.png` (on macOS git ignores a case-only rename, so use `git mv`) (sponsor logos too, SVG is not supported), name covers `cover` with one of those extensions, and use only ASCII letters, digits, `-`, `_` and `.` in paths. Every image the site shows must have a source here and be referenced by its absolute path; external image URLs are not supported.
+
+Run `pnpm images:fix` before you commit, and commit everything it changes. It strips metadata from the sources without re-encoding them, then writes upright sRGB AVIF and WebP sizes next to the public path, a 1200x630 `cover-og.jpg` for link previews, and the list in `app/config/images.json`. Unchanged images are skipped.
+
+`pnpm images` and `pnpm metadata` run before every build. The first fails on a missing or outdated variant or a `cover:` or `![]()` path that has no source. The second runs [ExifTool](https://exiftool.org) (installed by `pnpm install`; it needs `perl`, which macOS and most Linux systems have, and Windows gets a bundled build) and fails on EXIF, XMP, IPTC, sRGB ICC profiles, text chunks, comments, unknown chunks or segments, data after the image, SVG editor data or ExifTool `_original` backups in `images/` or `public/` (fonts excepted). `pnpm metadata:fix` strips what it can and checks that the pixels stayed the same. A non-sRGB profile and EXIF rotation stay in `images/`, since the variants apply them; in `public/` they fail, as dropping them would change how the image looks. Logos and illustrations for the site sections (`images/images/`, `images/sponsors/`) work the same way.
 
 ## Rules checked at build
 

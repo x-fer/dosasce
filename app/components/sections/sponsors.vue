@@ -17,15 +17,7 @@ import { currentYear } from "~/config/years";
         :styled="false"
         class="logo-link"
       >
-        <NuxtImg
-          :src="s.logo"
-          :alt="s.name"
-          height="80"
-          densities="x1 x2"
-          format="webp"
-          loading="lazy"
-          class="logo"
-        />
+        <UiPicture :src="s.logo" :alt="s.name" :height="80" class="logo" />
       </UiAnchor>
     </div>
   </SectionsBlock>
@@ -65,7 +57,7 @@ h3 {
   }
 }
 
-.logo {
+.logo :deep(img) {
   width: auto;
   height: 56px;
   object-fit: contain;

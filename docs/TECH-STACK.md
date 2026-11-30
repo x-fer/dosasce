@@ -9,7 +9,8 @@
 - [Lucide](https://lucide.dev) icons (`@lucide/vue`)
 - [`@nuxt/content`](https://content.nuxt.com) for task statements and pages in `content/<locale>/` (schemas in `content.config.ts`)
 - [`@nuxtjs/i18n`](https://i18n.nuxtjs.org): `hr` (default, no prefix), `en`, `de`; UI strings in `i18n/locales/`
-- `@nuxt/fonts` (self-hosted Monomaniac One, Albert Sans, Fira Code) and `@nuxt/image`
+- `@nuxt/fonts` (self-hosted Monomaniac One, Albert Sans, Fira Code)
+- Images: sources in `images/`, AVIF/WebP variants pre-generated into `public/` by `scripts/images.mjs` ([sharp](https://sharp.pixelplumbing.com)), listed in `app/config/images.json` and rendered by `app/components/ui/picture.vue`; metadata stripped and audited by `scripts/metadata.mjs` ([ExifTool](https://exiftool.org) from npm: `exiftool-vendored.pl`, `exiftool-vendored.exe` on Windows)
 - Sitemap and `llms.txt` generated in `nuxt.config.ts` hooks
 
 ## Backend
