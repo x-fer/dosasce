@@ -27,4 +27,4 @@ Run `pnpm images:fix` before you commit, and commit everything it changes. It st
 
 ## Season rollover
 
-Set `archived: true` on the old year, add the new one with its tasks.
+Set `archived: true` on the old year, add the new one with its tasks. Add a `/problem-assets/<old year>/*` block to `public/_headers` so its files are cached for a day.

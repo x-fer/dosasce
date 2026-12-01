@@ -21,5 +21,39 @@
 /:locale/:year/:task/leaderboard/_payload.json
   X-Robots-Tag: noindex
 
+# Max 1 day: purge can't clear browsers and 404s get these headers too.
 /_nuxt/*
   X-Robots-Tag: noindex
+  Cache-Control: public, max-age=86400, immutable
+
+/_nuxt/builds/latest.json
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/images/*
+  Cache-Control: public, max-age=86400
+
+/sponsors/*
+  Cache-Control: public, max-age=86400
+
+/og/*
+  Cache-Control: public, max-age=86400
+
+/fonts/*
+  Cache-Control: public, max-age=86400
+
+/problem-assets/:year/:task/cover-*
+  Cache-Control: public, max-age=86400
+
+# Archived years only; the live year's files stay uncached.
+/problem-assets/2023/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/problem-assets/2024/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/problem-assets/2025/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
