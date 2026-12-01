@@ -37,6 +37,7 @@ const year = Number(route.params.year);
 const num = Number(route.params.task);
 const config = YEARS.find((y) => y.year === year);
 const task = config?.tasks.find((t) => t.num === num);
+const CACHE_KEY = `leaderboard-${year}-${num}`;
 
 if (!config || !task || !isPublished(year, num)) {
   throw createError({
@@ -67,6 +68,7 @@ useSeoMeta({ robots: "noindex" });
 const isLive = !config.archived;
 const liveRows = ref<Row[] | null>(null);
 const updatedAt = ref<string>();
+const loading = ref(isLive);
 const rows = computed(() => (isLive ? liveRows.value : archiveRows.value));
 
 async function loadLive() {
@@ -87,13 +89,39 @@ async function loadLive() {
     score: Number(r.score),
   }));
   updatedAt.value = data[0]?.updated_at;
+  try {
+    sessionStorage.setItem(
+      CACHE_KEY,
+      JSON.stringify({ rows: liveRows.value, updatedAt: updatedAt.value }),
+    );
+  } catch {
+    // Storage blocked: skip the cache.
+  }
+}
+
+function loadCached() {
+  try {
+    const cached = sessionStorage.getItem(CACHE_KEY);
+    if (!cached) return;
+    const parsed = JSON.parse(cached) as {
+      rows: Row[];
+      updatedAt?: string;
+    };
+    if (!Array.isArray(parsed.rows)) return;
+    liveRows.value = parsed.rows;
+    updatedAt.value = parsed.updatedAt;
+    loading.value = false;
+  } catch {
+    // Storage blocked: skip the cache.
+  }
 }
 
 if (isLive) {
   let timer: ReturnType<typeof setInterval> | undefined;
 
   onMounted(() => {
-    void loadLive();
+    loadCached();
+    void loadLive().finally(() => (loading.value = false));
     timer = setInterval(() => {
       if (document.visibilityState === "visible") void loadLive();
     }, LIVE_POLL_MS);
@@ -207,7 +235,8 @@ usePageSeo({
     </template>
 
     <div v-else class="state">
-      <template v-if="config?.archived">
+      <UiSpinner v-if="loading" :label="t('common.loading')" class="loader" />
+      <template v-else-if="config?.archived">
         <h2>{{ t("leaderboard.unavailableTitle") }}</h2>
         <p>{{ t("leaderboard.unavailableText") }}</p>
       </template>
@@ -333,6 +362,13 @@ usePageSeo({
   .score {
     font-family: var(--font-mono);
   }
+}
+
+.loader {
+  justify-self: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-red);
 }
 
 .state {
