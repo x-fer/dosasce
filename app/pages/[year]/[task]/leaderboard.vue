@@ -20,13 +20,16 @@ type ArchiveRow = {
 type Row = Omit<ArchiveRow, "category" | "name"> & {
   name?: string | null;
   category?: Category;
+  isOwn?: boolean;
 };
 
 type LiveRow = {
   name: string | null;
   category: string;
   score: number;
+  best_at: string | null;
   updated_at: string;
+  is_own: boolean;
 };
 
 const LIVE_POLL_MS = 60_000;
@@ -71,28 +74,47 @@ const updatedAt = ref<string>();
 const loading = ref(isLive);
 const rows = computed(() => (isLive ? liveRows.value : archiveRows.value));
 
+let latestLiveRequest = 0;
+
 async function loadLive() {
+  const request = ++latestLiveRequest;
   const supabase = await useNuxtApp().$supabase();
   const { data, error } = await supabase
-    .from("leaderboard")
-    .select("name,category,score,updated_at")
+    .from("leaderboard_marked")
+    .select("name,category,score,best_at,updated_at,is_own")
     .eq("year", year)
     .eq("task", num)
     .order("rank")
+    .order("position")
     .overrideTypes<LiveRow[], { merge: false }>();
 
-  if (error) return;
+  if (error || request !== latestLiveRequest) return;
 
-  liveRows.value = data.map((r) => ({
+  // Dev only: ?mock=own marks the first row in the mock user's category, else the third (or last).
+  let mockOwn = -1;
+
+  if (import.meta.dev && mock.value === "own") {
+    mockOwn = data.findIndex(
+      (r) => r.category === (myCategory.value ?? MOCK_CATEGORY),
+    );
+    if (mockOwn === -1) mockOwn = Math.min(2, data.length - 1);
+  }
+
+  liveRows.value = data.map((r, i) => ({
     name: r.name,
     category: toCategory(r.category),
     score: Number(r.score),
+    time: r.best_at ?? undefined,
+    isOwn: r.is_own || i === mockOwn,
   }));
   updatedAt.value = data[0]?.updated_at;
   try {
     sessionStorage.setItem(
       CACHE_KEY,
-      JSON.stringify({ rows: liveRows.value, updatedAt: updatedAt.value }),
+      JSON.stringify({
+        rows: liveRows.value.map(({ isOwn: _, ...r }) => r),
+        updatedAt: updatedAt.value,
+      }),
     );
   } catch {
     // Storage blocked: skip the cache.
@@ -129,7 +151,32 @@ if (isLive) {
   onBeforeUnmount(() => clearInterval(timer));
 }
 
-const { category: myCategory } = useAuth();
+const { category: myCategory, isReady, mock, user, signIn } = useAuth();
+// Registration closes with the tasks (supabase/12-profiles-access.sql).
+const isRegistrationOpen = isLive && Date.now() < Date.parse(task.closesAt);
+
+if (isLive) {
+  watch(
+    () => user.value?.id,
+    () => void loadLive(),
+  );
+}
+
+async function onSignIn() {
+  try {
+    await signIn();
+  } catch {
+    toast.add({
+      title: t("common.genericError"),
+      description: t("common.tryAgain"),
+      status: "error",
+    });
+  }
+}
+
+function sameTime(a?: string, b?: string) {
+  return a === b || (!!a && !!b && Date.parse(a) === Date.parse(b));
+}
 
 const category = ref<RankFilter>("all");
 const tabs = computed(() => {
@@ -148,12 +195,20 @@ const visible = computed(() =>
     (r) => category.value === "all" || r.category === category.value,
   ),
 );
-// Live: equal scores share a rank within the current tab (1, 1, 3). Archive: list order.
-const ranks = computed(() =>
-  visible.value.map((r, i) =>
-    isLive ? visible.value.filter((o) => o.score > r.score).length + 1 : i + 1,
-  ),
-);
+// Live: rows come in rank order, so a row shares the previous rank on equal score and time. Archive: list order.
+const ranks = computed(() => {
+  const list: number[] = [];
+
+  visible.value.forEach((r, i) => {
+    const prev = visible.value[i - 1];
+    const isTied =
+      isLive && prev?.score === r.score && sameTime(prev.time, r.time);
+
+    list.push(isTied ? list[i - 1]! : i + 1);
+  });
+
+  return list;
+});
 const hasTime = computed(() => visible.value.some((r) => r.time));
 const scoreDigits = computed(() =>
   (rows.value ?? []).some((r) => !Number.isInteger(r.score)) ? 2 : 0,
@@ -181,11 +236,17 @@ usePageSeo({
     <h1 class="title">{{ t("leaderboard.title") }}</h1>
 
     <ClientOnly>
-      <p v-if="!config?.archived && myCategory === null" class="banner">
+      <p v-if="isRegistrationOpen && myCategory === null" class="banner">
         {{ t("leaderboard.noCategory") }}
         <NuxtLinkLocale to="/category">{{
           t("leaderboard.chooseCategory")
         }}</NuxtLinkLocale>
+      </p>
+      <p v-else-if="isRegistrationOpen && isReady && !user" class="banner">
+        {{ t("leaderboard.signedOut") }}
+        <button type="button" @click="onSignIn">
+          {{ t("header.signIn") }}
+        </button>
       </p>
     </ClientOnly>
 
@@ -206,14 +267,14 @@ usePageSeo({
               <tr>
                 <th scope="col" class="num">#</th>
                 <th scope="col">{{ t("leaderboard.name") }}</th>
-                <th scope="col" class="num">{{ t("leaderboard.score") }}</th>
                 <th v-if="hasTime" scope="col" class="time">
                   {{ t("leaderboard.time") }}
                 </th>
+                <th scope="col" class="num">{{ t("leaderboard.score") }}</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="(r, i) in visible" :key="i">
+              <tr v-for="(r, i) in visible" :key="i" :class="{ own: r.isOwn }">
                 <th scope="row" class="num">{{ ranks[i] }}.</th>
                 <td class="name">
                   {{ displayName(r.name) }}
@@ -221,12 +282,12 @@ usePageSeo({
                     formatDateTime(r.time)
                   }}</time>
                 </td>
-                <td class="num score">{{ r.score.toFixed(scoreDigits) }}</td>
                 <td v-if="hasTime" class="time">
                   <time v-if="r.time" :datetime="r.time">{{
                     formatDateTime(r.time)
                   }}</time>
                 </td>
+                <td class="num score">{{ r.score.toFixed(scoreDigits) }}</td>
               </tr>
             </tbody>
           </table>
@@ -281,9 +342,20 @@ usePageSeo({
   background: var(--color-light-yellow);
   font-size: var(--text-sm);
 
-  a {
+  a,
+  button {
     color: var(--color-red);
     font-weight: 600;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
   }
 }
 
@@ -326,6 +398,14 @@ usePageSeo({
     border-top: 1px solid var(--color-border);
     color: var(--color-gray-900);
     font-weight: 400;
+  }
+
+  tbody tr.own {
+    background: var(--color-light-yellow);
+
+    .name {
+      font-weight: 700;
+    }
   }
 
   .time-inline {

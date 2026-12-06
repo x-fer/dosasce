@@ -20,7 +20,7 @@ Supabase dashboard → SQL Editor → paste and run each file **in numeric order
 - `profiles(user_id, year, kontestis_id, category)`, one row per user per year.
 - Insert only own row for the current year; no update/delete → category locked. Admins change it via SQL.
 - `kontestis_id` set by trigger from `auth.identities` (`provider = 'custom:kontestis'`), client value ignored.
-- Clients read only their own row and only `year`, `category`: `from('profiles').select('category').eq('year', y)`. `user_id` / `kontestis_id` are not readable or filterable (`select('*')` fails). The live leaderboard is built by cron (`20-leaderboard.sql`) into `public.leaderboard` (rank, name, category, score), readable by anyone, writable by nobody.
+- Clients read only their own row and only `year`, `category`: `from('profiles').select('category').eq('year', y)`. `user_id` / `kontestis_id` are not readable or filterable (`select('*')` fails). The live leaderboard is built by cron (`20-leaderboard.sql`) into `public.leaderboard` (rank, position, name, category, score, best_at), readable by anyone, writable by nobody. Clients read it through the view `public.leaderboard_marked`, which adds `is_own` (true only on the logged-in user's own row, via `public.leaderboard_positions`; `user_id` not readable).
 - Email, name, picture from Kontestis live in `auth.users` / `auth.identities` (private, never sent to other users).
 - No SECURITY DEFINER function is callable by clients (only the trigger and the cron refresh, both unreachable). Security Advisor should have no 0028/0029 warnings.
 
@@ -79,7 +79,7 @@ delete from auth.users
 where id in (select user_id from public.profiles where kontestis_id = '<kontestis id>');
 ```
 
-Afterwards also remove the person from any committed rank-list JSON snapshot if they ask. `public.leaderboard` drops them on the next refresh while the contest is active; after that, `delete from public.leaderboard where year = … and name = …`.
+Afterwards also remove the person from any committed rank-list JSON snapshot if they ask. `public.leaderboard` and `public.leaderboard_positions` drop them on the next refresh while the contest is active; after that, `delete from public.leaderboard where year = … and name = …`.
 
 Backup export (run, then "Export → CSV/JSON" in the result pane, or copy the single JSON cell):
 

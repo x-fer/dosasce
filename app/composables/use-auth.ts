@@ -24,6 +24,65 @@ export function safeNext(value: unknown): string | undefined {
     : undefined;
 }
 
+const MOCK_MODES = ["out", "no-category", "own"] as const;
+const MOCK_KEY = "mock-auth";
+
+export type MockAuth = (typeof MOCK_MODES)[number];
+
+/** Category of the fake user in `?mock=own`. */
+export const MOCK_CATEGORY: Category = "otvorena";
+
+/** Dev only, see docs/SETUP.md. `?mock=out | no-category | own` fakes the auth state for this tab, `?mock=off` ends it. */
+export function readMockAuth(): MockAuth | null {
+  const param = new URLSearchParams(location.search).get("mock");
+
+  if (param === "off") sessionStorage.removeItem(MOCK_KEY);
+  else if (MOCK_MODES.some((m) => m === param)) {
+    sessionStorage.setItem(MOCK_KEY, param!);
+  } else if (param) {
+    console.warn(
+      `Unknown ?mock=${param}, use ${MOCK_MODES.join(" | ")} or off.`,
+    );
+  }
+
+  const saved = sessionStorage.getItem(MOCK_KEY);
+
+  return MOCK_MODES.find((m) => m === saved) ?? null;
+}
+
+/** Dev only. Applies a mock mode to the auth state; production builds drop it with every caller. */
+export function setMock(
+  mode: MockAuth,
+  state: {
+    session: Ref<Session | null>;
+    isReady: Ref<boolean>;
+    category: Ref<Category | null | undefined>;
+    mock: Ref<MockAuth | null>;
+  },
+) {
+  sessionStorage.setItem(MOCK_KEY, mode);
+  state.mock.value = mode;
+  state.session.value =
+    mode === "out"
+      ? null
+      : {
+          access_token: "",
+          refresh_token: "",
+          expires_in: 0,
+          token_type: "bearer",
+          user: {
+            id: "mock",
+            aud: "",
+            created_at: "",
+            app_metadata: {},
+            user_metadata: { full_name: "Mock Korisnik" },
+          },
+        };
+  state.category.value =
+    mode === "out" ? undefined : mode === "own" ? MOCK_CATEGORY : null;
+  state.isReady.value = true;
+}
+
 let latestCategoryRequest = 0;
 // Each signInWithOAuth call overwrites the PKCE verifier, so repeat clicks before the redirect break the exchange.
 let isSigningIn = false;
@@ -44,6 +103,12 @@ export function useAuth() {
     () => undefined,
   );
 
+  // Plain ref in production, so no mock key ends up in the page payload.
+  const mock = import.meta.dev
+    ? useState<MockAuth | null>("auth-mock", () => null)
+    : ref<MockAuth | null>(null);
+  const state = { session, isReady, category, mock };
+
   const user = computed(() => session.value?.user ?? null);
   const userId = computed(() =>
     user.value ? toSupabaseUserId(user.value.id) : null,
@@ -59,6 +124,8 @@ export function useAuth() {
   });
 
   async function refreshCategory() {
+    if (import.meta.dev && mock.value) return category.value;
+
     const request = ++latestCategoryRequest;
     const supabase = await $supabase();
     const {
@@ -83,6 +150,7 @@ export function useAuth() {
   }
 
   async function signIn(next = location.pathname + location.search) {
+    if (import.meta.dev && mock.value) return setMock("no-category", state);
     if (isSigningIn) return;
     isSigningIn = true;
 
@@ -104,6 +172,8 @@ export function useAuth() {
   }
 
   async function signOut() {
+    if (import.meta.dev && mock.value) return setMock("out", state);
+
     const { error } = await (await $supabase()).auth.signOut();
 
     if (error) throw error;
@@ -111,6 +181,11 @@ export function useAuth() {
 
   /** Resolves to `false` if a category was already chosen for this year. */
   async function setCategory(value: Category) {
+    if (import.meta.dev && mock.value) {
+      category.value = value;
+      return true;
+    }
+
     const { error } = await (await $supabase()).from("profiles").insert({
       year: currentYear.year,
       category: value,
@@ -131,6 +206,7 @@ export function useAuth() {
     userId,
     displayName,
     category,
+    mock,
     refreshCategory,
     signIn,
     signOut,
