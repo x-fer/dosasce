@@ -164,7 +164,7 @@
     "author": "Author: {name}",
     "notFound": "Task not found",
     "joinCode": "Kontestis join code:",
-    "joinText": "Before submitting, join the contest on {link} (Contests → Join contest). Submissions made without joining won't count.",
+    "joinText": "Before submitting, join the contest on {link} (Dashboard → Join contest). Submissions made without joining won't count.",
     "submit": "Submit on Kontestis",
     "input": "Input data",
     "tester": "Checker"

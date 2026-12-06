@@ -85,7 +85,7 @@ usePageSeo({
       </p>
       <i18n-t keypath="task.joinText" tag="p">
         <template #link>
-          <a href="https://kontestis.ac/contests" target="_blank" rel="noopener"
+          <a href="https://kontestis.ac/" target="_blank" rel="noopener"
             >kontestis.ac</a
           >
         </template>

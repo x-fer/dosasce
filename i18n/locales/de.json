@@ -164,7 +164,7 @@
     "author": "Erstellt von {name}",
     "notFound": "Aufgabe nicht gefunden",
     "joinCode": "Beitrittscode für Kontestis:",
-    "joinText": "Tritt vor dem Einreichen dem Wettbewerb auf {link} bei (Contests → Join contest). Einreichungen ohne Beitritt werden nicht gewertet.",
+    "joinText": "Tritt vor dem Einreichen dem Wettbewerb auf {link} bei (Dashboard → Join contest). Einreichungen ohne Beitritt werden nicht gewertet.",
     "submit": "Auf Kontestis einreichen",
     "input": "Eingabedaten",
     "tester": "Checker"
