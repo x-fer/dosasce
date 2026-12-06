@@ -11,6 +11,7 @@
     "images:fix": "node scripts/images.mjs",
     "metadata": "node scripts/metadata.mjs audit",
     "metadata:fix": "node scripts/metadata.mjs clean",
+    "testers": "node scripts/testers.mjs",
     "deploy": "nuxt generate && wrangler deploy",
     "supabase:provider": "node --env-file=.env --env-file=.env.supabase scripts/create-kontestis-provider.mjs",
     "postinstall": "nuxt prepare",
