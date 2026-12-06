@@ -7,7 +7,7 @@ export type Task = {
   /** ISO 8601 UTC (Z), e.g. 2026-11-29T23:01:00Z. Shown in Europe/Zagreb. */
   opensAt: string;
   closesAt: string;
-  author?: string;
+  authors?: string[];
   kontestisContestId?: KontestisId;
   kontestisProblemId?: KontestisId;
   /** Kontestis join code. Participants must join with it before submitting, otherwise their score never counts. */
@@ -52,7 +52,7 @@ export const YEARS: Year[] = [
         title: "Zapetljane božićne lampice",
         opensAt: "2026-11-29T23:01:00Z", // 30.11.2026. 00:01 Zagreb
         closesAt: "2026-12-20T22:59:00Z", // 20.12.2026. 23:59 Zagreb
-        author: "Dominik Kanjuh",
+        authors: ["Dominik Kanjuh"],
         kontestisContestId: toKontestisId("649753720833183744"), // dosasce-26-1
         kontestisProblemId: toKontestisId("649754597862150144"),
         kontestisJoinCode: "643ffc40917b6fa6",
@@ -62,7 +62,7 @@ export const YEARS: Year[] = [
         title: "Božićni sajam",
         opensAt: "2026-12-06T23:01:00Z", // 07.12.2026. 00:01 Zagreb
         closesAt: "2026-12-20T22:59:00Z", // 20.12.2026. 23:59 Zagreb
-        author: "Toma Petrušić, Jakov Kanjuh",
+        authors: ["Jakov Kanjuh", "Toma Petrušić"],
         kontestisContestId: toKontestisId("649753829394354176"), // dosasce-26-2
         kontestisProblemId: toKontestisId("649754761498726400"),
         kontestisJoinCode: "c19495f096c9100f",
@@ -94,21 +94,21 @@ export const YEARS: Year[] = [
         title: "Velika Božićna Patuljasta Fotografija",
         opensAt: "2025-11-30T23:01:00Z",
         closesAt: "2025-12-19T22:59:00Z",
-        author: "Dominik Kanjuh",
+        authors: ["Dominik Kanjuh"],
       },
       {
         num: 2,
         title: "Djedove Saonice",
         opensAt: "2025-12-05T23:01:00Z",
         closesAt: "2025-12-19T22:59:00Z",
-        author: "Toma Petrušić",
+        authors: ["Toma Petrušić"],
       },
       {
         num: 3,
         title: "Dostava poklona Djeda Mraza",
         opensAt: "2025-12-12T23:01:00Z",
         closesAt: "2025-12-19T22:59:00Z",
-        author: "Dario Vuksan",
+        authors: ["Dario Vuksan"],
       },
     ],
   },
@@ -128,7 +128,7 @@ export const YEARS: Year[] = [
         title: "Prioritetne Liste Želja",
         opensAt: "2024-12-06T23:01:00Z",
         closesAt: "2024-12-13T22:59:00Z",
-        author: "Toma Petrušić",
+        authors: ["Toma Petrušić"],
         tester: false,
       },
       {
@@ -136,7 +136,7 @@ export const YEARS: Year[] = [
         title: "Advent u Zagrebu",
         opensAt: "2024-12-13T23:01:00Z",
         closesAt: "2024-12-20T22:59:00Z",
-        author: "Ivan Milinović",
+        authors: ["Ivan Milinović"],
         tester: false,
       },
     ],
@@ -157,7 +157,7 @@ export const YEARS: Year[] = [
         title: "Sarme",
         opensAt: "2023-11-29T23:01:00Z",
         closesAt: "2023-12-20T22:59:00Z",
-        author: "Ivan Milinović",
+        authors: ["Ivan Milinović"],
         tester: false,
       },
       {
@@ -165,7 +165,7 @@ export const YEARS: Year[] = [
         title: "Božićna pisma",
         opensAt: "2023-12-06T23:01:00Z",
         closesAt: "2023-12-20T22:59:00Z",
-        author: "Milan Vrankić, Zvonimir Haramustek",
+        authors: ["Milan Vrankić", "Zvonimir Haramustek"],
         tester: false,
       },
       {
@@ -173,7 +173,7 @@ export const YEARS: Year[] = [
         title: "Vilenjaci",
         opensAt: "2023-12-13T23:01:00Z",
         closesAt: "2023-12-20T22:59:00Z",
-        author: "Nikola Kušen",
+        authors: ["Nikola Kušen"],
         tester: false,
       },
     ],

@@ -161,7 +161,7 @@
   "task": {
     "eyebrow": "{year}. | Zadatak {num}",
     "placeholder": "Zadatak {num}",
-    "author": "Autor: {name}",
+    "author": "Autor: {name} | Autori: {name}",
     "notFound": "Zadatak ne postoji",
     "joinCode": "Kod za pridruživanje na Kontestisu:",
     "joinText": "Prije predaje se pridruži natjecanju na {link} (Dashboard → Join contest). Predaje bez pridruživanja se ne računaju.",

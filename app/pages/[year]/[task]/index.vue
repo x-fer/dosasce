@@ -68,7 +68,15 @@ usePageSeo({
     <p class="eyebrow">{{ t("task.eyebrow", { year, num }) }}</p>
     <h1 class="title">{{ page.title }}</h1>
     <div v-if="task" class="meta">
-      <p v-if="task.author">{{ t("task.author", { name: task.author }) }}</p>
+      <p v-if="task.authors?.length">
+        {{
+          t(
+            "task.author",
+            { name: formatList(task.authors) },
+            task.authors.length,
+          )
+        }}
+      </p>
       <p>
         {{ formatDateTime(task.opensAt) }} – {{ formatDateTime(task.closesAt) }}
       </p>
