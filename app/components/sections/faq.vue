@@ -21,6 +21,14 @@ const { t } = useI18n();
         </i18n-t>
       </UiAccordionItem>
 
+      <UiAccordionItem value="ljestvica" :title="t('faq.ljestvica.q')">
+        <i18n-t keypath="faq.ljestvica.a">
+          <template #link>
+            <UiAnchor href="/category">{{ t("faq.ljestvica.link") }}</UiAnchor>
+          </template>
+        </i18n-t>
+      </UiAccordionItem>
+
       <UiAccordionItem value="nagrade" :title="t('faq.nagrade.q')">
         <i18n-t keypath="faq.nagrade.a">
           <template #school>

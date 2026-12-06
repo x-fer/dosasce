@@ -102,6 +102,11 @@
       "a": "Once you've signed in, pick your category on the {link} page. You choose it once a year, and it can't be changed afterwards, except in exceptional cases if you get in touch with us. Participants without a category don't appear on the leaderboards.",
       "link": "Category"
     },
+    "ljestvica": {
+      "q": "Why am I not on the leaderboard even though I submitted a solution?",
+      "a": "The leaderboard only shows participants who have chosen a category. Pick yours on the {link} page and you'll show up in about a minute. If you already have a category, check that you submitted after joining the contest on Kontestis, since earlier submissions don't count. An invalid solution (wrong format or a broken rule) scores 0 and isn't shown on the leaderboard.",
+      "link": "Category"
+    },
     "provjera": {
       "q": "How do you make sure people compete in the right category?",
       "a": "We don't have a system for verifying identity or student status. At the award ceremony, we'll ask for proof that you belong to the category you competed in. If you compete in a category you don't belong to, you're not cool! If you picked the wrong category by mistake, email us at {email} and we'll reset it for you."
@@ -154,7 +159,7 @@
     }
   },
   "task": {
-    "eyebrow": "{year} · Task {num}",
+    "eyebrow": "{year} | Task {num}",
     "placeholder": "Task {num}",
     "author": "Author: {name}",
     "notFound": "Task not found",
@@ -185,6 +190,7 @@
     "seoDescription": "Leaderboard for task {num}: {title}.",
     "noCategory": "You haven't chosen a category, so you don't appear on the leaderboard.",
     "chooseCategory": "Choose a category",
+    "signedOut": "You won't appear on the leaderboard until you sign in and choose a category.",
     "updated": "Updated:",
     "caption": "Leaderboard for task {num} ({year})",
     "name": "Name",

@@ -102,6 +102,11 @@
       "a": "Nakon prijave kategoriju odabireš na stranici {link}. Kategorija se bira jednom godišnje i nakon odabira se više ne može promijeniti, osim u iznimnim slučajevima ako nam se javiš. Sudionici bez odabrane kategorije ne prikazuju se na ljestvicama.",
       "link": "Kategorija"
     },
+    "ljestvica": {
+      "q": "Zašto me nema na ljestvici iako imam predano rješenje?",
+      "a": "Na ljestvici su samo sudionici s odabranom kategorijom. Odaberi je na stranici {link} i pojavit ćeš se za otprilike minutu. Ako kategoriju već imaš, provjeri je li rješenje predano nakon pridruživanja natjecanju na Kontestisu, ranija se ne broje. Neispravno rješenje (krivi format ili prekršeno pravilo) donosi 0 bodova i ne prikazuje se na ljestvici.",
+      "link": "Kategorija"
+    },
     "provjera": {
       "q": "Kako osiguravamo da se sudionici natječu u svojoj kategoriji?",
       "a": "Nemamo sustav za provjeru identiteta ili statusa učenika i studenata. Tijekom dodjele nagrada očekujemo dokaz da sudionik pripada kategoriji u kojoj je sudjelovao. Ako se natječeš u kategoriji koja ti ne pripada, nisi cool! Ako je tvoja kategorija odabrana zabunom, pošalji nam e-mail na {email} pa ćemo ti je resetirati."
@@ -154,7 +159,7 @@
     }
   },
   "task": {
-    "eyebrow": "{year}. · Zadatak {num}",
+    "eyebrow": "{year}. | Zadatak {num}",
     "placeholder": "Zadatak {num}",
     "author": "Autor: {name}",
     "notFound": "Zadatak ne postoji",
@@ -185,6 +190,7 @@
     "seoDescription": "Ljestvica za zadatak {num}: {title}.",
     "noCategory": "Kategorija nije odabrana pa se ne prikazuješ na ljestvici.",
     "chooseCategory": "Odaberi kategoriju",
+    "signedOut": "Bez prijave i odabrane kategorije ne prikazuješ se na ljestvici.",
     "updated": "Ažurirano:",
     "caption": "Ljestvica za zadatak {num} ({year}.)",
     "name": "Ime i prezime",

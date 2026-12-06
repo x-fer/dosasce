@@ -8,9 +8,24 @@ const route = useRoute();
 const { t } = useI18n();
 const year = Number(route.params.year);
 const num = Number(route.params.task);
-const task = YEARS.find((y) => y.year === year)?.tasks.find(
-  (t) => t.num === num,
-);
+const config = YEARS.find((y) => y.year === year);
+const task = config?.tasks.find((t) => t.num === num);
+const { category, isReady, user, signIn } = useAuth();
+// Registration closes with the tasks (supabase/12-profiles-access.sql).
+const isRegistrationOpen =
+  !!task && !config?.archived && Date.now() < Date.parse(task.closesAt);
+
+async function onSignIn() {
+  try {
+    await signIn();
+  } catch {
+    toast.add({
+      title: t("common.genericError"),
+      description: t("common.tryAgain"),
+      status: "error",
+    });
+  }
+}
 
 if (!task || !isPublished(year, num)) {
   throw createError({
@@ -76,6 +91,26 @@ usePageSeo({
         </template>
       </i18n-t>
     </div>
+    <ClientOnly>
+      <template v-if="isRegistrationOpen && isReady">
+        <p v-if="user && category === null" class="join">
+          <span>
+            {{ t("leaderboard.noCategory") }}
+            <NuxtLinkLocale to="/category">{{
+              t("leaderboard.chooseCategory")
+            }}</NuxtLinkLocale>
+          </span>
+        </p>
+        <p v-else-if="!user" class="join">
+          <span>
+            {{ t("leaderboard.signedOut") }}
+            <button type="button" @click="onSignIn">
+              {{ t("header.signIn") }}
+            </button>
+          </span>
+        </p>
+      </template>
+    </ClientOnly>
     <div class="actions">
       <UiButton
         v-if="task?.kontestisContestId"
@@ -131,9 +166,20 @@ usePageSeo({
     user-select: all;
   }
 
-  a {
+  a,
+  button {
     color: var(--color-red);
     font-weight: 600;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
   }
 }
 
