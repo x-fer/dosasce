@@ -161,7 +161,7 @@
   "task": {
     "eyebrow": "{year} | Task {num}",
     "placeholder": "Task {num}",
-    "author": "Author: {name}",
+    "author": "Author: {name} | Authors: {name}",
     "notFound": "Task not found",
     "joinCode": "Kontestis join code:",
     "joinText": "Before submitting, join the contest on {link} (Dashboard → Join contest). Submissions made without joining won't count.",

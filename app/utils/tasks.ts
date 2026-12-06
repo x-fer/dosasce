@@ -41,6 +41,12 @@ function currentLanguage(): string {
   return $i18n.localeProperties.value.language ?? $i18n.locale.value;
 }
 
+export function formatList(items: string[]): string {
+  return new Intl.ListFormat(currentLanguage(), { type: "conjunction" }).format(
+    items,
+  );
+}
+
 export function formatDate(iso: string): string {
   const language = currentLanguage();
   const date = new Date(iso);
