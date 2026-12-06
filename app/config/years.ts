@@ -59,9 +59,10 @@ export const YEARS: Year[] = [
       },
       {
         num: 2,
-        title: "Zadatak 2",
+        title: "Božićni sajam",
         opensAt: "2026-12-06T23:01:00Z", // 07.12.2026. 00:01 Zagreb
         closesAt: "2026-12-20T22:59:00Z", // 20.12.2026. 23:59 Zagreb
+        author: "Toma Petrušić, Jakov Kanjuh",
         kontestisContestId: toKontestisId("649753829394354176"), // dosasce-26-2
         kontestisProblemId: toKontestisId("649754761498726400"),
         kontestisJoinCode: "c19495f096c9100f",
