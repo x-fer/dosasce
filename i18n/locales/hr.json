@@ -164,7 +164,7 @@
     "author": "Autor: {name}",
     "notFound": "Zadatak ne postoji",
     "joinCode": "Kod za pridruživanje na Kontestisu:",
-    "joinText": "Prije predaje se pridruži natjecanju na {link} (Contests → Join contest). Predaje bez pridruživanja se ne računaju.",
+    "joinText": "Prije predaje se pridruži natjecanju na {link} (Dashboard → Join contest). Predaje bez pridruživanja se ne računaju.",
     "submit": "Predaj na Kontestisu",
     "input": "Ulazni podaci",
     "tester": "Program za provjeru"
