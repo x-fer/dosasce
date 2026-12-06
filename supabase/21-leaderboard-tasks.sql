@@ -35,9 +35,10 @@ ON CONFLICT (year, task) DO UPDATE
         starts_at  = EXCLUDED.starts_at,
         ends_at    = EXCLUDED.ends_at;
 
--- Remove a task (also stops its fetching; its public.leaderboard rows stay until deleted):
+-- Remove a task (also stops its fetching; its leaderboard rows stay until deleted):
 -- DELETE FROM private.leaderboard_tasks WHERE year = 2026 AND task = 3;
 -- DELETE FROM public.leaderboard WHERE year = 2026 AND task = 3;
+-- DELETE FROM public.leaderboard_positions WHERE year = 2026 AND task = 3;
 
 -- Check ---------------------------------------------------------------------
 -- Current config:

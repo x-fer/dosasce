@@ -234,6 +234,7 @@ async function onAuthAction(action: () => Promise<void>) {
           >
             <X v-if="isOpen" aria-hidden="true" />
             <Menu v-else aria-hidden="true" />
+            <span v-if="user && category === null" class="dot" />
           </CollapsibleTrigger>
         </div>
       </div>
@@ -405,14 +406,26 @@ async function onAuthAction(action: () => Promise<void>) {
 }
 
 .dot {
-  width: 0.5rem;
-  height: 0.5rem;
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
   border-radius: var(--radius-full);
-  background: var(--color-yellow);
+  background: var(--color-light-yellow);
+  animation: dot-pulse 1.5s ease-out infinite;
 }
 
 .desktop-only {
   display: none;
+}
+
+.toggle {
+  position: relative;
+
+  .dot {
+    position: absolute;
+    top: var(--space-1);
+    right: var(--space-1);
+  }
 }
 
 .toggle svg {
@@ -547,6 +560,17 @@ async function onAuthAction(action: () => Promise<void>) {
   color: var(--color-black);
   font-size: var(--text-xs);
   font-weight: 600;
+}
+
+@keyframes dot-pulse {
+  from {
+    box-shadow: 0 0 0 0
+      color-mix(in oklab, var(--color-light-yellow) 90%, transparent);
+  }
+
+  to {
+    box-shadow: 0 0 0 0.5rem transparent;
+  }
 }
 
 @keyframes backdrop-in {

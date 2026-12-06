@@ -55,3 +55,21 @@ Needs the [Supabase setup](../supabase/README.md) done and `http://localhost:300
 6. Reset: `delete from public.profiles where kontestis_id = '<id>';`
 
 Callback errors show the Supabase message. `provider_email_needs_verification` means "Confirm email" is still ON.
+
+## Fake login (dev only)
+
+`pnpm dev` only: add `?mock=` to any URL to fake the auth state without Kontestis. It sticks for the tab (sessionStorage) until `?mock=off`.
+
+| URL                                               | State                                                                                                          |
+| :------------------------------------------------ | :------------------------------------------------------------------------------------------------------------- |
+| http://localhost:3000/2026/1?mock=out             | signed out, even if you are really logged in                                                                   |
+| http://localhost:3000/2026/1?mock=no-category     | signed in as "Mock Korisnik", no category (header dot, notices)                                                |
+| http://localhost:3000/2026/1/leaderboard?mock=own | signed in, category `otvorena`; first row in your category marked as own (no such row: the third, or the last) |
+| http://localhost:3000/category?mock=no-category   | category form; saving only changes local state                                                                 |
+| http://localhost:3000/?mock=off                   | back to the real session                                                                                       |
+
+- Sign in and sign out switch between `no-category` and `out` without leaving the page.
+- The Supabase client runs with an in-memory session, so a real stored login is ignored and all queries go out as anon. Nothing is written to the database.
+- Unknown values log a warning and keep the saved mode.
+- Run `?mock=off` before a real login: the mock client skips the `/auth/callback` code exchange.
+- Code: `readMockAuth` and `setMock` in `app/composables/use-auth.ts`, wired in `app/plugins/supabase.client.ts`. Every mock branch is behind `import.meta.dev`, so `pnpm generate` drops it. Check with `grep -rlE "Mock Korisnik|mock-auth" .output/public` (no output).

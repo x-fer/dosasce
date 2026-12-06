@@ -102,6 +102,11 @@
       "a": "Nach der Anmeldung wählst du deine Kategorie auf der Seite {link}. Die Kategorie wird einmal pro Jahr gewählt und kann danach nicht mehr geändert werden, außer in Ausnahmefällen, wenn du dich bei uns meldest. Wer keine Kategorie gewählt hat, erscheint nicht in den Ranglisten.",
       "link": "Kategorie"
     },
+    "ljestvica": {
+      "q": "Warum stehe ich nicht in der Rangliste, obwohl ich eine Lösung eingereicht habe?",
+      "a": "In der Rangliste stehen nur Teilnehmende mit gewählter Kategorie. Wähle sie auf der Seite {link}, dann erscheinst du nach etwa einer Minute. Hast du schon eine Kategorie, prüfe, ob du die Lösung nach dem Beitritt zum Wettbewerb auf Kontestis eingereicht hast. Eine ungültige Lösung (falsches Format oder verletzte Regel) bringt 0 Punkte und erscheint nicht in der Rangliste.",
+      "link": "Kategorie"
+    },
     "provjera": {
       "q": "Wie stellt ihr sicher, dass alle in der richtigen Kategorie antreten?",
       "a": "Wir haben kein System, um Identität oder Schüler- bzw. Studierendenstatus zu prüfen. Bei der Preisverleihung bitten wir um einen Nachweis, dass du zur Kategorie gehörst, in der du angetreten bist. Wenn du in einer Kategorie antrittst, zu der du nicht gehörst, bist du nicht cool! Wenn du aus Versehen die falsche Kategorie gewählt hast, schreib uns an {email}, dann setzen wir sie für dich zurück."
@@ -129,7 +134,7 @@
     },
     "najbolje": {
       "q": "Zählt die letzte oder die beste Einreichung?",
-      "a": "Es zählt deine beste Einreichung pro Aufgabe – ein schlechterer neuer Versuch kann dir also nie schaden."
+      "a": "Es zählt deine beste Einreichung pro Aufgabe, deshalb kann dir ein schlechterer neuer Versuch nie schaden."
     },
     "izjednaceni": {
       "q": "Was passiert bei Punktgleichheit?",
@@ -154,7 +159,7 @@
     }
   },
   "task": {
-    "eyebrow": "{year} · Aufgabe {num}",
+    "eyebrow": "{year} | Aufgabe {num}",
     "placeholder": "Aufgabe {num}",
     "author": "Erstellt von {name}",
     "notFound": "Aufgabe nicht gefunden",
@@ -185,6 +190,7 @@
     "seoDescription": "Rangliste für Aufgabe {num}: {title}.",
     "noCategory": "Du hast noch keine Kategorie gewählt und erscheinst deshalb nicht in der Rangliste.",
     "chooseCategory": "Kategorie wählen",
+    "signedOut": "Ohne Anmeldung und gewählte Kategorie erscheinst du nicht in der Rangliste.",
     "updated": "Aktualisiert:",
     "caption": "Rangliste für Aufgabe {num} ({year})",
     "name": "Name",
