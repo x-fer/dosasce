@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 """Tester za "Božićni sajam". Upotreba: python3 tester.py input.txt odgovor.txt
-Sve se računa u cijelim brojevima. Ne treba nikakve dodatne biblioteke."""
+Sve se računa u cijelim brojevima. Ne treba nikakve dodatne biblioteke.
+Kontestis: stdin = sep, input, expected, output, sep -> prints custom:partial:<p> or wa."""
+import contextlib
+import io
 import sys
 
 C, K = 12, 80                      # toplih gostiju po grijalici, cijena grijalice
 
 
 def ucitaj_ulaz(put):
-    L = open(put, encoding="utf-8").read().split("\n")
+    return parsiraj_ulaz(open(put, encoding="utf-8").read())
+
+
+def parsiraj_ulaz(tekst):
+    L = tekst.split("\n")
     N, S = map(int, L[0].split())
     karta = [L[1 + i].strip() for i in range(N)]
     D = list(map(int, L[1 + N].split()))
@@ -31,6 +38,10 @@ def procitaj_odgovor(put, N, S):
     Sve ostalo (Unicode znamenke, minus, plus, točka, BOM, čudni razmaci...) je neispravno."""
     with open(put, "rb") as f:
         sirovo = f.read(NAJVECA_DATOTEKA + 1)
+    return parsiraj_odgovor(sirovo, N, S)
+
+
+def parsiraj_odgovor(sirovo, N, S):
     if len(sirovo) > NAJVECA_DATOTEKA:
         neispravan("datoteka je prevelika")
     if sirovo.startswith(b"\xef\xbb\xbf"):   # UTF-8 BOM koji dodaju neki editori
@@ -122,7 +133,25 @@ def bodovanje(N, S, karta, D, V, standovi, polozaji, grijalice, detalji=False):
                 P=P, Pmax=Pmax, bodovi=bodovi, redci=redci)
 
 
+def kontestis():
+    data = sys.stdin.buffer.read()
+    sep = data.split(b"\n", 1)[0] + b"\n"
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            _, inp, _expected, output, _ = data.split(sep)
+            ulaz = parsiraj_ulaz(inp.decode("utf-8"))
+            polozaji, grijalice = parsiraj_odgovor(output, ulaz[0], ulaz[1])
+            bodovi = bodovanje(*ulaz, polozaji, grijalice)["bodovi"]
+    except BaseException:
+        print("wa")
+        return
+    print(f"custom:partial:{bodovi / 100000:.6f}")
+
+
 def main():
+    if len(sys.argv) == 1:
+        kontestis()
+        return
     if len(sys.argv) != 3:
         print("Upotreba: python3 tester.py input.txt odgovor.txt")
         sys.exit(2)
