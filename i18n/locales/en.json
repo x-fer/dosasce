@@ -104,7 +104,7 @@
     },
     "ljestvica": {
       "q": "Why am I not on the leaderboard even though I submitted a solution?",
-      "a": "The leaderboard only shows participants who have chosen a category. Pick yours on the {link} page and you'll show up in about a minute. If you already have a category, check that you submitted after joining the contest on Kontestis, since earlier submissions don't count. An invalid solution (wrong format or a broken rule) scores 0 and isn't shown on the leaderboard.",
+      "a": "The leaderboard only shows participants who have chosen a category. Pick yours on the {link} page and you'll show up in about a minute. If you already have a category, check that you submitted after joining the contest on Kontestis. An invalid solution (wrong format or a broken rule) scores 0 and isn't shown on the leaderboard.",
       "link": "Category"
     },
     "provjera": {

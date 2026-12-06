@@ -104,7 +104,7 @@
     },
     "ljestvica": {
       "q": "Zašto me nema na ljestvici iako imam predano rješenje?",
-      "a": "Na ljestvici su samo sudionici s odabranom kategorijom. Odaberi je na stranici {link} i pojavit ćeš se za otprilike minutu. Ako kategoriju već imaš, provjeri je li rješenje predano nakon pridruživanja natjecanju na Kontestisu, ranija se ne broje. Neispravno rješenje (krivi format ili prekršeno pravilo) donosi 0 bodova i ne prikazuje se na ljestvici.",
+      "a": "Na ljestvici su samo sudionici s odabranom kategorijom. Odaberi je na stranici {link} i pojavit ćeš se za otprilike minutu. Ako kategoriju već imaš, provjeri je li rješenje predano nakon pridruživanja natjecanju na Kontestisu. Neispravno rješenje (krivi format ili prekršeno pravilo) donosi 0 bodova i ne prikazuje se na ljestvici.",
       "link": "Kategorija"
     },
     "provjera": {
