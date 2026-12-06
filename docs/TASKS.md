@@ -5,9 +5,11 @@ All years, tasks, dates and Kontestis ids live in `app/config/years.ts`. The bui
 ## Add a task
 
 1. Entry in `years.ts` under the current year: `num`, `title`, `opensAt` / `closesAt` (ISO UTC, `Z`), `author`, Kontestis contest id, problem id, join code. Set `tester: false` if there is no tester.
-2. Statement in `content/{hr,en,de}/<year>/<num>.md`.
-3. Cover and statement images in `images/problem-assets/<year>/<num>/` (see [Images](#images)), `input.txt` and `tester.py` in `public/problem-assets/<year>/<num>/`.
-4. Run `pnpm images:fix`, then commit and deploy about 1 min before `opensAt`.
+2. Title in `tasks.y<year>t<num>` in `i18n/locales/{hr,en,de}.json`. It overrides `title` on the home page, header and leaderboard, so replace the placeholder.
+3. Statement in `content/{hr,en,de}/<year>/<num>.md`.
+4. Cover and statement images in `images/problem-assets/<year>/<num>/` (see [Images](#images)), `input.txt` and `tester.py` in `public/problem-assets/<year>/<num>/`.
+5. Leaderboard row in `supabase/21-leaderboard-tasks.sql` (same ids and dates as `years.ts`), run in the Supabase SQL editor. On Kontestis set Visibility: Public and Leaderboard visibility: During & after contest, or the fetch fails.
+6. Run `pnpm images:fix`, then commit and deploy about 1 min before `opensAt`.
 
 A task page is generated only once `content/hr/<year>/<num>.md` exists, so a `years.ts` entry alone stays hidden.
 

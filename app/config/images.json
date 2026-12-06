@@ -209,5 +209,21 @@
     "og": "/problem-assets/2026/1/cover-og.jpg",
     "hash": "5a2e01346ac553072ca8d2a487422be0a5ab2c99fcafe26fe64673a7b4c00fe5",
     "settings": "ddbb9784942238c2"
+  },
+  "/problem-assets/2026/2/cover.jpg": {
+    "width": 1920,
+    "height": 1097,
+    "widths": [
+      640,
+      800,
+      960,
+      1080,
+      1280,
+      1600
+    ],
+    "variant": "/problem-assets/2026/2/cover-{w}.{format}",
+    "og": "/problem-assets/2026/2/cover-og.jpg",
+    "hash": "3663831a1ef02ff558a6ed88f1980101cc4852ad27fdcfef809c708948069098",
+    "settings": "ddbb9784942238c2"
   }
 }
