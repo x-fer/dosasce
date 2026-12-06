@@ -7,7 +7,7 @@ All years, tasks, dates and Kontestis ids live in `app/config/years.ts`. The bui
 1. Entry in `years.ts` under the current year: `num`, `title`, `opensAt` / `closesAt` (ISO UTC, `Z`), `authors` (list, original author first), Kontestis contest id, problem id, join code. Set `tester: false` if there is no tester.
 2. Title in `tasks.y<year>t<num>` in `i18n/locales/{hr,en,de}.json`. It overrides `title` on the home page, header and leaderboard, so replace the placeholder.
 3. Statement in `content/{hr,en,de}/<year>/<num>.md`.
-4. Cover and statement images in `images/problem-assets/<year>/<num>/` (see [Images](#images)), `input.txt` and `tester.py` in `public/problem-assets/<year>/<num>/`. The same `tester.py` is the Kontestis checker (see [Tester](#tester)); run `pnpm testers`.
+4. Cover and statement images in `images/problem-assets/<year>/<num>/` (see [Images](#images)), `input.txt` and `tester.py` in `public/problem-assets/<year>/<num>/`. The same `tester.py` is the Kontestis checker (see [Tester](#tester)).
 5. Leaderboard row in `supabase/21-leaderboard-tasks.sql` (same ids and dates as `years.ts`), run in the Supabase SQL editor. On Kontestis set Visibility: Public and Leaderboard visibility: During & after contest, or the fetch fails.
 6. Run `pnpm images:fix`, then commit and deploy about 1 min before `opensAt`.
 
@@ -29,7 +29,13 @@ Rules for the Kontestis mode:
 
 On Kontestis the problem type is Output only, with Python as the checker language and the whole `tester.py` as the checker. It has one cluster worth 100000 points (a problem's maximum is the sum of its clusters, and the old interface cannot delete one, so set extras to 0). That cluster has one testcase whose input is the full `input.txt`, with any dummy text as expected output.
 
-`pnpm testers` runs every `tester.py` of the newest year the way Kontestis does, with an empty and a garbage answer, and fails on a crash, a wrong exit code, extra output, a timeout or syntax newer than 3.11. Run it before a task opens. Then submit one real answer on Kontestis and check that it shows the same points as the local tester.
+Before the task opens, feed a real answer to the checker the way Kontestis does, from `public/problem-assets/<year>/<num>/`:
+
+```sh
+{ echo '[s]'; cat input.txt; echo; echo '[s]'; echo x; echo '[s]'; cat odgovor.txt; echo; echo '[s]'; } | python3 tester.py
+```
+
+It must print `custom:partial:<p>` that matches the points of `python3 tester.py input.txt odgovor.txt`, and `wa` for a broken answer. Then submit the same answer on Kontestis and check it shows the same points.
 
 ## Images
 
