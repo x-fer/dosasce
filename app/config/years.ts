@@ -69,9 +69,10 @@ export const YEARS: Year[] = [
       },
       {
         num: 3,
-        title: "Zadatak 3",
+        title: "Rudolfov božićni radar",
         opensAt: "2026-12-13T23:01:00Z", // 14.12.2026. 00:01 Zagreb
         closesAt: "2026-12-20T22:59:00Z", // 20.12.2026. 23:59 Zagreb
+        authors: ["Matej Ban"],
         kontestisContestId: toKontestisId("649753961082916864"), // dosasce-26-3
         kontestisProblemId: toKontestisId("649754874266783744"),
         kontestisJoinCode: "e96e4684c1591a19",
