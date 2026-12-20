@@ -24,7 +24,7 @@ CREATE EXTENSION IF NOT EXISTS pg_cron WITH SCHEMA pg_catalog;
 
 -- Config (private, admin-filled): one row per task = one Kontestis contest -------
 -- starts_at / ends_at = the Kontestis contest window. Fetching runs from
--- starts_at - 5 min to ends_at + 1 h.
+-- starts_at - 5 min to ends_at + 24 h (catches late rejudges).
 
 CREATE TABLE IF NOT EXISTS private.leaderboard_tasks (
     year        INTEGER NOT NULL,
@@ -129,7 +129,7 @@ BEGIN
     FOR t IN
         SELECT lt.*
           FROM private.leaderboard_tasks AS lt
-         WHERE now() BETWEEN lt.starts_at - INTERVAL '5 minutes' AND lt.ends_at + INTERVAL '1 hour'
+         WHERE now() BETWEEN lt.starts_at - INTERVAL '5 minutes' AND lt.ends_at + INTERVAL '24 hours'
     LOOP
         -- Each task in its own subtransaction: any error keeps that task's old rows.
         BEGIN

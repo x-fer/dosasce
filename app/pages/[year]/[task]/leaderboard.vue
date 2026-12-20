@@ -274,7 +274,14 @@ usePageSeo({
               </tr>
             </thead>
             <tbody>
-              <tr v-for="(r, i) in visible" :key="i" :class="{ own: r.isOwn }">
+              <tr
+                v-for="(r, i) in visible"
+                :key="i"
+                :class="{
+                  own: r.isOwn,
+                  [`podium-${ranks[i]}`]: category === 'all' && ranks[i]! <= 3,
+                }"
+              >
                 <th scope="row" class="num">{{ ranks[i] }}.</th>
                 <td class="name">
                   {{ displayName(r.name) }}
@@ -406,6 +413,26 @@ usePageSeo({
     .name {
       font-weight: 700;
     }
+  }
+
+  tbody tr:is(.podium-1, .podium-2, .podium-3) {
+    background: var(--tint);
+
+    .name {
+      font-weight: 700;
+    }
+  }
+
+  .podium-1 {
+    --tint: #fdf0c2;
+  }
+
+  .podium-2 {
+    --tint: #eef0f3;
+  }
+
+  .podium-3 {
+    --tint: #f8e4d3;
   }
 
   .time-inline {

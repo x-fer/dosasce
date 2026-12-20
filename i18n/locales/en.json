@@ -41,6 +41,7 @@
     "closeMenu": "Close menu"
   },
   "hero": {
+    "awardsTitle": "Award ceremony",
     "imageAlt": "Santa Claus",
     "subtitle": "A Christmas coding competition",
     "scroll": "Scroll to the timeline"
