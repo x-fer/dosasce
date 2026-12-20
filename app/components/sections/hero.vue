@@ -24,6 +24,11 @@ const { t } = useI18n();
           :title="currentYear.announcement.title"
           :description="currentYear.announcement.description"
         />
+        <SectionsAnnouncementBanner
+          v-else-if="currentYear.awards?.showInHero"
+          :title="t('hero.awardsTitle')"
+          :description="`${formatDate(currentYear.awards.date)} | ${currentYear.awards.location}`"
+        />
         <h1 class="name">došašće++</h1>
         <p class="subtitle">{{ t("hero.subtitle") }}</p>
       </div>

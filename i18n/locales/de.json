@@ -41,6 +41,7 @@
     "closeMenu": "Menü schließen"
   },
   "hero": {
+    "awardsTitle": "Preisverleihung",
     "imageAlt": "Der Weihnachtsmann",
     "subtitle": "Ein weihnachtlicher Programmierwettbewerb",
     "scroll": "Zur Zeitleiste scrollen"

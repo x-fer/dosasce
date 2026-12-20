@@ -27,7 +27,7 @@ export type Year = {
   year: number;
   archived?: boolean;
   announcement?: { title: string; description: string };
-  awards?: { date: string; location: string };
+  awards?: { date: string; location: string; showInHero?: boolean };
   sponsors: Sponsor[];
   categories: Category[];
   hiddenKontestisIds: KontestisId[];
@@ -37,10 +37,10 @@ export type Year = {
 export const YEARS: Year[] = [
   {
     year: 2026,
-    // TODO: confirm awards date/room, sponsors, Kontestis ids.
     awards: {
       date: "2026-12-21T18:00:00Z", // 21.12.2026. 19:00 Zagreb
-      location: "FER, Unska ul. 3",
+      location: "FER, Unska ul. 3, B5",
+      showInHero: true,
     },
     sponsors: [],
     categories: [...CATEGORIES],
