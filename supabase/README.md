@@ -10,10 +10,11 @@
 | [`12-profiles-access.sql`](./12-profiles-access.sql)     | RLS: insert (registration window) + own-row select, column grants                                     |
 | [`20-leaderboard.sql`](./20-leaderboard.sql)             | http + pg_cron refresh into the public read-only `leaderboard` table (see [`DESIGN.md`](./DESIGN.md)) |
 | [`21-leaderboard-tasks.sql`](./21-leaderboard-tasks.sql) | admin config: Kontestis contest/problem per task (edit, then run)                                     |
+| [`22-leaderboard-stop.sql`](./22-leaderboard-stop.sql)   | season end: removes the refresh cron job 2 h after the last task ends                                 |
 
 ## Apply
 
-Supabase dashboard → SQL Editor → paste and run each file **in numeric order** (00, 10, 11, 12, 20, 21). Every file is safe to re-run: tables are created once; triggers, policies, grants, functions and the cron job are replaced.
+Supabase dashboard → SQL Editor → paste and run each file **in numeric order** (00, 10, 11, 12, 20, 21; 22 once the tasks are final). Every file is safe to re-run: tables are created once; triggers, policies, grants, functions and the cron job are replaced.
 
 ## How it works
 
