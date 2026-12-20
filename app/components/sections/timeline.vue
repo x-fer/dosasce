@@ -38,7 +38,7 @@ const images = [
 
     <SectionsTimelineCard :name="t('timeline.awards')" awards>
       <template v-if="currentYear.awards">
-        <p>{{ formatDate(currentYear.awards.date) }}</p>
+        <p>{{ formatDateTime(currentYear.awards.date) }}</p>
         <p class="location">{{ currentYear.awards.location }}</p>
       </template>
       <p v-else>{{ t("timeline.soon") }}</p>

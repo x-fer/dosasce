@@ -38,7 +38,7 @@ export const YEARS: Year[] = [
   {
     year: 2026,
     awards: {
-      date: "2026-12-21T18:00:00Z", // 21.12.2026. 19:00 Zagreb
+      date: "2026-12-21T17:00:00Z", // 21.12.2026. 18:00 Zagreb
       location: "FER, Unska ul. 3, B5",
       showInHero: true,
     },
