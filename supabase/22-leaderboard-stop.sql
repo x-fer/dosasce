@@ -1,5 +1,5 @@
 -- Došašće 22: season end. Schedules a one-off job that removes the leaderboard-refresh cron
--- job 2 h after the last task ends (fetching already stops 1 h after; the extra hour is slack).
+-- job 24 h after the last task ends, when fetching stops anyway.
 -- The stop job removes itself too, so it never fires again next year.
 -- Run once after 21-leaderboard-tasks.sql is final. Safe to re-run (same job name is replaced).
 -- Next season: re-run 20-leaderboard.sql to schedule leaderboard-refresh again.
@@ -12,7 +12,7 @@ SELECT cron.schedule(
     $$SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname IN ('leaderboard-refresh', 'leaderboard-stop')$$
 )
   FROM (
-    SELECT (max(ends_at) + INTERVAL '2 hours') AT TIME ZONE 'UTC' AS at
+    SELECT (max(ends_at) + INTERVAL '24 hours') AT TIME ZONE 'UTC' AS at
       FROM private.leaderboard_tasks
   ) AS s;
 

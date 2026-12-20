@@ -12,7 +12,7 @@
 --   contest_id  Kontestis contest id (digits only)
 --   problem_id  Kontestis problem id inside that contest (digits only)
 --   starts_at   Kontestis contest start; fetching begins 5 min before
---   ends_at     Kontestis contest end; fetching stops 1 h after (rows stay afterwards)
+--   ends_at     Kontestis contest end; fetching stops 24 h after (rows stay afterwards)
 --
 -- Kontestis contest settings that must be set, otherwise the fetch gets 401/403:
 --   Visibility: Public

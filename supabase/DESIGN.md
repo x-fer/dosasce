@@ -46,7 +46,7 @@ Status: SQL written and tested on `supabase/postgres:17.6.1.178` (Docker), not y
 ```
 pg_cron (every minute, as postgres)
   └─ private.leaderboard_refresh()
-       for each task with now() in [starts_at - 5 min, ends_at + 1 h]:
+       for each task with now() in [starts_at - 5 min, ends_at + 24 h]:
          http_get(api.kontestis.ac/api/contest/<contest_id>/leaderboard)   (10 s timeout)
          parse superjson → join profiles (kontestis_id, year) → score for problem_id > 0
          replace that task's rows in public.leaderboard and public.leaderboard_positions (one subtransaction)
